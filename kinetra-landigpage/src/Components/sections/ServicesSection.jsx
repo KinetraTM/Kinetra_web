@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import Heading from '../ui/Heading'
 import Button from '../ui/Button'
-import Badge from '../ui/Badge'
+
 import Container from '../ui/Container'
 import Section from '../ui/Section'
 import Icon from '../ui/Icon'
@@ -67,22 +67,20 @@ export default function ServicesSection() {
   const { inView, className: animClass } = useInView('fade-up', 0.15, ref)
 
   return (
-    <Section id="servicios" className={`services-section ${animClass}`} ref={ref}>
+    <Section id="servicios" className={`services-section ms-reveal ${animClass}`} ref={ref}>
       <Container>
-        <Heading level={2} className="text-display-md services-title">
-          Servicios — growth acceleration
+        <span className="text-label" style={{ marginBottom: 'var(--space-4)' }}>02 — Servicios</span>
+        <Heading level={2} className="text-display-xxl services-title" style={{ marginTop: 'var(--space-3)', maxWidth: '14ch' }}>
+          Ocho formas de hacer crecer tu negocio.
         </Heading>
-        <Badge variant="primary" className="services-badge">
-          Kinetra
-        </Badge>
-        <p className="services-sub text-body" style={{ marginTop: 12, maxWidth: 720 }}>
+        <p className="services-sub text-body" style={{ marginTop: 'var(--space-6)', maxWidth: 640 }}>
           Desarrollamos el software que tu negocio necesita: entregas reales, calidad
-          garantizada y un proceso diseñado para escala.
+          garantizada y un proceso diseñado para escalar sin rehacerlo todo.
         </p>
 
-        <ul className="grid grid-services services-list" aria-label="Lista de servicios">
+        <ul className="grid grid-services services-list ms-stagger" aria-label="Lista de servicios" style={{ marginTop: 'var(--space-12)' }}>
           {services.map((svc) => (
-            <li key={svc.title} className="services-item" data-inview={inView}>
+            <li key={svc.title} className="services-item" data-inview={inView} style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border)', background: 'var(--surface)' }}>
               <Icon name={svc.icon} size="2rem" className="services-item-icon" />
               <h3 className="services-item-title">{svc.title}</h3>
               <p className="services-item-benefit text-body-sm">{svc.benefit}</p>

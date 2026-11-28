@@ -56,17 +56,18 @@ export default function BenefitsSection() {
   const { inView, className: animClass } = useInView('fade-up', 0.2, ref)
 
   return (
-    <Section id="beneficios" className={`benefits-section ${animClass}`}>
+    <Section id="beneficios" className={`benefits-section ms-reveal ${animClass}`}>
       <Container>
-        <Heading level={2} className="text-display-md benefits-title">
-          Beneficios de trabajar con Kinetra
+        <span className="text-label" style={{ marginBottom: 'var(--space-4)' }}>03 — Beneficios</span>
+        <Heading level={2} className="text-display-xxl benefits-title" style={{ marginTop: 'var(--space-3)', maxWidth: '16ch' }}>
+          Menos fricción. Más resultados medibles.
         </Heading>
-        <p className="benefits-sub text-body" style={{ maxWidth: 640 }}>
+        <p className="benefits-sub text-body" style={{ marginTop: 'var(--space-6)', maxWidth: 640 }}>
           Resultados medibles desde el primer día: menos errores, más tiempo libre y una
           plataforma que crece contigo.
         </p>
 
-        <div ref={ref} className="grid grid-bento benefits-grid" aria-label="Beneficios de Kinetra" data-inview={inView}>
+        <div ref={ref} className="grid grid-bento benefits-grid ms-stagger" aria-label="Beneficios de Kinetra" data-inview={inView} style={{ marginTop: 'var(--space-12)' }}>
           {benefits.map((b) => (
             <div key={b.tag} className={`bento-card benefits-item benefits-${b.tag}`}>
               <Badge variant="green">{b.tag}</Badge>

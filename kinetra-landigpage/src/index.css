@@ -47,8 +47,8 @@
 
 html,
 body {
-  background-color: var(--tv-casing);
-  color: var(--crt-text);
+  background-color: var(--bg);
+  color: var(--fg);
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 

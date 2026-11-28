@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useScrollProgress, useActiveSection } from '../Hook'
 import Navbar from '../Components/layout/Navbar'
 import Footer from '../Components/layout/Footer'
@@ -26,6 +27,43 @@ const SECTION_IDS = [
 /* LandingPage — compone Navbar + sections + Footer.
    Se encarga de scroll a sección, progreso de scroll y CTA. */
 
+// Scroll-reveal global: añade .is-in a .ms-reveal / .ms-stagger al entrar en viewport.
+const useScrollReveal = () => {
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.ms-reveal, .ms-stagger, .ms-enter').forEach((el) => {
+        el.classList.add('is-in')
+        el.style.opacity = '1'
+        el.style.transform = 'none'
+        el.style.filter = 'none'
+      })
+      return undefined
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in')
+            io.unobserve(e.target)
+          }
+        })
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    )
+    document.querySelectorAll('.ms-reveal, .ms-stagger').forEach((el) => io.observe(el))
+    // Guard: si las animaciones no corren, forzar estado final tras 2.5s
+    const guard = window.setTimeout(() => {
+      document.querySelectorAll('.ms-enter').forEach((el) => {
+        el.style.opacity = '1'
+        el.style.transform = 'none'
+        el.style.filter = 'none'
+      })
+    }, 2500)
+    return () => { io.disconnect(); window.clearTimeout(guard) }
+  }, [])
+}
+
 const scrollToId = (id) => {
   const el = document.getElementById(id)
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -33,11 +71,13 @@ const scrollToId = (id) => {
 
 export default function LandingPage() {
   useScrollProgress()
+  useScrollReveal()
   const activeSection = useActiveSection(SECTION_IDS)
 
   return (
     <main className="kinetra-landing" data-active-section={activeSection ?? 'hero'}>
       <div className="scroll-progress-bar" aria-hidden="true" />
+      <div className="ms-grain" aria-hidden="true" />
 
       <Navbar onCtaClick={() => scrollToId('servicios')} />
 

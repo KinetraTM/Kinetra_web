@@ -29,12 +29,13 @@ export default function ProjectsSection() {
   const { inView, className: animClass } = useInView('fade-up', 0.2, ref)
 
   return (
-    <Section id="proyectos" ref={ref} className={`projects-section ${animClass}`}>
+    <Section id="proyectos" ref={ref} className={`projects-section ms-reveal ${animClass}`}>
       <Container>
-        <Heading level={2} className="text-display-md projects-title">
-          Proyectos y resultados
+        <span className="text-label" style={{ marginBottom: 'var(--space-4)' }}>05 — Proyectos</span>
+        <Heading level={2} className="text-display-xxl projects-title" style={{ marginTop: 'var(--space-3)', maxWidth: '16ch' }}>
+          Trabajos que hablan por sí solos.
         </Heading>
-        <p className="projects-sub text-body" style={{ maxWidth: 640 }}>
+        <p className="projects-sub text-body" style={{ marginTop: 'var(--space-6)', maxWidth: 640 }}>
           Casos de uso, desafíos y métricas que impactamos con los clientes.
         </p>
 

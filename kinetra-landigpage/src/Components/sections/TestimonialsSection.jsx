@@ -20,12 +20,13 @@ export default function TestimonialsSection() {
   const { className: animClass } = useInView('fade-up', 0.2, ref)
 
   return (
-    <Section id="testimonios" ref={ref} className={`testimonials-section ${animClass}`}>
+    <Section id="testimonios" ref={ref} className={`testimonials-section ms-reveal ${animClass}`}>
       <Container>
-        <Heading level={2} className="text-display-md testimonials-title">
-          Lo que nuestros clientes dicen
+        <span className="text-label" style={{ marginBottom: 'var(--space-4)' }}>06 — Testimonios</span>
+        <Heading level={2} className="text-display-xxl testimonials-title" style={{ marginTop: 'var(--space-3)', maxWidth: '16ch' }}>
+          Lo que dicen quienes ya sintonizaron.
         </Heading>
-        <p className="testimonials-sub text-body" style={{ maxWidth: 640 }}>
+        <p className="testimonials-sub text-body" style={{ marginTop: 'var(--space-6)', maxWidth: 640 }}>
           Cientos de negocios digitalizados: historias, resultados y confianza.
         </p>
 

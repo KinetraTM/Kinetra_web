@@ -1,19 +1,23 @@
 import { withBase } from "../../utils/basePath";
 import Button from "../ui/Button";
 import Icon from "../ui/Icon";
-import Heading from "../ui/Heading";
+
 import Container from "../ui/Container";
 import "../../Style/layout/components.css";
 
 /* Footer — logo + columns (servicios, páginas, legal, social) + CTA */
 const Footer = ({ onContactClick = () => {} }) => (
-  <footer className="footer" id="footer">
+  <footer
+    className="footer section-sheet"
+    id="footer"
+    style={{ paddingTop: 'var(--space-32)', paddingBottom: 'var(--space-16)' }}
+  >
     <Container className="footer-top" id="footer-top">
       <div className="footer-brand">
-        <Heading level={3} className="text-display-lg footer-brand-text">
-          Kinetra
-        </Heading>
-        <p className="footer-brand-tagline text-body-sm">
+        <h2 className="text-display-lg footer-brand-text" style={{ margin: 0, letterSpacing: '-0.04em' }}>
+          Kinetra<span style={{ color: 'var(--accent)' }}>.</span>
+        </h2>
+        <p className="text-body-sm" style={{ marginTop: 'var(--space-3)', maxWidth: '24ch' }}>
           Software a medida que digitaliza tu negocio.
         </p>
         <Button

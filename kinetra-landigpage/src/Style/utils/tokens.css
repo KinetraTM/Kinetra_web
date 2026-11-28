@@ -1,26 +1,121 @@
 /* =========================================================
-   Tokens de diseño — Kinetra (interfaz CLI / TUI)
-   Los colores se consumen desde la paleta de consola
-   definida en src/index.css.
-   CSS nativo — sin librerías externas.
+   Tokens de diseño — Kinetra (cinematográfico, motionsites)
+   Monocromo + un acento. Jerarquía por opacidad, no por color.
    ========================================================= */
 
 :root {
-  /* ---- Sombras planas, casi sin profundidad (estilo TUI) ---- */
-  --shadow-sm: 0 1px 0 color-mix(in srgb, var(--bg-terminal) 60%, transparent);
-  --shadow-md: 0 2px 0 color-mix(in srgb, var(--bg-terminal) 70%, transparent);
-  --shadow-lg: 0 12px 32px color-mix(in srgb, var(--bg-terminal) 80%, transparent);
+  /* ---- Paleta: near-black + off-white + un acento (cyan) ---- */
+  --bg: #050505;
+  --fg: #f0f0ee;
+  --muted: #9a9a9a;
+  --muted-2: #6f6f6f;
+  --accent: #00f0ff;
 
-  /* ---- Tipografía monoespaciada de consola ---- */
-  --font-display: 'JetBrains Mono', 'Fira Code', 'IBM Plex Mono', monospace;
-  --font-sans: 'JetBrains Mono', 'Fira Code', 'IBM Plex Mono', monospace;
+  /* HSL triplets para pasos de opacidad */
+  --bg-hsl: 0 0% 2%;
+  --fg-hsl: 0 0% 94%;
+  --muted-hsl: 0 0% 60%;
+  --accent-hsl: 184 100% 50%;
+
+  /* ---- Superficies ---- */
+  --surface: hsl(0 0% 6%);
+  --surface-2: hsl(0 0% 9%);
+  --border: hsl(0 0% 100% / 0.12);
+  --border-strong: hsl(0 0% 100% / 0.22);
+
+  /* ---- Sombras (suaves) ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 24px hsl(var(--accent-hsl) / 0.25);
+
+  /* ---- Tipografía ---- */
+  --font-display: 'Chakra Petch', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', 'Chakra Petch', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+
+  --text-base: 1rem;
+  --container-max: 1440px;
+  --content-max: 980px;
+  --lede-max: 470px;
+
+  /* ---- Espaciado (múltiplos de 4, skill: gutters 20-24 mobile / 48-64 desktop) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --space-40: 160px;
+  --space-44: 176px;
+
+  /* ---- Radios ---- */
+  --radius-pill: 999px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-2xl: 40px;
+
+  /* ---- Motion (skill) ---- */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-enter: 800ms;
+  --duration-reveal: 700ms;
+  --easing-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --easing-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --easing-state: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- Breakpoints ---- */
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+
+  color-scheme: dark;
+}
+
+/* Aliases para compatibilidad con código existente */
+:root {
+  --bg-terminal: var(--bg);
+  --bg-panel: var(--surface);
+  --bg-header: var(--surface);
+  --border-cli: var(--border);
+  --text-primary: var(--fg);
+  --text-secondary: var(--muted);
+  --text-muted: var(--muted-2);
+  --accent-primary: var(--accent);
+  --accent-secondary: var(--accent);
+  --accent-warning: var(--accent);
+  --bg-primary: var(--bg);
+  --bg-secondary: var(--surface);
+  --border-color: var(--border);
+  --on-accent-primary: var(--bg);
+  --on-accent-secondary: var(--bg);
+  --accent-primary-text: var(--fg);
+  --accent-secondary-text: var(--fg);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-bold: 700;
   --text-base: 1rem;
-  --container-max: 1200px;
-
-  /* ---- Espaciado (múltiplos de 4) ---- */
+  --container-max: 1440px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -35,14 +130,8 @@
   --space-20: 80px;
   --space-24: 96px;
   --space-28: 112px;
-
-  /* ---- Grid / breakpoints ---- */
-  --breakpoint-sm: 640px;
-  --breakpoint-md: 1024px;
-
-  /* ---- Efectos de movimiento (consumidos por animations.css) ---- */
   --duration-fast: 150ms;
   --duration-normal: 250ms;
   --duration-slow: 400ms;
-  --easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing: var(--easing-state);
 }

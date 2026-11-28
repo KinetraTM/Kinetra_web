@@ -44,10 +44,11 @@ export default function FAQSection() {
   const { className: animClass } = useInView('fade-up', 0.2, ref)
 
   return (
-    <Section id="faq" ref={ref} className={`faq-section ${animClass}`} aria-labelledby="faq-title">
+    <Section id="faq" ref={ref} className={`faq-section ms-reveal ${animClass}`} aria-labelledby="faq-title">
       <Container>
-        <Heading level={2} id="faq-title" className="text-display-md faq-title">
-          Preguntas frecuentes
+        <span className="text-label" style={{ marginBottom: 'var(--space-4)' }}>07 — FAQ</span>
+        <Heading level={2} id="faq-title" className="text-display-xxl faq-title" style={{ marginTop: 'var(--space-3)', maxWidth: '16ch' }}>
+          Preguntas frecuentes.
         </Heading>
         <div className="faq-grid" role="group" aria-label="Preguntas y respuestas frecuentes">
           {faqs.map((faq, i) => (

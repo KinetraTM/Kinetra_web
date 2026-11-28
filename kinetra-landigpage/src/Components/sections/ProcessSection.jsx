@@ -23,12 +23,13 @@ export default function ProcessSection() {
   const { inView, className: animClass } = useInView('fade-up', 0.2, ref)
 
   return (
-    <Section id="proceso" ref={ref} className={`process-section ${animClass}`}>
+    <Section id="proceso" ref={ref} className={`process-section ms-reveal ${animClass}`}>
       <Container>
-        <Heading level={2} className="text-display-md process-title">
-          Nuestro proceso de trabajo
+        <span className="text-label" style={{ marginBottom: 'var(--space-4)' }}>04 — Proceso</span>
+        <Heading level={2} className="text-display-xxl process-title" style={{ marginTop: 'var(--space-3)', maxWidth: '16ch' }}>
+          Del diagnóstico a la emisión.
         </Heading>
-        <p className="process-sub text-body" style={{ maxWidth: 640 }}>
+        <p className="process-sub text-body" style={{ marginTop: 'var(--space-6)', maxWidth: 640 }}>
           Metodología ágil y transparente: resultados claros en cada entrega, sin sorpresas.
         </p>
 

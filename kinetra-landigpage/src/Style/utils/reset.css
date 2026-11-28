@@ -22,7 +22,14 @@ html {
 /* Corre el bug de Internet Explorer con el overflow. */
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+html {
+  scroll-behavior: smooth;
+  @media (prefers-reduced-motion: reduce) { scroll-behavior: auto; }
 }
 
 /* Destaca el texto para todos los dispositivos. */

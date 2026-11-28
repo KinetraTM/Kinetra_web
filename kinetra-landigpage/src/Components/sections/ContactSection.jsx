@@ -50,12 +50,13 @@ export default function ContactSection({ onSuccess }) {
   }
 
   return (
-    <Section id="contacto" ref={ref} className={`contact-section ${animClass}`}>
+    <Section id="contacto" ref={ref} className={`contact-section ms-reveal ${animClass}`}>
       <Container>
-        <Heading level={2} className="text-display-md contact-title">
+        <span className="text-label" style={{ marginBottom: 'var(--space-4)' }}>08 — Contacto</span>
+        <Heading level={2} className="text-display-xxl contact-title" style={{ marginTop: 'var(--space-3)', maxWidth: '16ch' }}>
           ¿Conoce cómo podemos ayudarte?
         </Heading>
-        <p className="contact-sub text-body" style={{ maxWidth: 520 }}>
+        <p className="contact-sub text-body" style={{ marginTop: 'var(--space-6)', maxWidth: 520 }}>
           Dinos tu proyecto y te respondemos en 24-48h. Sin compromiso.
         </p>
 
