@@ -11,28 +11,18 @@ body {
 
 .tv-app {
   position: relative;
-  width: min(100%, 1480px);
-  margin-inline: auto;
-  padding: clamp(0.75rem, 2.5vw, 2.25rem);
-}
-
-.tv-app__vent {
-  height: 14px;
-  margin: 0 auto 0.5rem;
-  width: min(70%, 720px);
-  border-radius: 3px;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(8, 11, 17, 0.75) 0 6px,
-    transparent 6px 14px
-  );
-  opacity: 0.8;
+  width: 98vw;
+  height: 90vh;
+  margin: 5vh auto;
+  padding: 0;
+  overflow: visible;
 }
 
 .tv-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(200px, 19vw, 268px);
   gap: clamp(0.75rem, 1.8vw, 1.5rem);
+  height: 100%;
   padding: clamp(0.75rem, 1.8vw, 1.5rem);
   border: 1px solid
     color-mix(in srgb, var(--tv-casing-accent) 45%, var(--tv-casing));
@@ -49,26 +39,27 @@ body {
     inset 0 -2px 0 rgba(0, 0, 0, 0.35);
 }
 
-.tv-app__feet {
+/* .tv-app__feet {
   display: flex;
   justify-content: space-between;
   width: 74%;
   margin: 0.35rem auto 0;
-}
+} */
 
-.tv-app__feet span {
+/* .tv-app__feet span {
   width: 70px;
   height: 12px;
   border-radius: 0 0 8px 8px;
   background: #12161c;
 }
+*/
 
 /* ---------- Tubo ---------- */
 
 .tv-screen {
   position: relative;
   min-width: 0;
-  aspect-ratio: 16 / 10;
+  /*aspect-ratio: 16 / 10;*/
   min-height: 320px;
   padding: clamp(8px, 1.2vw, 16px);
   border-radius: 24px / 18px;
