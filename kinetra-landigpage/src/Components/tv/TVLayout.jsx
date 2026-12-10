@@ -102,12 +102,13 @@ export default function TVLayout() {
     setPower(true)
     setPhase('start')
     playPower(true)
+    showOsd('KINETRA', 'cyan')
     later(() => {
       setPhase('on')
       transitioning.current = false
       const info = CHANNELS[channelRef.current]
       showOsd(info ? `${info.code} · ${info.name}` : 'CH 404 · SIN SEÑAL', info ? 'cyan' : 'coral')
-    }, 520)
+    }, 1500)
   }, [later, playPower, power, showOsd])
 
   /* Ráfaga de nieve + OSD en cada cambio de ruta, sin reiniciar la tele. */
@@ -142,7 +143,6 @@ export default function TVLayout() {
 
   return (
     <div className="tv-app">
-      <div className="tv-app__vent" aria-hidden="true" />
       <div className="tv-body">
         <CRTScreen
           burst={burst}

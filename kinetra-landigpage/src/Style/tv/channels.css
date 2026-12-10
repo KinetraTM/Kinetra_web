@@ -3,10 +3,12 @@
    ========================================================= */
 
 .tv-channel {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.7rem, 1.6vw, 1.15rem);
+  /* Centrar el bloque dentro del tubo y evitar que herede alineación global de 'section' */
+  width: 100%;
   max-width: 78ch;
+  margin-inline: auto;
+  padding-block: 0;
+  align-items: stretch;
 }
 
 .tv-eyebrow {

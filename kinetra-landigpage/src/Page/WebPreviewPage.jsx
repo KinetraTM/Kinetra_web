@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import PortfolioNav from '../components/layout/PortfolioNav'
+//import PortfolioNav from '../components/layout/PortfolioNav'
 import Container from '../components/ui/Container'
 import Heading from '../components/ui/Heading'
 import SiteMockup from '../components/ui/SiteMockup'
