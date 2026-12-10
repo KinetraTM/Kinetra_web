@@ -1,11 +1,11 @@
-import { withBase } from '../../utils/basePath'
-import '../../Style/layout/components.css'
+import { withBase } from "../../../utils/basePath";
+import "../../Style/layout/components.css";
 
 /* Icon wrapper — usado con svg inline desde Asset/icons/ */
 const Icon = ({
   name,
-  size = '1.25rem',
-  className = '',
+  size = "1.25rem",
+  className = "",
   style = {},
   ...props
 }) => (
@@ -19,8 +19,8 @@ const Icon = ({
     aria-hidden="true"
     {...props}
   >
-    <use href={`${withBase('/icons.svg')}#${name}`} />
+    <use href={`${withBase("/icons.svg")}#${name}`} />
   </svg>
-)
+);
 
-export default Icon
+export default Icon;

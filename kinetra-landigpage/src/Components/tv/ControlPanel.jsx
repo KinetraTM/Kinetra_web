@@ -2,11 +2,18 @@ import { NavLink } from 'react-router-dom'
 import RotaryKnob from './RotaryKnob'
 import { CHANNELS, NAV_CHANNELS } from '../../data/channels'
 
-/* Panel físico: perillas, botones, LED y altavoz.
-   La NAV usa NavLink: la ruta activa enciende el indicador del botón. */
+/* Panel físico: perilla única, navbar y grilla de botonera.
+   Layout vertical (desktop):
+   1. KINETRA
+   2. Perilla única read‑only centrada
+   3. POWER
+   4. Navbar (tv‑controls__nav, sin cambios)
+   5. Grilla 2×2: VOL↑/VOL↓ a la izquierda, CH↑/CH↓ a la derecha
+   6. Altavoz + hint
+   Layout móvil (≤860px): grid de 2 columnas (perilla izquierda | navbar+power arriba + grilla abajo a la derecha).
+*/
 
 const channelRotation = (value) => -135 + (value / (CHANNELS.length - 1)) * 270
-const volumeRotation = (value) => -135 + (value / 100) * 270
 
 export default function ControlPanel({
   channel,
@@ -18,14 +25,16 @@ export default function ControlPanel({
   onPower,
   onInteract,
 }) {
+  const handleChannel = (delta) => {
+    if (!power) return
+    onInteract?.()
+    onChannelChange(channel + delta)
+  }
+
+  /* La navbar usa NavLink (SPA). Si la TV está apagada se bloquea la navegación. */
   const handleNavClick = (event) => {
     onInteract?.()
     if (!power) event.preventDefault()
-  }
-
-  const step = (delta) => {
-    onInteract?.()
-    onChannelChange(channel + delta)
   }
 
   return (
@@ -43,7 +52,8 @@ export default function ControlPanel({
         <span>TRINITRON 2000</span>
       </button>
 
-      <div className="tv-controls__knobs">
+      {/* ── Perilla única read‑only (centrada horizontalmente) ── */}
+      <div className="tv-controls__tuner">
         <RotaryKnob
           label="CH SELECTOR"
           display={channelLabel}
@@ -52,25 +62,15 @@ export default function ControlPanel({
           max={CHANNELS.length - 1}
           step={1}
           rotationFor={channelRotation}
-          onChange={onChannelChange}
-          onTap={() => onChannelChange(channel + 1)}
-          onInteract={onInteract}
+          // readOnly: sin clic, drag, ni teclado. Solo rota visualmente.
+          readOnly={true}
+          // usamos el valor actual del prop; RotaryKnob mapea --knob-rotation con
+          // rotationFor(value) que dependerá del channel que recibe TVLayout.
           disabled={!power}
-        />
-        <RotaryKnob
-          label="VOL / AUDIO"
-          display={`${volume}%`}
-          value={volume}
-          min={0}
-          max={100}
-          step={5}
-          rotationFor={volumeRotation}
-          onChange={onVolumeChange}
-          onTap={() => onVolumeChange(volume + 5)}
-          onInteract={onInteract}
         />
       </div>
 
+      {/* ── Botón POWER ── */}
       <div className="tv-controls__buttons">
         <button
           type="button"
@@ -83,6 +83,7 @@ export default function ControlPanel({
         </button>
       </div>
 
+      {/* ── Navbar de secciones ── */}
       <div className="tv-controls__nav" aria-label="Navegación por secciones">
         {NAV_CHANNELS.map((section) => (
           <NavLink
@@ -98,25 +99,51 @@ export default function ControlPanel({
         ))}
       </div>
 
-      <div className="tv-controls__stepper">
-        <button
-          type="button"
-          className="tv-step-btn"
-          onClick={() => step(-1)}
-          aria-label="Canal anterior"
+      {/* ── Grilla 2×2: VOL y CH ── */}
+      <div className="tv-controls__pad">
+        <div
+          className="tv-controls__pad-col"
+          role="group"
+          aria-label="Volumen"
         >
-          CH ▲
-        </button>
-        <button
-          type="button"
-          className="tv-step-btn"
-          onClick={() => step(1)}
-          aria-label="Canal siguiente"
+          <button
+            type="button"
+            className="tv-step-btn"
+            onClick={() => onVolumeChange(volume + 5)}
+          >
+            VOL↑
+          </button>
+          <button
+            type="button"
+            className="tv-step-btn"
+            onClick={() => onVolumeChange(volume - 5)}
+          >
+            VOL↓
+          </button>
+        </div>
+        <div
+          className="tv-controls__pad-col"
+          role="group"
+          aria-label="Canal"
         >
-          CH ▼
-        </button>
+          <button
+            type="button"
+            className="tv-step-btn"
+            onClick={() => handleChannel(1)}
+          >
+            CH↑
+          </button>
+          <button
+            type="button"
+            className="tv-step-btn"
+            onClick={() => handleChannel(-1)}
+          >
+            CH↓
+          </button>
+        </div>
       </div>
 
+      {/* ── Altavoz y hint ── */}
       <div className="tv-speaker" aria-hidden="true">
         {Array.from({ length: 14 }, (_, index) => (
           <span key={index} />

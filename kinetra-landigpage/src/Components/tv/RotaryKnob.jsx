@@ -1,6 +1,7 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 
-/* Perilla genérica: clic, arrastre vertical, rueda y teclado. */
+/* Perilla genérica: clic, arrastre vertical, rueda y teclado.
+   readOnly: cuando es true la perilla solo rota visualmente, sin interacción. */
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
@@ -16,8 +17,12 @@ export default function RotaryKnob({
   onTap,
   onInteract,
   disabled = false,
+  pixelsPerStep = 8,
+  readOnly = false,
 }) {
   const dragRef = useRef(null)
+  const [isDragging, setIsDragging] = useState(false)
+  const [dragValue, setDragValue] = useState(value)
 
   const commit = (next) => {
     const rounded = clamp(Math.round(next / step) * step, min, max)
@@ -27,41 +32,76 @@ export default function RotaryKnob({
     }
   }
 
+  // Cuando readOnly es true, always use the prop `value` for rotation
+  // y evitamos cualquier evento de entrada.
+  const effectiveValue = readOnly ? value : dragValue
+
   const handlePointerDown = (event) => {
-    if (disabled) return
-    dragRef.current = { startY: event.clientY, startValue: value, moved: false }
+    if (disabled || readOnly) return
+    if (event.button !== 0 && !event.touches) return
+    dragRef.current = {
+      startY: event.clientY,
+      startX: event.clientX,
+      startValue: value,
+      moved: false,
+      pointerId: event.pointerId,
+    }
     try {
       event.currentTarget.setPointerCapture(event.pointerId)
     } catch {
       /* Captura opcional según navegador */
     }
+    setIsDragging(true)
+    setDragValue(value)
   }
 
   const handlePointerMove = (event) => {
     if (!dragRef.current) return
-    const delta = dragRef.current.startY - event.clientY
+    const { pointerId, startValue, startY, startX } = dragRef.current
+
+    // Verificar que sigue siendo el puntero correcto
+    if (event.pointerId !== pointerId) return
+
+    // Comprobar si se movió lo suficiente como para ser drag
+    const deltaY = startY - event.clientY
+    const deltaX = event.clientX - startX
+    const delta = deltaY || deltaX || 0
+
     if (Math.abs(delta) > 3) dragRef.current.moved = true
-    commit(dragRef.current.startValue + (delta / 8) * step)
+
+    // Calcular nuevo valor continuo basado en el movimiento vertical
+    const primaryDelta = deltaY !== undefined ? deltaY : deltaX
+    const nextValue = startValue + (primaryDelta / pixelsPerStep) * step
+
+    setDragValue(nextValue)
+    commit(nextValue)
   }
 
-  const handlePointerUp = () => {
+  const handlePointerUp = (event) => {
     if (!dragRef.current) return
-    const wasTap = !dragRef.current.moved
+    const { pointerId } = dragRef.current
+
+    // Verificar que sigue siendo el puntero correcto (mouse soltado fuera)
+    if (event.pointerId !== pointerId && event.button !== 2) return
+
+    setIsDragging(false)
     dragRef.current = null
-    if (wasTap) {
-      onTap?.()
-      onInteract?.()
-    }
+  }
+
+  const handlePointerCancel = () => {
+    if (!dragRef.current) return
+    setIsDragging(false)
+    dragRef.current = null
   }
 
   const handleWheel = (event) => {
-    if (disabled) return
+    if (disabled || readOnly) return
     event.preventDefault()
     commit(value + (event.deltaY < 0 ? step : -step))
   }
 
   const handleKeyDown = (event) => {
-    if (disabled) return
+    if (disabled || readOnly) return
     if (['ArrowUp', 'ArrowRight'].includes(event.key)) {
       event.preventDefault()
       commit(value + step)
@@ -78,20 +118,20 @@ export default function RotaryKnob({
   return (
     <div className="tv-knob-unit">
       <div
-        className={`tv-knob ${disabled ? 'tv-knob--disabled' : ''}`}
+        className={`tv-knob ${disabled ? 'tv-knob--disabled' : readOnly ? 'tv-knob--reactive' : isDragging ? 'tv-knob--dragging' : ''}`}
         role="slider"
-        tabIndex={disabled ? -1 : 0}
+        tabIndex={disabled ? -1 : readOnly ? -1 : 0}
         aria-label={label}
         aria-valuemin={min}
         aria-valuemax={max}
-        aria-valuenow={value}
+        aria-valuenow={effectiveValue}
         aria-valuetext={display}
-        aria-disabled={disabled}
-        style={{ '--knob-rotation': `${rotationFor(value)}deg` }}
+        aria-disabled={disabled || readOnly}
+        style={{ '--knob-rotation': `${rotationFor(effectiveValue)}deg` }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
         onWheel={handleWheel}
         onKeyDown={handleKeyDown}
       >
