@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { processSteps } from '../../../data/channels'
 
 /* CH 04 — PROCESO: secuencia de emisión, paso a paso. */
@@ -23,10 +22,6 @@ export default function ProcessChannel() {
           </li>
         ))}
       </ol>
-
-      <Link to="/contacto" className="tv-btn tv-btn--primary">
-        Iniciar sintonía
-      </Link>
     </section>
   )
 }

@@ -769,6 +769,166 @@
   }
 }
 
+/* ---------- Documentos legales (Términos / Privacidad) ---------- */
+
+.tv-channel--legal {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.7rem;
+  max-width: 76ch;
+  padding-block: 0;
+}
+
+.tv-legal__meta {
+  margin: 0;
+  color: var(--crt-text-muted);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+}
+
+.tv-legal__meta strong {
+  color: var(--phosphor-amber);
+  font-weight: 700;
+}
+
+.tv-legal__index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.35rem 0.9rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--phosphor-cyan) 22%, transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--crt-surface) 82%, transparent);
+}
+
+.tv-legal__index a {
+  display: flex;
+  gap: 0.45rem;
+  align-items: baseline;
+  color: var(--crt-text-muted);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.74rem;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.tv-legal__index a:hover,
+.tv-legal__index a:focus-visible {
+  color: var(--phosphor-cyan);
+}
+
+.tv-legal__index span {
+  color: var(--phosphor-amber);
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.tv-legal__sections {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.tv-legal__section {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--phosphor-cyan) 20%, transparent);
+  border-radius: 4px;
+  background: var(--crt-surface);
+  scroll-margin-top: 1rem;
+}
+
+.tv-legal__section h3 {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin: 0 0 0.3rem;
+  color: var(--crt-text);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+}
+
+.tv-legal__section h3 span {
+  color: var(--phosphor-amber);
+  font-size: 0.7rem;
+}
+
+.tv-legal__section p {
+  margin: 0;
+  color: var(--crt-text-muted);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.tv-legal__section p + p,
+.tv-legal__section p + ul {
+  margin-top: 0.45rem;
+}
+
+.tv-legal__section ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.45rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--crt-text-muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.tv-legal__section li::marker {
+  color: var(--phosphor-cyan);
+}
+
+.tv-legal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Chips legales (pie de Contacto): visibles, pero secundarios. */
+.tv-legal-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--phosphor-cyan) 30%, transparent);
+  border-radius: 3px;
+  background: rgba(5, 8, 18, 0.35);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.tv-legal-link:hover,
+.tv-legal-link:focus-visible {
+  color: var(--phosphor-amber);
+  border-color: var(--phosphor-amber);
+  background: rgba(255, 184, 0, 0.08);
+}
+
+@media (max-width: 640px) {
+  .tv-channel--legal {
+    gap: 0.6rem;
+  }
+
+  .tv-legal__index {
+    grid-template-columns: 1fr;
+    padding: 0.6rem 0.7rem;
+  }
+
+  .tv-legal__section {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .tv-legal__section p,
+  .tv-legal__section ul {
+    font-size: 0.8rem;
+  }
+}
+
 /* Páginas auxiliares (vista previa / legal) dentro del tubo. */
 .tv-channel--screen-page {
   max-width: none;

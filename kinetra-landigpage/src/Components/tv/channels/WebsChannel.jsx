@@ -30,9 +30,6 @@ export default function WebsChannel() {
       </ul>
 
       <div className="tv-actions">
-        <Link to="/contacto" className="tv-btn tv-btn--primary">
-          Quiero una web así
-        </Link>
         <Link to="/proyectos" className="tv-btn tv-btn--ghost">
           Ver proyectos
         </Link>

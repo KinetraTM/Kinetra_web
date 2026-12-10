@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { services } from '../../../data/channels'
 
 /* CH 02 — SERVICIOS */
@@ -25,10 +24,6 @@ export default function ServicesChannel() {
           </li>
         ))}
       </ul>
-
-      <Link to="/contacto" className="tv-btn tv-btn--primary">
-        Solicitar cotización
-      </Link>
     </section>
   )
 }
