@@ -6,21 +6,21 @@
       // Recupera la subruta original tras el fallback 404 de GitHub Pages.
       // 404.html redirige a /<base>/?/<ruta>; el router debe ver /<base>/<ruta>.
       (function () {
-        var location = window.location
-        if (location.search[1] !== '/') return
+        var location = window.location;
+        if (location.search[1] !== "/") return;
         var decoded = location.search
           .slice(1)
-          .split('&')
+          .split("&")
           .map(function (part) {
-            return part.replace(/~and~/g, '&')
+            return part.replace(/~and~/g, "&");
           })
-          .join('?')
+          .join("?");
         window.history.replaceState(
           null,
           null,
-          location.pathname.replace(/\/$/, '') + decoded + location.hash,
-        )
-      })()
+          location.pathname.replace(/\/$/, "") + decoded + location.hash,
+        );
+      })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,7 +28,7 @@
       href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" type="image/jpeg" href="/icon-kinetra.jpeg" />
+    <link rel="icon" type="image/jpeg" href="/icon-kinetra.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#232730" />
     <link rel="canonical" href="https://kinetra.dev/" />
