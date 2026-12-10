@@ -70,10 +70,13 @@ export default function ContactChannel() {
         </form>
       )}
 
-      <nav className="tv-footer-links" aria-label="Enlaces adicionales">
-        <Link to="/webs">/webs</Link>
-        <Link to="/terminos">/terminos</Link>
-        <Link to="/privacidad">/privacidad</Link>
+      <nav className="tv-footer-links" aria-label="Documentos legales">
+        <Link to="/terminos" className="tv-legal-link">
+          /terminos
+        </Link>
+        <Link to="/privacidad" className="tv-legal-link">
+          /privacidad
+        </Link>
       </nav>
     </section>
   )

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { projects } from '../../../data/channels'
 
 /* CH 05 — PROYECTOS (vitrina estilo emisión en vivo) */
@@ -49,10 +48,6 @@ export default function ProjectsChannel() {
           </div>
         </div>
       </div>
-
-      <Link to="/contacto" className="tv-btn tv-btn--primary">
-        Encargar uno similar
-      </Link>
     </section>
   )
 }

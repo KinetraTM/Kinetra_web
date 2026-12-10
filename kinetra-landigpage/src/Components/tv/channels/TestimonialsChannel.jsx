@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { testimonials } from '../../../data/channels'
 
 /* CH 06 — TESTIMONIOS: reseñas en formato de emisiones grabadas. */
@@ -26,10 +25,6 @@ export default function TestimonialsChannel() {
           </li>
         ))}
       </ul>
-
-      <Link to="/contacto" className="tv-btn tv-btn--primary">
-        Ser el próximo caso
-      </Link>
     </section>
   )
 }

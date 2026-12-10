@@ -12,6 +12,13 @@ const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const wrapChannel = (value) =>
   ((value % CHANNELS.length) + CHANNELS.length) % CHANNELS.length;
 
+/* Etiquetas de las páginas legales: no son canales del dial, pero el OSD
+   no debe anunciarlas como "sin señal". */
+const PAGE_INFO = {
+  "/terminos": { code: "DOC", name: "TÉRMINOS" },
+  "/privacidad": { code: "DOC", name: "PRIVACIDAD" },
+};
+
 export default function TVLayout() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -32,7 +39,7 @@ export default function TVLayout() {
   const transitioning = useRef(false);
   const powerRef = useRef(power);
   const channelRef = useRef(channelIndex);
-  const previousLocationKey = useRef(location.key);
+  const previousPathname = useRef(location.pathname);
 
   useEffect(() => {
     powerRef.current = power;
@@ -76,6 +83,8 @@ export default function TVLayout() {
 
   const adjustVolume = useCallback(
     (next) => {
+      /* Con el tubo apagado el panel no tiene energía: solo queda el tacto. */
+      if (!powerRef.current) return;
       const target = clamp(next, 0, 100);
       if (target === volume) return;
       setVolume(target);
@@ -107,6 +116,8 @@ export default function TVLayout() {
     setPhase("start");
     playPower(true);
     showOsd("KINETRA", "cyan");
+    /* Cada encendido vuelve a sintonizar CH 01 · Inicio. */
+    if (channelRef.current !== 0) navigate(CHANNELS[0].path);
     later(() => {
       setPhase("on");
       transitioning.current = false;
@@ -116,16 +127,21 @@ export default function TVLayout() {
         info ? "cyan" : "coral",
       );
     }, 1500);
-  }, [later, playPower, power, showOsd]);
+  }, [later, navigate, playPower, power, showOsd]);
 
-  /* Ráfaga de nieve + OSD en cada cambio de ruta, sin reiniciar la tele. */
+  /* Ráfaga de nieve + OSD en cada cambio de ruta, sin reiniciar la tele.
+     Las anclas internas (hash) no disparan la ráfaga. */
   useEffect(() => {
-    if (previousLocationKey.current === location.key) return;
-    previousLocationKey.current = location.key;
+    if (previousPathname.current === location.pathname) return;
+    previousPathname.current = location.pathname;
     if (!powerRef.current) return;
+    /* El encendido ya trae su propia secuencia de OSD/nieve. */
+    if (transitioning.current) return;
     setBurst(true);
     playStatic();
-    const info = CHANNELS[getChannelIndex(location.pathname)];
+    const info =
+      CHANNELS[getChannelIndex(location.pathname)] ??
+      PAGE_INFO[location.pathname];
     showOsd(
       info ? `${info.code} · ${info.name}` : "CH 404 · SIN SEÑAL",
       info ? "cyan" : "coral",
