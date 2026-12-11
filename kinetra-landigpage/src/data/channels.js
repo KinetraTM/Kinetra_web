@@ -44,12 +44,6 @@ export const CHANNELS = [
 
 export const NAV_CHANNELS = CHANNELS.filter((channel) => channel.navLabel);
 
-export const COLOR_MODES = [
-  { id: 0, name: "TRINITRON ESTÁNDAR", short: "TRINITRON" },
-  { id: 1, name: "NEON OVERDRIVE", short: "NEON" },
-  { id: 2, name: "WARM 80S SUNSET", short: "WARM 80s" },
-];
-
 /* El pathname de useLocation ya viene sin basename. */
 export function getChannelIndex(pathname = "/") {
   const clean = pathname.replace(/\/+$/, "") || "/";
