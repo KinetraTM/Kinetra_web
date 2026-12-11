@@ -580,7 +580,12 @@ button.tv-controls__brand:hover {
   box-shadow: 0 0 8px var(--phosphor-cyan);
 }
 
-/* CH 08 · Contacto: fila completa bajo la grilla 2×3, misma proporción que POWER. */
+/* CH 01 · Inicio: fila completa arriba (mismas proporciones que Contacto). */
+.tv-nav-btn--home {
+  grid-column: 1 / -1;
+}
+
+/* CH 08 · Contacto: fila completa bajo la grilla de secciones, misma proporción que POWER. */
 .tv-nav-btn--contact {
   grid-column: 1 / -1;
 }
