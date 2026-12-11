@@ -1,4 +1,4 @@
-import { withBase } from "../../../utils/basePath";
+import { withBase } from "../../utils/basePath";
 import "../../Style/layout/components.css";
 
 /* Icon wrapper — usado con svg inline desde Asset/icons/ */
