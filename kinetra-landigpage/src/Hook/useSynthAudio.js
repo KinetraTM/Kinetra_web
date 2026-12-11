@@ -34,6 +34,22 @@ export default function useSynthAudio(volume) {
     return ctxRef.current
   }, [])
 
+  /* Desbloqueo único del audio en la primera interacción: el estado lógico
+     arranca al 50%, pero el navegador solo permite activar el contexto desde
+     un gesto del usuario (políticas de autoplay). */
+  useEffect(() => {
+    const events = ['pointerdown', 'keydown', 'touchstart']
+    const unlock = () => {
+      ensureContext()
+      events.forEach((name) => window.removeEventListener(name, unlock))
+    }
+    events.forEach((name) =>
+      window.addEventListener(name, unlock, { passive: true }),
+    )
+    return () =>
+      events.forEach((name) => window.removeEventListener(name, unlock))
+  }, [ensureContext])
+
   const canPlay = () => volumeRef.current > 0 && masterRef.current
 
   const playClick = useCallback(() => {

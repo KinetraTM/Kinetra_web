@@ -28,7 +28,7 @@ export default function TVLayout() {
 
   const [power, setPower] = useState(true);
   const [phase, setPhase] = useState("on");
-  const [volume, setVolume] = useState(0);
+  const [volume, setVolume] = useState(50);
   const [colorMode] = useState(0);
   const [osd, setOsd] = useState(null);
   const [burst, setBurst] = useState(false);

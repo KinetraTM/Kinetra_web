@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import RotaryKnob from './RotaryKnob'
 import { CHANNELS, NAV_CHANNELS } from '../../data/channels'
 
@@ -12,12 +12,18 @@ import { CHANNELS, NAV_CHANNELS } from '../../data/channels'
    5. Grilla 2×2 VOL/CH
    6. Altavoz + hint
    Mobile (≤860px): “chin” slim con POWER | CH− [CH] CH+ | CANALES.
-   El mismo deck se reutiliza como mando desplegable sobre la pantalla.
+   El mismo deck se reutiliza como mando desplegable sobre la pantalla; allí
+   la perilla y la grilla VOL/CH se ocultan y queda solo la botonera de canales.
+   El cierre del mando espera al final real de la transición y recién ahí
+   navega, para que el deslizamiento nunca se corte.
    Con power=false todos los controles pasan a estado sin energía: mantienen
    el hundido físico pero no ejecutan acciones ni emiten sonido.
 */
 
 const channelRotation = (value) => -135 + (value / (CHANNELS.length - 1)) * 270
+
+/* Fallback por si el navegador no emite transitionend (p. ej. pestaña oculta). */
+const REMOTE_CLOSE_FALLBACK_MS = 900
 
 export default function ControlPanel({
   channel,
@@ -30,26 +36,95 @@ export default function ControlPanel({
   onInteract,
 }) {
   const location = useLocation()
-  const [remoteRequested, setRemoteRequested] = useState(false)
-  const [remoteAnchorKey, setRemoteAnchorKey] = useState(location.key)
+  const navigate = useNavigate()
+  const [remotePhase, setRemotePhase] = useState('closed')
+  const remotePhaseRef = useRef('closed')
+  const closeTimerRef = useRef(null)
+  const pendingActionRef = useRef(null)
   const remoteToggleRef = useRef(null)
   const closeButtonRef = useRef(null)
+  const lastLocationKey = useRef(location.key)
 
-  /* Se repliega solo al navegar (location.key cambia) o al apagar la TV. */
-  const remoteOpen =
-    remoteRequested && power && remoteAnchorKey === location.key
+  const remoteOpen = remotePhase === 'open'
+  const remoteClosing = remotePhase === 'closing'
+
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current === null) return
+    window.clearTimeout(closeTimerRef.current)
+    closeTimerRef.current = null
+  }, [])
+
+  const openRemote = useCallback(() => {
+    clearCloseTimer()
+    pendingActionRef.current = null
+    remotePhaseRef.current = 'open'
+    setRemotePhase('open')
+  }, [clearCloseTimer])
+
+  const finishClose = useCallback(() => {
+    clearCloseTimer()
+    if (remotePhaseRef.current !== 'closing') return
+    remotePhaseRef.current = 'closed'
+    setRemotePhase('closed')
+    const action = pendingActionRef.current
+    pendingActionRef.current = null
+    action?.()
+  }, [clearCloseTimer])
+
+  /* Inicia el repliegue y mantiene el deck visible hasta que la transición
+     de transform termina de verdad (transitionend), no con un timer fijo. */
+  const closeRemote = useCallback(
+    (restoreFocus = true) => {
+      if (remotePhaseRef.current === 'closed') return
+      if (remotePhaseRef.current === 'closing') {
+        if (restoreFocus) remoteToggleRef.current?.focus()
+        return
+      }
+
+      clearCloseTimer()
+      remotePhaseRef.current = 'closing'
+      setRemotePhase('closing')
+      closeTimerRef.current = window.setTimeout(
+        finishClose,
+        REMOTE_CLOSE_FALLBACK_MS,
+      )
+
+      if (restoreFocus) remoteToggleRef.current?.focus()
+    },
+    [clearCloseTimer, finishClose],
+  )
+
+  /* Finaliza el cierre cuando el deslizamiento terminó realmente. */
+  const handleDeckTransitionEnd = (event) => {
+    if (event.target !== event.currentTarget) return
+    if (event.propertyName !== 'transform') return
+    if (remotePhaseRef.current !== 'closing') return
+    /* Si aún no salió del viewport, era el transitionend de la apertura. */
+    const { top } = event.currentTarget.getBoundingClientRect()
+    if (top < window.innerHeight) return
+    finishClose()
+  }
+
+  useEffect(() => () => clearCloseTimer(), [clearCloseTimer])
+
+  /* Se repliega al navegar (NavLink, logo o atrás/adelante del historial). */
+  useEffect(() => {
+    if (lastLocationKey.current === location.key) return
+    lastLocationKey.current = location.key
+    pendingActionRef.current = null
+    closeRemote(false)
+  }, [location.key, closeRemote])
 
   /* Escape cierra el mando y devuelve el foco al botón que lo abrió. */
   useEffect(() => {
     if (!remoteOpen) return undefined
     const handleKeyDown = (event) => {
       if (event.key !== 'Escape') return
-      setRemoteRequested(false)
-      remoteToggleRef.current?.focus()
+      closeRemote(true)
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [remoteOpen])
+  }, [remoteOpen, closeRemote])
 
   /* Al abrir, el foco va al cierre del mando. */
   useEffect(() => {
@@ -57,48 +132,50 @@ export default function ControlPanel({
     closeButtonRef.current?.focus()
   }, [remoteOpen])
 
-  const closeRemote = () => {
-    setRemoteRequested(false)
-    remoteToggleRef.current?.focus()
-  }
-
   const toggleRemote = () => {
     if (!power) return
     onInteract?.()
-    if (remoteOpen) {
-      setRemoteRequested(false)
+    if (remotePhase === 'open') {
+      closeRemote(true)
       return
     }
-    setRemoteAnchorKey(location.key)
-    setRemoteRequested(true)
+    openRemote()
   }
 
   /* Apagar la TV también repliega el mando. */
   const handlePowerToggle = () => {
-    setRemoteRequested(false)
+    pendingActionRef.current = null
+    closeRemote(false)
     onPower()
   }
 
   const handleChannel = (delta) => {
     if (!power) return
     onInteract?.()
+    pendingActionRef.current = null
     onChannelChange(channel + delta)
   }
 
   const handleVolume = (delta) => {
     if (!power) return
     onInteract?.()
+    pendingActionRef.current = null
     onVolumeChange(volume + delta)
   }
 
-  /* La navbar usa NavLink (SPA). Si la TV está apagada se bloquea la navegación. */
-  const handleNavClick = (event) => {
+  /* En mobile el mando se repliega primero y la vista se abre al terminar;
+     así el render de la nueva ruta no interrumpe el deslizamiento. */
+  const handleNavClick = (event, to) => {
     if (!power) {
       event.preventDefault()
       return
     }
     onInteract?.()
-    setRemoteRequested(false)
+    if (remotePhaseRef.current === 'open') {
+      event.preventDefault()
+      pendingActionRef.current = () => navigate(to)
+    }
+    closeRemote(false)
   }
 
   return (
@@ -195,7 +272,7 @@ export default function ControlPanel({
       <button
         type="button"
         className={`tv-controls__backdrop${remoteOpen ? ' is-open' : ''}`}
-        onClick={() => setRemoteRequested(false)}
+        onClick={() => closeRemote(true)}
         aria-label="Cerrar control remoto"
         aria-hidden={!remoteOpen}
         tabIndex={remoteOpen ? undefined : -1}
@@ -204,7 +281,10 @@ export default function ControlPanel({
       {/* ── Deck: panel desktop / mando desplegable mobile ── */}
       <div
         id="tv-remote-drawer"
-        className={`tv-controls__deck${remoteOpen ? ' is-open' : ''}`}
+        className={`tv-controls__deck${remoteOpen ? ' is-open' : ''}${
+          remoteClosing ? ' is-closing' : ''
+        }`}
+        onTransitionEnd={handleDeckTransitionEnd}
       >
         <div className="tv-controls__drawer-head">
           <button
@@ -213,7 +293,12 @@ export default function ControlPanel({
             onClick={() => {
               if (!power) return
               onInteract?.()
-              setRemoteRequested(false)
+              if (remotePhaseRef.current === 'open') {
+                pendingActionRef.current = () => onChannelChange(0)
+                closeRemote(false)
+                return
+              }
+              closeRemote(false)
               onChannelChange(0)
             }}
             aria-label="KINETRA — volver a CH 01 Inicio"
@@ -226,7 +311,7 @@ export default function ControlPanel({
             ref={closeButtonRef}
             type="button"
             className="tv-drawer__close"
-            onClick={closeRemote}
+            onClick={() => closeRemote(true)}
             aria-label="Cerrar control remoto"
           >
             Cerrar ✕
@@ -271,7 +356,7 @@ export default function ControlPanel({
               <NavLink
                 key={section.id}
                 to={section.path}
-                onClick={handleNavClick}
+                onClick={(event) => handleNavClick(event, section.path)}
                 aria-disabled={!power}
                 tabIndex={power ? undefined : -1}
                 className={({ isActive }) =>
@@ -285,7 +370,7 @@ export default function ControlPanel({
             {/* Acceso directo a CH 08 · Contacto: fila completa bajo la grilla 2×3. */}
             <NavLink
               to="/contacto"
-              onClick={handleNavClick}
+              onClick={(event) => handleNavClick(event, '/contacto')}
               aria-disabled={!power}
               tabIndex={power ? undefined : -1}
               className={({ isActive }) =>

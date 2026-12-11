@@ -913,10 +913,10 @@ button.tv-controls__brand:hover {
     );
     z-index: 40;
     display: grid;
-    grid-template-columns: minmax(120px, 0.8fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "head head"
-      "left right";
+      "head"
+      "right";
     align-items: start;
     gap: 0.8rem;
     max-height: calc(100vh - var(--chin-h) - 2rem);
@@ -929,16 +929,25 @@ button.tv-controls__brand:hover {
     box-shadow:
       0 24px 60px rgba(0, 0, 0, 0.6),
       inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    transform: translateY(calc(100% + 1rem));
+    /* Distancia fija: no depende de la altura del deck, así el destino del
+       deslizamiento no cambia si el contenido se reacomoda al navegar. */
+    transform: translateY(calc(100vh + 2rem));
+    transform: translateY(calc(100dvh + 2rem));
     visibility: hidden;
-    transition:
-      transform 300ms cubic-bezier(0.4, 0, 0.2, 1),
-      visibility 300ms;
+    will-change: transform;
+    transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .tv-controls__deck.is-open {
     transform: translateY(0);
     visibility: visible;
+  }
+
+  /* Fase de salida: el deck sigue visible durante toda la transición y deja
+     de aceptar interacción mientras se repliega. */
+  .tv-controls__deck.is-closing {
+    visibility: visible;
+    pointer-events: none;
   }
 
   .tv-controls__drawer-head {
@@ -975,13 +984,15 @@ button.tv-controls__brand:hover {
     background: rgba(0, 240, 255, 0.12);
   }
 
+  /* La perilla CH SELECTOR y POWER son exclusivos de escritorio; el mando
+     mobile es solo una botonera de canales. */
   .tv-controls__col--left {
-    grid-area: left;
+    display: none;
   }
 
   .tv-controls__col--right {
     grid-area: right;
-    padding: 0.6rem;
+    padding: 0.7rem;
     border: 1px solid #10141a;
     border-radius: 10px;
     background: rgba(0, 0, 0, 0.14);
@@ -992,18 +1003,18 @@ button.tv-controls__brand:hover {
     gap: 0.6rem;
   }
 
-  .tv-controls__tuner {
-    margin-block: 0;
-  }
-
   .tv-controls__nav,
   .tv-controls__pad {
     margin-top: 0;
   }
 
-  /* En mobile la perilla no compite con la grilla del mando. */
-  .tv-knob {
-    max-width: clamp(120px, 30vw, 150px);
+  /* VOL/CH ya viven en la barra inferior: sin duplicación ni espacios vacíos. */
+  .tv-controls__pad {
+    display: none;
+  }
+
+  .tv-nav-btn {
+    min-height: 46px;
   }
 
   /* POWER vive en la barra inferior; se oculta del mando. */
@@ -1088,7 +1099,7 @@ button.tv-controls__brand:hover {
   }
 
   .tv-controls__deck {
-    grid-template-columns: minmax(104px, 0.85fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.6rem;
     padding: 0.7rem;
   }
@@ -1098,11 +1109,7 @@ button.tv-controls__brand:hover {
   }
 
   .tv-controls__col--right {
-    padding: 0.5rem;
-  }
-
-  .tv-knob {
-    max-width: clamp(108px, 30vw, 132px);
+    padding: 0.55rem;
   }
 }
 
@@ -1226,7 +1233,8 @@ button.tv-controls__brand:hover {
   }
 
   .tv-knob__face,
-  .tv-screen__content {
+  .tv-screen__content,
+  .tv-controls__deck {
     transition-duration: 1ms !important;
   }
 }
