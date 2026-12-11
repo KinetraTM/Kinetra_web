@@ -1,17 +1,17 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams } from "react-router-dom";
 //import PortfolioNav from '../components/layout/PortfolioNav'
-import Container from '../components/ui/Container'
-import Heading from '../components/ui/Heading'
-import SiteMockup from '../components/ui/SiteMockup'
-import { getWebsite, websites } from '../data/portfolio'
-import { withBase } from '../utils/basePath'
-import '../Style/layout/portfolio.css'
+import Container from "../Components/ui/Container";
+import Heading from "../Components/ui/Heading";
+import SiteMockup from "../components/ui/SiteMockup";
+import { getWebsite, websites } from "../data/portfolio";
+import { withBase } from "../utils/basePath";
+import "../Style/layout/portfolio.css";
 
 /* Vista previa de una posible web, con datos y enlaces a las demás propuestas. */
 
 export default function WebPreviewPage() {
-  const { slug } = useParams()
-  const site = getWebsite(slug)
+  const { slug } = useParams();
+  const site = getWebsite(slug);
 
   return (
     <>
@@ -33,7 +33,9 @@ export default function WebPreviewPage() {
 
               <SiteMockup site={site} />
 
-              <p className="preview-description text-body">{site.description}</p>
+              <p className="preview-description text-body">
+                {site.description}
+              </p>
 
               <div className="preview-columns">
                 <section>
@@ -79,5 +81,5 @@ export default function WebPreviewPage() {
         </Container>
       </main>
     </>
-  )
+  );
 }
