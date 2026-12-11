@@ -9,8 +9,8 @@ import '../Style/layout/portfolio.css'
 /* Vista previa de una posible web, con datos y enlaces a las demás propuestas. */
 
 export default function WebPreviewPage() {
-  const { slug } = useParams()
-  const site = getWebsite(slug)
+  const { slug } = useParams();
+  const site = getWebsite(slug);
 
   return (
     <>
@@ -32,7 +32,9 @@ export default function WebPreviewPage() {
 
               <SiteMockup site={site} />
 
-              <p className="preview-description text-body">{site.description}</p>
+              <p className="preview-description text-body">
+                {site.description}
+              </p>
 
               <div className="preview-columns">
                 <section>
@@ -78,5 +80,5 @@ export default function WebPreviewPage() {
         </Container>
       </main>
     </>
-  )
+  );
 }

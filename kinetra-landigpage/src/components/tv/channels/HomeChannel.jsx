@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom";
 
 /* CH 01 — INICIO */
 
@@ -10,8 +10,10 @@ export default function HomeChannel() {
         Software a medida que <span>digitaliza</span> y crece tu negocio
       </h1>
       <p className="tv-lead">
-        Startups y empresas que necesitan una web, una app o un proceso automatizado sin miedo
-        a la tecnología. Desarrollo a medida, IA y gestión integrada: entregado de la mano.
+        Ayudamos a startups, emprendedores y empresas a transformar sus ideas en
+        soluciones tecnológicas. Desarrollamos plataformas digitales,
+        aplicaciones móviles, sistemas de gestión y automatizaciones
+        personalizadas.
       </p>
 
       <div className="tv-actions">
@@ -25,7 +27,8 @@ export default function HomeChannel() {
 
       <div className="tv-proof">
         <span className="tv-proof__dot" aria-hidden="true" />
-        <strong>20+</strong> clientes digitalizados · señal estable desde 2020
+        <strong>Tecnología que genera resultados</strong> · desde la idea hasta
+        la implementación
       </div>
 
       <div className="tv-signal" aria-hidden="true">
@@ -34,5 +37,5 @@ export default function HomeChannel() {
         ))}
       </div>
     </section>
-  )
+  );
 }

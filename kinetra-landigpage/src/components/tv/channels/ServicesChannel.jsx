@@ -1,4 +1,4 @@
-import { services } from '../../../data/channels'
+import { services } from "../../../data/channels";
 
 /* CH 02 — SERVICIOS */
 
@@ -6,10 +6,12 @@ export default function ServicesChannel() {
   return (
     <section className="tv-channel tv-channel--services">
       <p className="tv-eyebrow">[ CH 02 · SERVICIOS ]</p>
-      <h2 className="tv-headline tv-headline--sm">Lo que podemos construir juntos</h2>
+      <h2 className="tv-headline tv-headline--sm">
+        Lo que podemos construir juntos
+      </h2>
       <p className="tv-lead">
-        Tres líneas de trabajo, una misma promesa: entregas reales, calidad comprobada y un
-        proceso pensado para escalar.
+        Tres áreas de especialización, un mismo objetivo: crear tecnología útil,
+        escalable y enfocada en resolver problemas.
       </p>
 
       <ul className="tv-services">
@@ -25,5 +27,5 @@ export default function ServicesChannel() {
         ))}
       </ul>
     </section>
-  )
+  );
 }
