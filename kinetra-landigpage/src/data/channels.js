@@ -2,7 +2,7 @@
    Cada canal equivale a una ruta del router y a una posición del CH SELECTOR. */
 
 export const CHANNELS = [
-  { id: 0, code: "CH 01", name: "INICIO", path: "/", navLabel: null },
+  { id: 0, code: "CH 01", name: "INICIO", path: "/", navLabel: "Inicio" },
   {
     id: 1,
     code: "CH 02",

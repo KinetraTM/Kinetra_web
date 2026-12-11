@@ -8,7 +8,7 @@ import { CHANNELS, NAV_CHANNELS } from '../../data/channels'
    1. KINETRA
    2. Perilla única read‑only centrada
    3. POWER
-   4. Navbar 2×3 + botón CONTACTO a ancho completo
+   4. Navbar: botón INICIO a ancho completo, grilla 2×3 de secciones y botón CONTACTO a ancho completo
    5. Grilla 2×2 VOL/CH
    6. Altavoz + hint
    Mobile (≤860px): “chin” slim con POWER | CH− [CH] CH+ | CANALES.
@@ -360,14 +360,14 @@ export default function ControlPanel({
                 aria-disabled={!power}
                 tabIndex={power ? undefined : -1}
                 className={({ isActive }) =>
-                  `tv-nav-btn tv-physical-btn${isActive ? ' is-active' : ''}`
+                  `tv-nav-btn tv-physical-btn${section.path === '/' ? ' tv-nav-btn--home' : ''}${isActive ? ' is-active' : ''}`
                 }
               >
                 {section.navLabel}
               </NavLink>
             ))}
 
-            {/* Acceso directo a CH 08 · Contacto: fila completa bajo la grilla 2×3. */}
+            {/* Acceso directo a CH 08 · Contacto: fila completa bajo la grilla de secciones. */}
             <NavLink
               to="/contacto"
               onClick={(event) => handleNavClick(event, '/contacto')}
