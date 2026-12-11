@@ -4,8 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "check:case": "node scripts/check-import-case.mjs",
+    "dev": "node scripts/check-import-case.mjs && vite",
+    "build": "node scripts/check-import-case.mjs && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "deploy:pages": "node scripts/deploy-pages.mjs"

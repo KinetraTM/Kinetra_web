@@ -5,7 +5,7 @@ import Badge from "../ui/Badge";
 import Container from "../ui/Container";
 import Section from "../ui/Section";
 import Icon from "../ui/Icon";
-import useInView from "../../../Hook/useInView";
+import useInView from "../../Hook/useInView";
 import "../../Style/layout/components.css";
 
 /* Servicios — Grid móvil 1 col, tablet 2, desktop 4.

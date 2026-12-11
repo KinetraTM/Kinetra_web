@@ -1,10 +1,9 @@
 import { Link } from "react-router-dom";
-import PortfolioNav from "../assets/components/layout/PortfolioNav";
-import Container from "../assets/components/ui/Container";
-import Heading from "../assets/components/ui/Heading";
-import SiteMockup from "../assets/components/ui/SiteMockup";
+import PortfolioNav from "../components/layout/PortfolioNav";
+import Container from "../components/ui/Container";
+import Heading from "../components/ui/Heading";
+import SiteMockup from "../components/ui/SiteMockup";
 import { websites } from "../data/portfolio";
-import { withBase } from "../utils/basePath";
 import "../Style/layout/portfolio.css";
 
 /* Índice de posibles webs: cada tarjeta abre una vista previa navegable. */
