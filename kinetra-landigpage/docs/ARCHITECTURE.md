@@ -1,6 +1,7 @@
 # Kinetra — Arquitectura de la Aplicación
 
-Documentación de la estructura de carpetas, responsabilidades y flujo de la landing page (Vite + React 19, sin librerías externas).
+Documentación de la estructura de carpetas, responsabilidades y flujo de la aplicación
+(Vite 8 + React 19 + react-router-dom 7, JavaScript/JSX sin TypeScript).
 
 ---
 
@@ -8,193 +9,175 @@ Documentación de la estructura de carpetas, responsabilidades y flujo de la lan
 
 ```
 kinetra-landigpage/
-├── index.html                 # Entrada: meta tags, title/descripción (SEO), #root, script main
-├── vite.config.js             # Config del build (Vite 8 + plugin-react)
-├── package.json               # scripts: dev / build / lint / preview
-├── pnpm-lock.yaml             # Lockfile
-├── README.md                  # Readme del proyecto
-├── ARCHITECTURE.md            # Este documento
+├── index.html                 # Entrada: meta SEO, fuentes, shim del fallback 404, #root
+├── vite.config.js             # base de GitHub Pages / VITE_BASE_URL + plugin-react
+├── package.json               # scripts: dev / build / lint / preview / deploy:pages
+├── .oxlintrc.json             # Reglas de Oxlint (react, oxc)
+├── pnpm-lock.yaml             # Lockfile (pnpm exclusivamente)
+├── README.md                  # Guía rápida y enrutamiento
+├── docs/
+│   └── ARCHITECTURE.md        # Este documento
+├── scripts/
+│   ├── check-import-case.mjs  # Valida mayúsculas exactas de imports/url (gate de build)
+│   └── deploy-pages.mjs       # Compila, copia dist/ a la raíz del repo y publica
 ├── public/
-│   ├── icons.svg              # Símbolos SVG del sitio (github, x, linkedin, TV, misc)
-│   └── icon-kinetra.jpeg      # Logo raster
-├── src/
-│   ├── main.jsx               # Bootstrap: createRoot + wrappers (Consent, Theme)
-│   ├── index.css              # Entry: @import de Style/index.css
-│   ├── App.jsx                # Router (pathname, popstate; Home | Terms | Privacy)
-│   ├── Page/
-│   │   ├── index.jsx          # Export default → LandingPage
-│   │   ├── LandingPage.jsx    # Compone todo: Navbar + secciones + Footer + TVs
-│   │   ├── TermsPage.jsx      # Términos y condiciones (plantilla)
-│   │   ├── PrivacyPage.jsx    # Política de privacidad (plantilla)
-│   │   ├── PortfolioPage.jsx  # Landing alternativa (TV estilo, cosas futuras)
-│   │   └── WebPreviewPage.jsx # Mockup de web en CI
-│   ├── Components/
-│   │   ├── layout/
-│   │   │   ├── Navbar.jsx     # Nav principal (comic/remote/common)
-│   │   │   ├── PortfolioNav.jsx # Nav de portfolio (TV estilo?)
-│   │   │   ├── Footer.jsx     # Footer (comic)
-│   │   ├── sections/
-│   │   │   ├── HeroSection.jsx        # Hero principal (C/DD)
-│   │   │   ├── ServicesSection.jsx    # Servicios (iconos + C secundario)
-│   │   │   ├── BenefitsSection.jsx    # Beneficios (bento)
-│   │   │   ├── ProcessSection.jsx     # Proceso (timeline)
-│   │   │   ├── ProjectsSection.jsx    # Proyectos/portafolio (placeholder)
-│   │   │   ├── TestimonialsSection.jsx# Testimonios (placeholder)
-│   │   │   ├── FAQSection.jsx         # FAQ (acordeón, a11y)
-│   │   │   └── ContactSection.jsx     # Formulario (useForm + Skeleton)
-│   │   ├── tv/                # Estilo Televisión (TV estilo Landing alternativa)
-│   │   │   ├── TVChassis.jsx, CRTScreen.jsx, OSDOverlay.jsx
-│   │   │   ├── ControlPanel.jsx, RotaryKnob.jsx, StaticBurst.jsx
-│   │   │   └── channels/ (Home, Services, Projects, Contact)
-│   │   └── ui/                # Componentes base (reutilizables)
-│   │       ├── Button.jsx, Card.jsx, Container.jsx, Section.jsx
-│   │       ├── Heading.jsx, Badge.jsx, Icon.jsx, Skeleton.jsx
-│   │       ├── Input.jsx, Textarea.jsx, Select.jsx, Label.jsx, Form.jsx
-│   │       ├── SiteMockup.jsx, CommandBar.jsx
-│   ├── Hook/
-│   │   ├── index.js           # Export de barrel
-│   │   ├── useInView.js       # IntersectionObserver (fade up/down)
-│   │   ├── useActiveSection.js# highlight activo navbar
-│   │   ├── useScrollProgress.js# barra de progreso scroll
-│   │   └── useForm.js         # validación + estados form (required/email/phone/minLength)
-│   ├── Context/
-│   │   ├── ThemeContext.jsx   # Tema (dark/light, localStorage, system)
-│   │   └── ConsentContext.jsx # Consentimiento de privacidad (estado UI)
-│   ├── Style/
-│   │   ├── index.css          # Entry: importa tokens → reset → animaciones → tipografía → grid
-│   │   ├── layout/
-│   │   │   ├── components.css   # Estilos de todos los componentes + secciones + estilos comic + TV
-│   │   │   ├── typography.css   # Escalas de texto (display/body/label), radio descomprimido
-│   │   │   ├── grid.css         # Grids responsive (services 1/2/4, projects, footer 4cols, ...)
-│   │   │   ├── cli-theme.css    # Tema CLI/terminal (apariencia de terminal)
-│   │   │   ├── command-bar.css  # Estilos barra de comandos (site command bar)
-│   │   │   └── portfolio.css    # Estilos portafolio
-│   │   └── utils/
-│   │       ├── tokens.css       # Tokens: colores comic + dark, espaciado 4px, breakpoints, duraciones
-│   │       ├── reset.css        # Reset universal + defaults responsive
-│   │       └── animations.css   # keyframes (fadeIn*, slideInRight, glowPulse), scroll progress bar
-│   ├── styles/
-│   │   └── index.css          # Estilos de app legacy/nuevas (variables actuales, clases app)
-│   ├── sections/
-│   │   └── Hero.jsx           # Hero component (apariencia actualizada)
-│   ├── data/
-│   │   ├── channels.js        # Datos de canales (TV estilo)
-│   │   ├── content.js         # Contenido centralizado (metadatos, textos de hero...)
-│   │   └── portfolio.js       # Datos de portafolio
-│   ├── utils/
-│   │   └── links.js           # Link utilities (anchors, mailto, socials)
-│   ├── hooks/
-│   │   └── useSynthAudio.js   # Hook de audio sintético (VHS hum entre secciones)
-│   └── assets/                # (hero.png, react.svg, vite.svg — creados con Vite Scaffolding)
-└── skills-lock.json           # Lock de skills de agente (OpenCode)
+│   ├── .nojekyll              # Evita el procesado de Jekyll en GitHub Pages
+│   ├── 404.html               # Fallback SPA de GitHub Pages (restaura la subruta)
+│   ├── icon-kinetra.png       # Logo/favicon raster
+│   └── sitemap.xml            # URLs públicas (/, /terminos, /privacidad)
+└── src/
+    ├── main.jsx               # Bootstrap: createRoot + BrowserRouter + ConsentProvider
+    ├── App.jsx                # Rutas SPA: TVLayout como shell + canales
+    ├── index.css              # Entry global: @import de Style/index.css + paleta CRT
+    ├── Context/
+    │   └── ConsentContext.jsx # Estado de consentimiento (placeholder de UI)
+    ├── Hook/
+    │   └── useSynthAudio.js   # Audio sintético (hum VHS) del televisor
+    ├── Page/
+    │   ├── TermsPage.jsx      # Términos y condiciones (LegalDocument)
+    │   ├── PrivacyPage.jsx    # Política de privacidad (LegalDocument)
+    │   └── WebPreviewPage.jsx # Vista previa de una web del portafolio (/webs/:slug)
+    ├── components/
+    │   ├── layout/
+    │   │   └── PortfolioNav.jsx    # Navegación de las vistas de portafolio
+    │   ├── ui/
+    │   │   ├── Container.jsx       # Wrapper de ancho máximo
+    │   │   ├── Heading.jsx         # Títulos tipográficos
+    │   │   └── SiteMockup.jsx      # Mockup decorativo de webs del portafolio
+    │   └── tv/
+    │       ├── TVLayout.jsx        # Chasis + panel + estado POWER/VOL/canal + <Outlet />
+    │       ├── CRTScreen.jsx       # Tubo CRT (OSD + estática)
+    │       ├── ControlPanel.jsx    # Panel lateral de controles y navegación
+    │       ├── RotaryKnob.jsx      # Perilla física (dial/volumen)
+    │       ├── StaticBurst.jsx     # Ruido/estática animada del tubo
+    │       ├── OSDOverlay.jsx      # Overlay de información en pantalla
+    │       └── channels/
+    │           ├── HomeChannel.jsx
+    │           ├── ServicesChannel.jsx
+    │           ├── WebsChannel.jsx
+    │           ├── ProcessChannel.jsx
+    │           ├── ProjectsChannel.jsx
+    │           ├── TestimonialsChannel.jsx
+    │           ├── FAQChannel.jsx
+    │           ├── ContactChannel.jsx
+    │           ├── NotFoundChannel.jsx   # CH 404 · SIN SEÑAL
+    │           └── LegalDocument.jsx     # Contenido de Términos / Privacidad
+    ├── data/
+    │   ├── channels.js        # Canales, navegación y contenido de los canales
+    │   └── portfolio.js       # Webs del portafolio + getWebsite(slug)
+    └── Style/
+        ├── index.css          # Entry: tokens → reset → animaciones → tipografía → grid
+        ├── layout/
+        │   ├── components.css # Estilos base de componentes de UI (importado por Container)
+        │   ├── typography.css # Escalas de texto
+        │   ├── grid.css       # Grids responsive
+        │   ├── cli-theme.css  # Apariencia de terminal/CLI
+        │   └── portfolio.css  # Estilos de portafolio y mockups
+        ├── tv/
+        │   ├── tv.css         # Chasis, CRT, panel de control
+        │   └── channels.css   # Layout interno de los canales
+        └── utils/
+            ├── tokens.css     # Tokens de color/espaciado/breakpoints
+            ├── reset.css      # Reset universal
+            └── animations.css # Keyframes y transiciones
 ```
 
 ---
 
-## 2. Flujo de datos y componentes clave
+## 2. Flujo de renderizado y rutas
 
-### App → Page
 ```
-main.jsx → App.jsx (router: pathname) → Page/index → Page/LandingPage (Home)
-                                                → Page/TermsPage (ruta /terminos)
-                                                → Page/PrivacyPage (ruta /privacidad)
-                                                → Page/PortfolioPage, WebPreviewPage
-```
-
-### LandingPage composition (Sections en orden)
-```
-Navbar (layout)
-HeroSection
-ServicesSection
-BenefitsSection
-ProcessSection
-ProjectsSection
-TestimonialsSection
-FAQSection
-ContactSection
-Footer (layout)
+main.jsx
+  └─ BrowserRouter basename={import.meta.env.BASE_URL}
+      └─ ConsentProvider
+          └─ App.jsx (Routes)
+              └─ <Route element={<TVLayout />}>   ← el chasis nunca se desmonta
+                  ├─ /                → HomeChannel
+                  ├─ /servicios       → ServicesChannel
+                  ├─ /webs            → WebsChannel
+                  ├─ /webs/:slug      → WebPreviewPage (dentro de ScreenSection)
+                  ├─ /proceso         → ProcessChannel
+                  ├─ /proyectos       → ProjectsChannel
+                  ├─ /testimonios     → TestimonialsChannel
+                  ├─ /faq             → FAQChannel
+                  ├─ /contacto        → ContactChannel
+                  ├─ /terminos        → TermsPage (dentro de ScreenSection)
+                  ├─ /privacidad      → PrivacyPage (dentro de ScreenSection)
+                  └─ *                → NotFoundChannel
 ```
 
-Hooks usados en LandingPage: `useScrollProgress()`, `useActiveSection([hero, servicios, beneficios, proceso, proyectos, testimonios, faq, contacto])`.
-
-### ContactSection → useForm
-```
-useForm({ initialFields: {name, email, phone, consultType, message}, onSubmit })
-validate → setErrors → submit → Button (disabled={!isValid})
-```
-
-### Style Import Flow (Style/index.css)
-```
-tokens.css → reset.css → animations.css → typography.css → grid.css
-```
-(Style/layout/components.css, cli-theme.css, portfolio.css y tv/ importados por su comprensión desde cada component que los necesita)
+- `TVLayout` mantiene el estado de `POWER`, `VOL` y el canal activo, y renderiza el
+  contenido de cada ruta en su `<Outlet />`.
+- `getChannelIndex(pathname)` (en `data/channels.js`) resuelve el canal a partir de la
+  ruta; `/webs/:slug` se asigna al canal de webs.
+- `ScreenSection` (definido en `App.jsx`) es el contenedor de las páginas legales y de
+  la vista previa dentro del tubo.
 
 ---
 
-## 3. Paleta y estilo
+## 3. Estado y datos
 
-| Token | Valor | Uso |
-|---|---|---|
-| `--color-primary` | `#FFD700` (amarillo comic) | CTA, acentos, muestra |
-| `--color-blue*` | `#5BCEFA`, `#0077FF` | Azul electrico |
-| `--color-green*` | `#C3FF36`, `#99D800` | Verde lima |
-| `--color-cyan*` | `#00FFE0`, `#00C3C3` | Cian brillante |
-| `--color-pink*` | `#FF5A7B`, `#FFB3C5` | Rosa comic (accesorios, hover, TV) |
-| `--color-text` | `#1C1C1C` | Texto negraso |
-| `--color-text-muted` | `#4F4F4F` | Texto muted |
-| `--color-border` | `#1C1C1C` | Contornos |
-| `--shadow-sm/md/lg` | offset+blur (comic) | Efectos de pop |
-
-Tema: `data-theme="dark"` (opcional, definido en `tokens.css`), `ThemeContext.tsx`.
+- **Consentimiento:** `ConsentContext` expone `ConsentProvider` (estado `hasConsent`);
+  es un placeholder de UI sin consumidores todavía.
+- **Audio:** `useSynthAudio` genera el hum del televisor y se usa en `TVLayout`.
+- **Datos:** `data/channels.js` centraliza canales, navegación y el contenido de cada
+  canal; `data/portfolio.js` contiene las webs y `getWebsite(slug)`.
 
 ---
 
-## 4. Accesibilidad (saliente en Components/ui y secciones)
+## 4. Flujo de estilos
 
-- HTML semántico (`main`, `nav`, `section`, `article`, `button`, `a`).
-- ARIA: `aria-label`, `aria-labelledby`, `role` enación buscar f Altos textos.
-- FAQ: acordeón con `<details>` + ARIA.
-- Formularios: `Label[for]`, `placeholder`, errores con `role="alert"`.
-- Foco visible (`:focus-visible`), contraste correcto en comic palette.
-- `prefers-reduced-motion` respetado (`.animate-in` cambio o).
+```
+src/index.css
+├─ @import "./Style/index.css"
+│    ├─ utils/tokens.css
+│    ├─ utils/reset.css
+│    ├─ utils/animations.css
+│    ├─ layout/typography.css
+│    └─ layout/grid.css
+└─ variables CRT (:root) y base de html/body
+
+src/main.jsx
+├─ Style/layout/cli-theme.css
+├─ Style/layout/portfolio.css
+├─ Style/tv/tv.css
+└─ Style/tv/channels.css
+
+Style/layout/components.css → importado por components/ui/Container.jsx
+```
 
 ---
 
-## 5. SEO
+## 5. Enrutamiento en GitHub Pages
 
-- `index.html`: title, description, og:*, twitter:card, sitemap link.
-- `public/sitemap.xml`: urls `/`, `/terminos`, `/privacidad`.
+- `vite.config.js` define `base: process.env.VITE_BASE_URL || '/Kinetra_web/'` en
+  producción (`/` en desarrollo).
+- El router usa `basename={import.meta.env.BASE_URL}`.
+- `public/404.html` redirige las recargas profundas a `/<base>/?/<ruta>` y el shim de
+  `index.html` restaura la ruta antes de montar React.
+- `pnpm deploy:pages` compila con `VITE_BASE_URL=/Kinetra_web/`, copia `dist/` a la
+  raíz del repositorio y publica la rama activa (no hay workflows de GitHub Actions).
 
 ---
 
 ## 6. Convenciones
 
-- Componentes: 1 export por archivo en `Components/ui/*` o `Components/sections/*` o `Components/layout/*`.
-- CSS: variables globales en `Style/utils/tokens.css`, nodifica CSS en `Style/layout/*.css`.
-- Textos hardcodeados en `Components/**` solo en Fase 4-5 (luego se migran a `src/data/content.js`).
-- Router: sin librerías externas (pathname + popstate).
+- Gestor de paquetes: **pnpm** exclusivamente.
+- Calidad: **Oxlint** (`.oxlintrc.json`) sin errores ni advertencias.
+- Componentes: un export por archivo; JSX estándar, sin TypeScript.
+- Imports relativos con mayúsculas exactas: `scripts/check-import-case.mjs` se ejecuta
+  antes de `dev` y `build` para evitar roturas en el runner Linux.
+- Estilos: tokens globales en `Style/utils/tokens.css`; el resto modularizado por capa.
 
 ---
 
-## 7. Roadmap completado
+## 7. Historial de limpieza (2026-12-11)
 
-- Fase 0: setup ✓
-- Fase 1: UI base ✓
-- Fase 2: Layout (Navbar, Footer) ✓
-- Fase 3: Secciones (Hero, Services, Benefits, Process, Projects, Testimonials, FAQ, Contact) ✓
-- Fase 4: Copy & Localization ✓ (en progreso — escribiendo textos finales)
-- Fase 5: Context & Hooks ✓
-- Fase 6: Routing & Pages ✓
-- Fase 7: Polish ✓
-- Fase 8: SEO ✓
-- Style Cómico + Style Televisión: aplicados (2026-11-24).
-
----
-
-## 8. Notas de contexto para alia que tome la batuta
-
-- El proyecto empezó como template de Vite + React (Index.html default) — se sobrescribió por completo (App.jsx, main.jsx, index.css).
-- La paleta cómica (amarillo, cyan, verde lima, rosa) ya está integrada; los estilos comic e TV fueron aplicados a nav/footer/hero/cards.
-- `animejs` está como dependencia adicional usada en componentes de estilo TV (ciclos de scramble, OSD overlays).
-- Archivos `data/content.js`, `Page/PortfolioPage.jsx`, `Components/tv/*` referencian contenido semilla "placeholder" para Fase 4.
-- consultar README.md para instrucciones de ejecución (`pnpm dev`, `pnpm build`, `pnpm lint`).
+Se eliminó la implementación legacy de landing (no enrutada desde `App.jsx`) junto con
+sus dependencias: `Page/LandingPage.jsx`, `Page/PortfolioPage.jsx`, `Page/index.jsx`,
+`components/layout/{Navbar,Footer}.jsx`, `components/sections/*`,
+`components/ui/{Badge,Button,Card,CommandBar,Form,Icon,Input,Label,Section,Select,Skeleton,Textarea}.jsx`,
+`Hook/{index,useActiveSection,useForm,useInView,useScrollProgress}.js`,
+`Style/layout/command-bar.css`, `components/common/Navbar.jsx`,
+`components/tv/TVChassis.jsx`, `utils/{basePath,links}.js` y `public/icons.svg`.
+La UI activa es únicamente el shell de televisión (`components/tv`) con sus canales.

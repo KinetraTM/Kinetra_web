@@ -29,8 +29,7 @@ const generated = [
   'index.html',
   '404.html',
   'assets',
-  'icon-kinetra.jpeg',
-  'icons.svg',
+  'icon-kinetra.png',
   'sitemap.xml',
 ]
 for (const name of generated) {

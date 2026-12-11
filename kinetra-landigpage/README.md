@@ -36,10 +36,13 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## Deploy en GitHub Pages
 
-El deploy se hace con GitHub Actions (`.github/workflows/deploy.yml`), no desde la rama `main`:
+El sitio se publica con el script de deploy (este repo no usa workflows de GitHub Actions):
 
-1. En **Settings > Pages > Build and deployment**, seleccionar **Source: GitHub Actions**.
-2. En **Settings > Actions > General > Workflow permissions**, marcar **Read and write permissions**.
-3. Hacer push a `main` y revisar que el workflow **Deploy to GitHub Pages** termine en verde.
+```bash
+pnpm deploy:pages
+```
 
-La app se sirve en `https://kinetratm.github.io/Kinetra_web/`. Por eso `vite.config.js` define `base: '/Kinetra_web/'`; si se configura un dominio personalizado en la raíz, cambiarlo a `base: '/'`. Las rutas internas usan `import.meta.env.BASE_URL` a través de `src/utils/basePath.js`, y `dist/404.html` permite que las rutas profundas (`/webs/slug`, `/terminos`, etc.) funcionen sin rewrites del servidor.
+El script compila con `VITE_BASE_URL=/Kinetra_web/`, copia `dist/` a la raíz del
+repositorio y publica la rama activa.
+
+La app se sirve en `https://kinetratm.github.io/Kinetra_web/`. Por eso `vite.config.js` define `base: '/Kinetra_web/'` (o el valor de `VITE_BASE_URL`); si se configura un dominio personalizado en la raíz, usar `base: '/'`. El router toma `basename` de `import.meta.env.BASE_URL` y `dist/404.html` permite que las rutas profundas (`/webs/slug`, `/terminos`, etc.) funcionen sin rewrites del servidor.
