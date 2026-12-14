@@ -1,14 +1,14 @@
 import { Route, Routes } from "react-router-dom";
-import TVLayout from "./components/tv/TVLayout";
-import HomeChannel from "./components/tv/channels/HomeChannel";
-import ServicesChannel from "./components/tv/channels/ServicesChannel";
-import WebsChannel from "./components/tv/channels/WebsChannel";
-import ProcessChannel from "./components/tv/channels/ProcessChannel";
-import ProjectsChannel from "./components/tv/channels/ProjectsChannel";
-import TestimonialsChannel from "./components/tv/channels/TestimonialsChannel";
-import FAQChannel from "./components/tv/channels/FAQChannel";
-import ContactChannel from "./components/tv/channels/ContactChannel";
-import NotFoundChannel from "./components/tv/channels/NotFoundChannel";
+import TVLayout from "./Components/tv/TVLayout";
+import HomeChannel from "./Components/tv/channels/HomeChannel";
+import ServicesChannel from "./Components/tv/channels/ServicesChannel";
+import WebsChannel from "./Components/tv/channels/WebsChannel";
+import ProcessChannel from "./Components/tv/channels/ProcessChannel";
+import ProjectsChannel from "./Components/tv/channels/ProjectsChannel";
+import TestimonialsChannel from "./Components/tv/channels/TestimonialsChannel";
+import FAQChannel from "./Components/tv/channels/FAQChannel";
+import ContactChannel from "./Components/tv/channels/ContactChannel";
+import NotFoundChannel from "./Components/tv/channels/NotFoundChannel";
 
 import TermsPage from "./Page/TermsPage";
 import PrivacyPage from "./Page/PrivacyPage";
