@@ -1,14 +1,20 @@
 {
   "0": "check-import-case.mjs",
-  "8": "test_design_system_mode.py",
+  "2": "design_system.py",
+  "8": "format_ascii_box",
   "9": "_TagCollector",
   "10": "preview.py",
   "11": "DesignSystemGenerator",
-  "12": "resolve_preview_locale",
-  "17": "tempfile",
+  "12": "generate_design_system",
+  "13": "_style_is_dark_primary",
+  "17": "search.py",
   "19": "_contrast_ratio",
   "23": "_run_search",
   "24": "core.py",
   "26": "safe_slug",
-  "28": "test_design_system_preview.py"
+  "27": "_select_palette_for_mode",
+  "28": "test_design_system_mode.py",
+  "30": "test_core.py",
+  "34": "_filter_anti_patterns_for_mode",
+  "41": "TokenCliTest"
 }

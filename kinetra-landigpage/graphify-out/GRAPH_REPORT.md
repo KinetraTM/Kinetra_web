@@ -1,39 +1,39 @@
-# Graph Report - kinetra-landigpage  (2026-12-11)
+# Graph Report - kinetra-landigpage  (2026-12-16)
 
 ## Corpus Check
-- 191 files · ~231,244 words
+- 191 files · ~244,797 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 52 file(s) not represented in the graph (top: .csv 37, .css 11, (none) 2)
 
 ## Summary
-- 978 nodes · 1811 edges · 91 communities (31 shown, 60 thin omitted)
+- 979 nodes · 1820 edges · 94 communities (33 shown, 61 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 134 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8a4461a4`
+- Built from commit: `336dbec3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - check-import-case.mjs
 - App Routing & TV Layout
-- Design System Generation & Token Export
+- design_system.py
 - Build Config & Deployment
 - UI/UX Skill Core & Tests
 - Web Stack Search & Freshness
 - Data Validation Contracts
 - React Best Practices Guide
-- test_design_system_mode.py
+- format_ascii_box
 - _TagCollector
 - preview.py
 - DesignSystemGenerator
-- resolve_preview_locale
-- Core Data Quality Tests
+- generate_design_system
+- _style_is_dark_primary
 - Vite Features & Plugin API
 - Node.js Backend Architecture
 - BM25 Search & Tokenizer
-- tempfile
+- search.py
 - Search Domain Tests
 - _contrast_ratio
 - Catalog Refresh Tests
@@ -43,18 +43,21 @@
 - core.py
 - CSV Data Loading Helpers
 - safe_slug
-- test_design_system_preview.py
+- _select_palette_for_mode
+- test_design_system_mode.py
 - BM25 Core Search
-- Decision Rules Parsing
+- test_core.py
 - Style Taxonomy Tests
 - Vite 8 Rolldown Migration
 - Frontend Design & WCAG Principles
+- _filter_anti_patterns_for_mode
 - Form UX Row Tests
 - Benchmark Threshold Gate
 - RTL Filter Tests
 - Skill Script Path Tests
 - WCAG 2.2 Accessibility Reference
 - Row Identity Resolution
+- TokenCliTest
 - Catalog Summary Line Endings
 - Map Guidance Tests
 - RTL Data Contract Tests
@@ -124,7 +127,7 @@
 - **Vite Skill Reference Docs (Features, Plugin API, Environment, Rolldown)** — _agents_skills_vite_references_core_features_vite_features, _agents_skills_vite_references_core_plugin_api_vite_plugin_api, _agents_skills_vite_references_environment_api_environment_api, _agents_skills_vite_references_rolldown_migration_rolldown_migration [INFERRED 0.85]
 - **Vite skill documentation set** — kinetra_landigpage__agents_skills_vite_skill_vite, kinetra_landigpage__agents_skills_vite_references_core_config_vite_configuration, kinetra_landigpage__agents_skills_vite_references_build_and_ssr_vite_build_and_ssr, kinetra_landigpage__agents_skills_vite_generation_vite_skill_generation_info [INFERRED 0.85]
 
-## Communities (91 total, 60 thin omitted)
+## Communities (94 total, 61 thin omitted)
 
 ### Community 0 - "check-import-case.mjs"
 Cohesion: 0.11
@@ -134,49 +137,49 @@ Nodes (14): files, hasExactCase(), isFile(), problems, projectDir, RESOLVE_SUFFI
 Cohesion: 0.05
 Nodes (48): react, react-router-dom, App(), ScreenSection(), PortfolioNav(), ContactChannel(), FAQChannel(), HomeChannel() (+40 more)
 
-### Community 2 - "Design System Generation & Token Export"
-Cohesion: 0.05
-Nodes (21): build_design_tokens(), _css_font_family(), _detect_page_type(), _flatten_tokens(), format_page_override_md(), format_tokens_css(), format_tokens_dtcg(), generate_design_system() (+13 more)
+### Community 2 - "design_system.py"
+Cohesion: 0.10
+Nodes (13): build_design_tokens(), _css_font_family(), _detect_page_type(), _flatten_tokens(), format_page_override_md(), format_tokens_css(), format_tokens_dtcg(), _generate_intelligent_overrides() (+5 more)
 
 ### Community 3 - "Build Config & Deployment"
 Cohesion: 0.08
 Nodes (23): dependencies, react, react-dom, react-router-dom, devDependencies, oxlint, vite, @vitejs/plugin-react (+15 more)
 
-### Community 4 - "UI/UX Skill Core & Tests"
-Cohesion: 0.11
-Nodes (3): format_output(), read_rows(), read_rows()
-
 ### Community 5 - "Web Stack Search & Freshness"
-Cohesion: 0.07
-Nodes (9): _exact_stack_identifier(), search_stack(), _valid_max_results(), TestDiagnosticsContracts, _rows(), TestNativeDesktopStackFreshness, TestTextLayoutRetrieval, _rows() (+1 more)
+Cohesion: 0.06
+Nodes (13): _exact_stack_identifier(), _legacy_successor_guidance(), _passes_threshold(), _query_coverage(), search_stack(), _suggest_terms(), _valid_max_results(), TestDiagnosticsContracts (+5 more)
 
 ### Community 6 - "Data Validation Contracts"
-Cohesion: 0.12
-Nodes (30): _catalog_date(), _check_app_interface_contract(), _check_catalog_contract(), _check_catalog_summary(), _check_core_data_contract(), _check_file(), _check_font_catalog(), _check_icon_contract() (+22 more)
+Cohesion: 0.06
+Nodes (44): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, TestGeneratedCatalogContract, _catalog_date(), _check_app_interface_contract() (+36 more)
 
 ### Community 7 - "React Best Practices Guide"
 Cohesion: 0.09
 Nodes (13): React Best Practices Guide (compiled AGENTS.md), Rules Build Pipeline, Rule File Naming Convention, Advanced Patterns, Bundle Size Optimization, Client-Side Data Fetching, Eliminating Waterfalls, JavaScript Performance (+5 more)
 
-### Community 8 - "test_design_system_mode.py"
-Cohesion: 0.05
-Nodes (21): ansi_ljust(), _derive_dark_palette(), _filter_anti_patterns_for_mode(), format_ascii_box(), add_wrapped(), wrap_text(), format_markdown(), hex_to_ansi() (+13 more)
+### Community 8 - "format_ascii_box"
+Cohesion: 0.13
+Nodes (9): ansi_ljust(), format_ascii_box(), add_wrapped(), wrap_text(), format_markdown(), hex_to_ansi(), _mode_support_labels(), section_header() (+1 more)
 
 ### Community 9 - "_TagCollector"
 Cohesion: 0.17
 Nodes (3): _parse(), _TagCollector, TestPreviewStructure
 
 ### Community 10 - "preview.py"
-Cohesion: 0.16
-Nodes (10): _attr(), _css_color(), _css_font(), format_preview_html(), _format_ratio(), _google_fonts_href(), _is_dark(), _text() (+2 more)
+Cohesion: 0.13
+Nodes (10): resolve_preview_locale(), _attr(), _css_color(), _css_font(), format_preview_html(), _format_ratio(), _google_fonts_href(), _text() (+2 more)
 
 ### Community 11 - "DesignSystemGenerator"
 Cohesion: 0.05
-Nodes (12): DesignSystemGenerator, _resolve_dial(), TestReasoningMatch, read_rows(), split_values(), style_identities(), TestGeneratedCatalogContract, TestLandingAndStackContract (+4 more)
+Nodes (15): DesignSystemGenerator, _resolve_dial(), apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), _validate_action(), TestReasoningMatch, read_rows() (+7 more)
 
-### Community 13 - "Core Data Quality Tests"
-Cohesion: 0.13
-Nodes (13): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, _check_chart_contract(), _check_color_contract(), _check_typography_contract() (+5 more)
+### Community 12 - "generate_design_system"
+Cohesion: 0.11
+Nodes (6): generate_design_system(), TestPersistence, DarkModeTokenTest, _parse_css_vars(), PersistTokenTest, TokenExportTest
+
+### Community 13 - "_style_is_dark_primary"
+Cohesion: 0.21
+Nodes (4): _query_wants_dark(), _resolve_color_mode(), _style_is_dark_primary(), TestModeResolution
 
 ### Community 14 - "Vite Features & Plugin API"
 Cohesion: 0.10
@@ -190,25 +193,33 @@ Nodes (3): UserController, UserRepository, UserService
 Cohesion: 0.18
 Nodes (3): BM25, _suggest_identities(), TestTokenizer
 
+### Community 17 - "search.py"
+Cohesion: 0.17
+Nodes (3): _write_persisted_file(), write_preview_html(), format_output()
+
 ### Community 19 - "_contrast_ratio"
 Cohesion: 0.22
 Nodes (5): _button_outline_text_color(), _contrast_ratio(), format_master_md(), _role_contrast(), TestPreviewContrast
 
 ### Community 23 - "_run_search"
-Cohesion: 0.24
-Nodes (3): _run_search(), TestPreviewCli, TestPreviewEscaping
+Cohesion: 0.18
+Nodes (4): _run_search(), TestPreviewCli, TestPreviewEscaping, TestPreviewNoScriptInjectionInCss
 
 ### Community 24 - "core.py"
-Cohesion: 0.13
-Nodes (12): _contains_phrase(), _exact_match_diagnostic(), _legacy_successor_guidance(), _normalize(), _passes_threshold(), _project_row(), _query_coverage(), _rewrite_query_for_domain() (+4 more)
+Cohesion: 0.18
+Nodes (8): _contains_phrase(), _exact_match_diagnostic(), _normalize(), _project_row(), _rewrite_query_for_domain(), _search_csv_detailed(), _stack_query_requests_legacy(), _stack_row_filter()
 
 ### Community 25 - "CSV Data Loading Helpers"
 Cohesion: 0.19
 Nodes (7): _domain_keywords(), _file_signature(), _get_bm25(), _load_csv(), _load_csv_snapshot(), _load_product_keywords(), _load_rows_or_empty()
 
-### Community 30 - "Decision Rules Parsing"
+### Community 27 - "_select_palette_for_mode"
+Cohesion: 0.29
+Nodes (3): _derive_dark_palette(), _select_palette_for_mode(), TestPaletteSelection
+
+### Community 28 - "test_design_system_mode.py"
 Cohesion: 0.20
-Nodes (4): apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), _validate_action()
+Nodes (5): _palette_is_dark(), _relative_luminance(), _is_dark(), TestLuminance, TestPreviewDarkMode
 
 ### Community 32 - "Vite 8 Rolldown Migration"
 Cohesion: 0.25
@@ -253,12 +264,12 @@ Nodes (4): Kinetra Landing Page Architecture, Kinetra SPA Router (pathname + pop
 ## Knowledge Gaps
 - **44 isolated node(s):** `oxlint`, `Focus Visible (WCAG 2.4.7)`, `WCAG POUR Principles`, `Target Size Minimum 24x24 CSS px (WCAG 2.5.8)`, `Vite Skill Generation Info` (+39 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 322 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **60 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **61 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `search()` connect `Search Domain Tests` to `Design System Generation & Token Export`, `UI/UX Skill Core & Tests`, `Web Stack Search & Freshness`, `preview.py`, `DesignSystemGenerator`, `Core Data Quality Tests`, `BM25 Search & Tokenizer`, `Domain Detection Tests`, `core.py`, `CSV Data Loading Helpers`, `BM25 Core Search`, `Style Taxonomy Tests`, `Form UX Row Tests`, `RTL Filter Tests`, `Row Identity Resolution`, `Map Guidance Tests`, `RTL Data Contract Tests`, `IME Guidance Tests`, `RTL Level Normalization`, `Style Search Destination`, `RTL Row Filtering`?**
+- **Why does `search()` connect `Search Domain Tests` to `design_system.py`, `UI/UX Skill Core & Tests`, `Web Stack Search & Freshness`, `Data Validation Contracts`, `preview.py`, `DesignSystemGenerator`, `BM25 Search & Tokenizer`, `search.py`, `Domain Detection Tests`, `core.py`, `CSV Data Loading Helpers`, `test_core.py`, `Style Taxonomy Tests`, `Form UX Row Tests`, `RTL Filter Tests`, `Row Identity Resolution`, `Map Guidance Tests`, `RTL Data Contract Tests`, `IME Guidance Tests`, `RTL Level Normalization`, `Style Search Destination`, `RTL Row Filtering`?**
   _High betweenness centrality (0.062) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `DesignSystemGenerator` (e.g. with `TestReasoningMatch` and `TestReasoningContract`) actually correct?**
   _`DesignSystemGenerator` has 6 INFERRED edges - model-reasoned connections that need verification._
@@ -266,9 +277,9 @@ _Questions this graph is uniquely positioned to answer:_
   _44 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `check-import-case.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.10822510822510822 - nodes in this community are weakly interconnected._
-- **Why does `DesignSystemGenerator` connect `DesignSystemGenerator` to `Design System Generation & Token Export`, `UI/UX Skill Core & Tests`, `test_design_system_mode.py`, `preview.py`, `RTL Data Contract Tests`, `BM25 Core Search`, `Decision Rules Parsing`?**
+- **Why does `DesignSystemGenerator` connect `DesignSystemGenerator` to `design_system.py`, `UI/UX Skill Core & Tests`, `format_ascii_box`, `preview.py`, `generate_design_system`, `test_design_system_mode.py`, `test_core.py`?**
   _High betweenness centrality (0.045) - this node is a cross-community bridge._
 - **Should `App Routing & TV Layout` be split into smaller, more focused modules?**
-  _Cohesion score 0.05126050420168067 - nodes in this community are weakly interconnected._
-- **Why does `generate_design_system()` connect `Design System Generation & Token Export` to `UI/UX Skill Core & Tests`, `test_design_system_mode.py`, `_TagCollector`, `DesignSystemGenerator`, `tempfile`, `_contrast_ratio`, `_run_search`, `test_design_system_preview.py`, `BM25 Core Search`?**
+  _Cohesion score 0.05253077975376197 - nodes in this community are weakly interconnected._
+- **Why does `generate_design_system()` connect `generate_design_system` to `design_system.py`, `format_ascii_box`, `_TagCollector`, `DesignSystemGenerator`, `search.py`, `_contrast_ratio`, `_run_search`, `test_design_system_mode.py`, `test_core.py`?**
   _High betweenness centrality (0.026) - this node is a cross-community bridge._
