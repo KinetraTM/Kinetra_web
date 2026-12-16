@@ -341,6 +341,9 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--panel-gap);
+  /* Como ítem de la grilla del chasis, sin esto su altura mínima automática
+     puede superar la fila y derramar el panel por debajo del televisor. */
+  min-height: 0;
   padding: clamp(0.75rem, 1.4vw, 1.1rem);
   border: 1px solid #10141a;
   border-radius: 14px;
@@ -358,6 +361,21 @@ body {
   flex-direction: column;
   gap: var(--panel-gap);
   min-width: 0;
+}
+
+/* Red de seguridad en escritorio: si el contenido pidiera más alto del que
+   ofrece el chasis, el deck se contrae y desplaza internamente en lugar de
+   desbordar por debajo del televisor. `overflow-x: hidden` evita que la cara
+   rotada de la perilla genere una barra horizontal fantasma. */
+@media (min-width: 861px) {
+  .tv-controls__deck {
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--phosphor-cyan) 45%, transparent)
+      transparent;
+  }
 }
 
 .tv-controls__drawer-head {
@@ -1179,8 +1197,8 @@ button.tv-controls__brand:hover {
   }
 }
 
-/* Con la perilla a ancho completo y la fila extra de CONTACTO, compactamos
-   el panel en pantallas bajas para que el chasis de 90vh no desborde. */
+/* Con INICIO y CONTACTO a ancho completo, compactamos el panel en pantallas
+   bajas para que el chasis de 90vh no desborde. */
 @media (min-width: 861px) and (max-height: 980px) {
   .tv-controls {
     --panel-gap: 0.5rem;
@@ -1209,17 +1227,67 @@ button.tv-controls__brand:hover {
   }
 }
 
-@media (min-width: 861px) and (max-height: 760px) {
+/* Banda intermedia (≈981–1030px de alto): el panel completo aún no cabe por
+   unos pocos píxeles. Compactamos solo la navbar y retiramos el hint
+   decorativo, de modo que todo quepa sin scroll interno ni huecos grandes. */
+@media (min-width: 861px) and (min-height: 981px) and (max-height: 1030px) {
+  .tv-nav-btn {
+    min-height: 38px;
+  }
+
+  .tv-controls__hint {
+    display: none;
+  }
+}
+
+/* En pantallas bajas el altavoz decorativo cede su espacio a la botonera
+   para que el panel nunca desborde el chasis del televisor. */
+@media (min-width: 861px) and (max-height: 860px) {
+  .tv-speaker {
+    display: none;
+  }
+}
+
+@media (min-width: 861px) and (max-height: 800px) {
   .tv-controls {
-    --panel-gap: 0.35rem;
+    --panel-gap: 0.3rem;
+  }
+
+  .tv-controls__tuner {
+    margin-block: 0.15rem;
+  }
+
+  .tv-knob {
+    max-width: clamp(110px, 17vh, 150px);
   }
 
   .tv-nav-btn {
-    min-height: 32px;
+    min-height: 30px;
+  }
+
+  .tv-controls__pad {
+    margin-top: 0.25rem;
   }
 
   .tv-speaker {
     display: none;
+  }
+}
+
+/* Último recurso para ventanas muy bajas: el dial decorativo cede su lugar
+   a la botonera, igual que ocurre en el mando mobile. */
+@media (min-width: 861px) and (max-height: 680px) {
+  .tv-controls__tuner {
+    display: none;
+  }
+
+  .tv-physical-btn,
+  .tv-step-btn {
+    padding-block: 0.35rem;
+  }
+
+  .tv-nav-btn {
+    min-height: 32px;
   }
 }
 
