@@ -1,0 +1,1220 @@
+{
+  "assets/index-7o6MA_7n.js": {
+    "mtime": 1795727373.184305,
+    "seen": 1797028048.3384826,
+    "ast_hash": "d7e9e524af80ad1f8e97e0ca88b0efff",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/composition-patterns/metadata.json": {
+    "mtime": 1795726420.4800982,
+    "seen": 1797028048.3384883,
+    "ast_hash": "53869c397cd3dd76c4dddc6054c5d5cc",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/metadata.json": {
+    "mtime": 1795726420.4961371,
+    "seen": 1797028048.3384907,
+    "ast_hash": "3ab18e9c45a0081e54ffe9f4200aa4aa",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/data/catalog-summary.json": {
+    "mtime": 1795559991.218661,
+    "seen": 1797028048.338492,
+    "ast_hash": "8e114dee106a490ecd7169360c94729f",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/data/data-provenance.json": {
+    "mtime": 1795559991.2206666,
+    "seen": 1797028048.338493,
+    "ast_hash": "a66fb88c257ea70dd6ba23cfa55ca70c",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/data/google-font-licenses.json": {
+    "mtime": 1795559991.22419,
+    "seen": 1797028048.3384945,
+    "ast_hash": "b5306352a8f70990df4a5c78356d35f0",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/data/phosphor-icons-upstream.json": {
+    "mtime": 1795559991.2352245,
+    "seen": 1797028048.3384957,
+    "ast_hash": "4b14f80c98453cd4b8361ffab7c49bbf",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/core.py": {
+    "mtime": 1795559991.2638533,
+    "seen": 1797028048.338497,
+    "ast_hash": "104baaec56c26d756ea49db8291c1985",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/design_system.py": {
+    "mtime": 1795559991.264858,
+    "seen": 1797028048.3384979,
+    "ast_hash": "cfe0c3ffd60323232f663b72a1440686",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/preview.py": {
+    "mtime": 1795559991.2658591,
+    "seen": 1797028048.3384988,
+    "ast_hash": "04ac9e93dd04a4ee531dd10f6a0dc689",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py": {
+    "mtime": 1795559991.2663586,
+    "seen": 1797028048.3385,
+    "ast_hash": "653e45c1072a3662322d66a81c89d548",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/search.py": {
+    "mtime": 1795559991.2673578,
+    "seen": 1797028048.3385015,
+    "ast_hash": "84ad7bf945ddd33f0427d894d73e34f6",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-api.json": {
+    "mtime": 1795559991.2688606,
+    "seen": 1797028048.3385024,
+    "ast_hash": "acedfec7aee587a0065e307a8b2f132a",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-catalog.json": {
+    "mtime": 1795559991.269866,
+    "seen": 1797028048.3385036,
+    "ast_hash": "2e660fd742966d40dab168ed519c977d",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-metadata.json": {
+    "mtime": 1795559991.2708745,
+    "seen": 1797028048.3385048,
+    "ast_hash": "79a378691078056fc266904e68ca1f38",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-overrides.json": {
+    "mtime": 1795559991.271376,
+    "seen": 1797028048.3385057,
+    "ast_hash": "511f348199c83cdc4e5f10ff6e3efcd7",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-core.json": {
+    "mtime": 1795559991.2723718,
+    "seen": 1797028048.3385067,
+    "ast_hash": "fe4fdaccc9f1c1072a61045de5f31c94",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-package.json": {
+    "mtime": 1795559991.2728715,
+    "seen": 1797028048.338508,
+    "ast_hash": "423791591c1f81a9afe0668d3c8ad549",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-exports.json": {
+    "mtime": 1795559991.2728715,
+    "seen": 1797028048.338509,
+    "ast_hash": "1a9f76802073ab9c19741026089a1519",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-package.json": {
+    "mtime": 1795559991.274383,
+    "seen": 1797028048.33851,
+    "ast_hash": "2e0d66bcbe622e1edbfbbcd49f681ef0",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-baseline.json": {
+    "mtime": 1795559991.2748814,
+    "seen": 1797028048.338511,
+    "ast_hash": "ee4474437e1d8a0fa1b2a159aab33d85",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-cases.json": {
+    "mtime": 1795559991.276399,
+    "seen": 1797028048.3385122,
+    "ast_hash": "a8f0c47e5e96ac2cf7efb2c7c49f52e9",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-thresholds.json": {
+    "mtime": 1795559991.276399,
+    "seen": 1797028048.3385136,
+    "ast_hash": "382c42075a487b66d1f00c8bbd88b9f2",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py": {
+    "mtime": 1795559991.2779107,
+    "seen": 1797028048.3385148,
+    "ast_hash": "fbf0e330d0f949e1a6ab72b5e6ef9083",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py": {
+    "mtime": 1795559991.2784107,
+    "seen": 1797028048.3385158,
+    "ast_hash": "8a5e4bdde1e3f2acabfbe7a5a908f382",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py": {
+    "mtime": 1795559991.2794166,
+    "seen": 1797028048.3385167,
+    "ast_hash": "afd8a7b17a24d796fa118f75b04375a2",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py": {
+    "mtime": 1795559991.2804167,
+    "seen": 1797028048.3385177,
+    "ast_hash": "ba36618da592989e75420cbb0d7ac13c",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py": {
+    "mtime": 1795559991.2809172,
+    "seen": 1797028048.3385189,
+    "ast_hash": "cec0380e043b5b796cbf299e3de1ba96",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py": {
+    "mtime": 1795559991.2814176,
+    "seen": 1797028048.3385198,
+    "ast_hash": "52f887a45931fcad38b04bf508281e8e",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_preview.py": {
+    "mtime": 1795559991.2819176,
+    "seen": 1797028048.3385208,
+    "ast_hash": "251b259fc840c37658a2e6ea3e39eee0",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py": {
+    "mtime": 1795559991.2824175,
+    "seen": 1797028048.338522,
+    "ast_hash": "e70276086496f6c075b2bae176288133",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_tokens.py": {
+    "mtime": 1795559991.2829175,
+    "seen": 1797028048.3385231,
+    "ast_hash": "80a1c5d82a9c4e1ab7df834cf858553d",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_form_error_handling.py": {
+    "mtime": 1795559991.2829175,
+    "seen": 1797028048.3385243,
+    "ast_hash": "5ed2723ea37fd8c757e7c17b18e242a2",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_ime_composition.py": {
+    "mtime": 1795559991.2844284,
+    "seen": 1797028048.3385255,
+    "ast_hash": "ad387a5ec572bd5e5497fe61491ff4df",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_map_guidance.py": {
+    "mtime": 1795559991.2849295,
+    "seen": 1797028048.3385265,
+    "ast_hash": "fb39fb32fdfa00cbd0c4b3755b3d9fb0",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_map_product_types.py": {
+    "mtime": 1795559991.2854354,
+    "seen": 1797028048.3385274,
+    "ast_hash": "b04b9d92383d513ed96885a3522a52aa",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py": {
+    "mtime": 1795559991.285934,
+    "seen": 1797028048.3385289,
+    "ast_hash": "8bf3a83850e18f4150a0f8e2eafe8c14",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py": {
+    "mtime": 1795559991.286447,
+    "seen": 1797028048.3385298,
+    "ast_hash": "f976384d686802fd2ea0ae806965c38d",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_rtl_support.py": {
+    "mtime": 1795559991.2869623,
+    "seen": 1797028048.3385308,
+    "ast_hash": "98e56e0759736bc69735188572c692b3",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py": {
+    "mtime": 1795559991.2879333,
+    "seen": 1797028048.3385317,
+    "ast_hash": "430fb0f2e1790c05baa93622a753a61c",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py": {
+    "mtime": 1795559991.288435,
+    "seen": 1797028048.3385332,
+    "ast_hash": "b5ff972b74797fe14d4b4f66ec4195c6",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py": {
+    "mtime": 1795559991.288934,
+    "seen": 1797028048.3385339,
+    "ast_hash": "3db737530578556a377d542c6fc910c1",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py": {
+    "mtime": 1795559991.2899654,
+    "seen": 1797028048.338535,
+    "ast_hash": "6e99306a25de56900f232609baba67a6",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/scripts/validate_data.py": {
+    "mtime": 1795559991.290934,
+    "seen": 1797028048.3385365,
+    "ast_hash": "865a68286e9d213fe2d2edf3efcd0614",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.oxlintrc.json": {
+    "mtime": 1788386146.8374355,
+    "seen": 1797028048.3385375,
+    "ast_hash": "5e6e3cea3e89137071c142dd7835b0ef",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/package.json": {
+    "mtime": 1797026024.2481785,
+    "seen": 1797028048.3385384,
+    "ast_hash": "f06ca7c259a9bae3554f16ded5016cc6",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/scripts/check-import-case.mjs": {
+    "mtime": 1797022228.7289455,
+    "seen": 1797028048.3385398,
+    "ast_hash": "08d604586d5699653fcbcf23dbf19574",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/scripts/deploy-pages.mjs": {
+    "mtime": 1797026024.251729,
+    "seen": 1797028048.3385408,
+    "ast_hash": "68c100c5e50c327101492180276d6b9a",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/skills-lock.json": {
+    "mtime": 1795726420.5559247,
+    "seen": 1797028048.338542,
+    "ast_hash": "26b49f8f460c382998920fb282d5efc5",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/App.jsx": {
+    "mtime": 1797397436.1005876,
+    "seen": 1797397441.212923,
+    "ast_hash": "14735982c78f26b2ded59c7b0ac3be37",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/Context/ConsentContext.jsx": {
+    "mtime": 1797026024.25273,
+    "seen": 1797028048.3385441,
+    "ast_hash": "92e21a3468645858568162ae916efed3",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/Hook/useSynthAudio.js": {
+    "mtime": 1797022228.7299452,
+    "seen": 1797028048.338545,
+    "ast_hash": "456b23c1cd046fa935949daa80761ce1",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/layout/PortfolioNav.jsx": {
+    "mtime": 1797397043.638926,
+    "seen": 1797397215.41195,
+    "ast_hash": "701c24e451a0b457dc262cad07153ab6",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/tv/CRTScreen.jsx": {
+    "mtime": 1797397043.640905,
+    "seen": 1797397215.4119513,
+    "ast_hash": "9622e6d975cdeb95e7910b7ec7d19421",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/tv/ControlPanel.jsx": {
+    "mtime": 1797397043.6421475,
+    "seen": 1797397215.4119527,
+    "ast_hash": "d242d2522b8058dbb680c926ee9f7442",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/tv/OSDOverlay.jsx": {
+    "mtime": 1797397043.6421475,
+    "seen": 1797397215.411954,
+    "ast_hash": "9a1ac70e6bb53dd704ac438ed56da156",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/tv/RotaryKnob.jsx": {
+    "mtime": 1797397043.6436534,
+    "seen": 1797397215.411955,
+    "ast_hash": "46aa33196b0da7c7cd6edc841e444d09",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/tv/StaticBurst.jsx": {
+    "mtime": 1797397043.6452217,
+    "seen": 1797397215.4119563,
+    "ast_hash": "26149e0a77106e454a3f02e2b888e3ac",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/tv/TVLayout.jsx": {
+    "mtime": 1797397043.6452217,
+    "seen": 1797397215.4119575,
+    "ast_hash": "c47383f2a1a872f205d8796ef39584b2",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/tv/channels/ContactChannel.jsx": {
+    "mtime": 1797397436.1025887,
+    "seen": 1797397441.21295,
+    "ast_hash": "011e73dc922c160ace1227290eb2a419",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/tv/channels/FAQChannel.jsx": {
+    "mtime": 1797397436.1045885,
+    "seen": 1797397441.2129526,
+    "ast_hash": "b0f446d642d6806ec5e36fb55a9a0740",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/tv/channels/HomeChannel.jsx": {
+    "mtime": 1797397436.1075964,
+    "seen": 1797397441.2129545,
+    "ast_hash": "fab8f87893e293adf023db1064e2f826",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/tv/channels/LegalDocument.jsx": {
+    "mtime": 1797397043.6492286,
+    "seen": 1797397215.411962,
+    "ast_hash": "8b140d06a14f61c2d16cc0493d814465",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/tv/channels/NotFoundChannel.jsx": {
+    "mtime": 1797397436.108596,
+    "seen": 1797397441.2129595,
+    "ast_hash": "8147f68fa38dbc700a2e7778e9517d6c",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/tv/channels/ProcessChannel.jsx": {
+    "mtime": 1797397436.109596,
+    "seen": 1797397441.2129617,
+    "ast_hash": "ca01f3aa19afad56bfafba68a08604e9",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/tv/channels/ProjectsChannel.jsx": {
+    "mtime": 1797397436.110596,
+    "seen": 1797397441.212964,
+    "ast_hash": "5e337fa20e12e8b2dbb707a4493fac18",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/tv/channels/ServicesChannel.jsx": {
+    "mtime": 1797397436.1115956,
+    "seen": 1797397441.2129664,
+    "ast_hash": "924c6a00651a209095f990b28642021c",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/tv/channels/TestimonialsChannel.jsx": {
+    "mtime": 1797397436.1125958,
+    "seen": 1797397441.2129683,
+    "ast_hash": "21e7d7f82bd71f91d554c605ce8c0f90",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/tv/channels/WebsChannel.jsx": {
+    "mtime": 1797397524.8843057,
+    "seen": 1797397735.480957,
+    "ast_hash": "fa1c684e051fc5435bac9b97533c02e8",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/ui/Container.jsx": {
+    "mtime": 1797397043.6557858,
+    "seen": 1797397215.41197,
+    "ast_hash": "bfd239698cb7c8feda69cddc536d9084",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/ui/Heading.jsx": {
+    "mtime": 1797397043.6567864,
+    "seen": 1797397215.4119713,
+    "ast_hash": "a9ec3a6f95371ef4184c58795e4925ac",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/components/ui/SiteMockup.jsx": {
+    "mtime": 1797397043.6567864,
+    "seen": 1797397215.4119725,
+    "ast_hash": "642d6d6ff219c39278730fe008ffb72e",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/data/channels.js": {
+    "mtime": 1797027846.9862547,
+    "seen": 1797028048.338571,
+    "ast_hash": "18c22d958d6b475feb0097aff4e62dd0",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/data/portfolio.js": {
+    "mtime": 1795559991.3159163,
+    "seen": 1797028048.3385718,
+    "ast_hash": "0556d000faec06574fdd3414224acdc0",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/main.jsx": {
+    "mtime": 1795726420.5719986,
+    "seen": 1797028048.3385727,
+    "ast_hash": "2a22d8fd54029f3da401b75333858397",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/vite.config.js": {
+    "mtime": 1796950224.2016373,
+    "seen": 1797028048.3385742,
+    "ast_hash": "3c3df489b4ce33f6b356a1784dfa4421",
+    "semantic_hash": ""
+  },
+  ".github/workflows/deploy.yml": {
+    "mtime": 1796952190.1063528,
+    "seen": 1797028048.3385751,
+    "ast_hash": "34619cc055b8572b3df44fca15a4cc86",
+    "semantic_hash": ""
+  },
+  "404.html": {
+    "mtime": 1795727373.180794,
+    "seen": 1797028048.338576,
+    "ast_hash": "c3e524950acf9264db841bbcb76bc219",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795316450.7455282,
+    "seen": 1797028048.3385775,
+    "ast_hash": "4bcd3d4af95437a9d9326c032132ee18",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1795727373.185807,
+    "seen": 1797028048.3385785,
+    "ast_hash": "9d38aee32e7baf42fadd600b05eab034",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/accessibility/SKILL.md": {
+    "mtime": 1795726420.4745018,
+    "seen": 1797028048.3385797,
+    "ast_hash": "addbb771501bcb9cbf14af339ae529a3",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/accessibility/references/A11Y-PATTERNS.md": {
+    "mtime": 1795726420.47605,
+    "seen": 1797028048.3385808,
+    "ast_hash": "e7808c52467ae3a5a2a4a8eed2ba4dc9",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/accessibility/references/WCAG.md": {
+    "mtime": 1795726420.4765723,
+    "seen": 1797028048.338582,
+    "ast_hash": "ab29c11d26f29783010dcaeeb744793c",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/composition-patterns/AGENTS.md": {
+    "mtime": 1795726420.4780827,
+    "seen": 1797028048.3385837,
+    "ast_hash": "6ca48da2d9f2e3df4bc875543b2c5d52",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/composition-patterns/README.md": {
+    "mtime": 1795726420.4790874,
+    "seen": 1797028048.338585,
+    "ast_hash": "d0e78645434d460eaa1defbdff1d57df",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/composition-patterns/SKILL.md": {
+    "mtime": 1795726420.4796002,
+    "seen": 1797028048.338586,
+    "ast_hash": "641a0ff3ecebfadb5234a13faa54f428",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/composition-patterns/rules/_sections.md": {
+    "mtime": 1795726420.4815874,
+    "seen": 1797028048.338587,
+    "ast_hash": "23f1c9af766ed9246d052484d5e0ed73",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/composition-patterns/rules/_template.md": {
+    "mtime": 1795726420.4826057,
+    "seen": 1797028048.3385882,
+    "ast_hash": "1bfa639fa580642b7372425e0182edbf",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/composition-patterns/rules/architecture-avoid-boolean-props.md": {
+    "mtime": 1795726420.4835877,
+    "seen": 1797028048.3385892,
+    "ast_hash": "0363b55141376d4059e2625a90fdba8b",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/composition-patterns/rules/architecture-compound-components.md": {
+    "mtime": 1795726420.484088,
+    "seen": 1797028048.3385904,
+    "ast_hash": "c21a8bd7f19ce7bb68fd970e307bd9a7",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/composition-patterns/rules/patterns-children-over-render-props.md": {
+    "mtime": 1795726420.48459,
+    "seen": 1797028048.3385916,
+    "ast_hash": "cc134df030320f336a570f5d5bb19a9b",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/composition-patterns/rules/patterns-explicit-variants.md": {
+    "mtime": 1795726420.485587,
+    "seen": 1797028048.3385928,
+    "ast_hash": "da06c21b2c17c157b370e5b2c6fbb4a3",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/composition-patterns/rules/react19-no-forwardref.md": {
+    "mtime": 1795726420.485587,
+    "seen": 1797028048.3385937,
+    "ast_hash": "8268c880a29f7326048cb637ea3ef534",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/composition-patterns/rules/state-context-interface.md": {
+    "mtime": 1795726420.4865918,
+    "seen": 1797028048.338595,
+    "ast_hash": "bfd14c0e521b2593e70de8ef1b5c20a9",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/composition-patterns/rules/state-decouple-implementation.md": {
+    "mtime": 1795726420.4871042,
+    "seen": 1797028048.3385959,
+    "ast_hash": "cf84b77776095d867d5ba3bee5c4b76e",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/composition-patterns/rules/state-lift-state.md": {
+    "mtime": 1795726420.4881146,
+    "seen": 1797028048.3385968,
+    "ast_hash": "722dac7f3c9fd540380a4a7ec015cd0a",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/find-skills/SKILL.md": {
+    "mtime": 1795559991.2141552,
+    "seen": 1797028048.3385978,
+    "ast_hash": "0e99d6852ad24dc6a6d9392a6065a453",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/frontend-design/LICENSE.txt": {
+    "mtime": 1795559991.215163,
+    "seen": 1797028048.338599,
+    "ast_hash": "29256199be2a609aac596980ffc11996",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/frontend-design/SKILL.md": {
+    "mtime": 1795559991.2156613,
+    "seen": 1797028048.3386002,
+    "ast_hash": "9dab6b03d40b3a94a97a70bc65cf00f5",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/nodejs-backend-patterns/SKILL.md": {
+    "mtime": 1795726420.489128,
+    "seen": 1797028048.338601,
+    "ast_hash": "466a9798fd6cdf6e01860847bbd1b5f7",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/nodejs-backend-patterns/references/advanced-patterns.md": {
+    "mtime": 1795726420.4901233,
+    "seen": 1797028048.3386025,
+    "ast_hash": "4b4375600189862dd353f2cb046a8bd9",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/nodejs-backend-patterns/references/details.md": {
+    "mtime": 1795726420.49113,
+    "seen": 1797028048.3386035,
+    "ast_hash": "5f3122113945d2f6b7e236c162cd1234",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/nodejs-best-practices/SKILL.md": {
+    "mtime": 1795726420.4921358,
+    "seen": 1797028048.3386045,
+    "ast_hash": "e5325d2d7727aa935904ac2decac1498",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/oxlint/SKILL.md": {
+    "mtime": 1795726420.493141,
+    "seen": 1797028048.3386056,
+    "ast_hash": "90549c0002110c93d71f43ad5b877eec",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/AGENTS.md": {
+    "mtime": 1795726420.4946415,
+    "seen": 1797028048.3386066,
+    "ast_hash": "f2639073a4b0e835bed60d37c6fd41f2",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/README.md": {
+    "mtime": 1795726420.4951427,
+    "seen": 1797028048.3386078,
+    "ast_hash": "ea0b87a642d12567a80424f12365a934",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/SKILL.md": {
+    "mtime": 1795726420.495647,
+    "seen": 1797028048.338609,
+    "ast_hash": "f196f239081f4f193ccf785e11efb85f",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/_sections.md": {
+    "mtime": 1795726420.4976437,
+    "seen": 1797028048.3386102,
+    "ast_hash": "2e0313063b1c0e4f2aa9cfde7bc73321",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/_template.md": {
+    "mtime": 1795726420.4981523,
+    "seen": 1797028048.3386111,
+    "ast_hash": "83904a5210a1031a1a4dfdde0f49c088",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/advanced-effect-event-deps.md": {
+    "mtime": 1795726420.4986494,
+    "seen": 1797028048.3386123,
+    "ast_hash": "d505719c2c940fe7484021947538027b",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/advanced-event-handler-refs.md": {
+    "mtime": 1795726420.4996636,
+    "seen": 1797028048.3386133,
+    "ast_hash": "e277ef383b038da08b81404c569af6cd",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/advanced-init-once.md": {
+    "mtime": 1795726420.500151,
+    "seen": 1797028048.3386142,
+    "ast_hash": "8e7759bb017e5d0d1dd64f6f60f85d3e",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/advanced-use-latest.md": {
+    "mtime": 1795726420.5006511,
+    "seen": 1797028048.3386152,
+    "ast_hash": "21d3dbb5f2b557f6d14b224af2d47dc5",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/async-api-routes.md": {
+    "mtime": 1795726420.5011766,
+    "seen": 1797028048.3386164,
+    "ast_hash": "94058ab5b50f99781e5aa56183b00008",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/async-cheap-condition-before-await.md": {
+    "mtime": 1795726420.5016506,
+    "seen": 1797028048.3386173,
+    "ast_hash": "1f34f4c469dc79d9b56610967697c087",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/async-defer-await.md": {
+    "mtime": 1795726420.502648,
+    "seen": 1797028048.3386183,
+    "ast_hash": "7ae1ade2d9621cc4f820f2e9ffd6357c",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/async-dependencies.md": {
+    "mtime": 1795726420.503167,
+    "seen": 1797028048.3386195,
+    "ast_hash": "3bd47351349c6fe86323bf32dd017d76",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/async-parallel.md": {
+    "mtime": 1795726420.5036492,
+    "seen": 1797028048.3386204,
+    "ast_hash": "5029495e12b0b9b3c03b0ae4f3085659",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/async-suspense-boundaries.md": {
+    "mtime": 1795726420.50415,
+    "seen": 1797028048.3386216,
+    "ast_hash": "00c19181680f2f698664db510da810d4",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/bundle-analyzable-paths.md": {
+    "mtime": 1795726420.504648,
+    "seen": 1797028048.3386228,
+    "ast_hash": "62351ac5830fb55b2f77d3a4835529ac",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/bundle-barrel-imports.md": {
+    "mtime": 1795726420.5051513,
+    "seen": 1797028048.3386238,
+    "ast_hash": "66868890a107341db885ff644ac1be04",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/bundle-conditional.md": {
+    "mtime": 1795726420.5061624,
+    "seen": 1797028048.338625,
+    "ast_hash": "d1e3c1adf9989359446cbf624bc0587d",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/bundle-defer-third-party.md": {
+    "mtime": 1795726420.5066576,
+    "seen": 1797028048.3386261,
+    "ast_hash": "476bf2e75198f7c6accc17ea81f3a161",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/bundle-dynamic-imports.md": {
+    "mtime": 1795726420.5066576,
+    "seen": 1797028048.338627,
+    "ast_hash": "2ccb840f6d1c0b4ccf9714dc3fb05651",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/bundle-preload.md": {
+    "mtime": 1795726420.507663,
+    "seen": 1797028048.338628,
+    "ast_hash": "b67a4242446249b2bafdeb6a620a2af7",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/client-event-listeners.md": {
+    "mtime": 1795726420.5081704,
+    "seen": 1797028048.3386295,
+    "ast_hash": "78c4562d3fa71d314c7b98d272f56045",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/client-localstorage-schema.md": {
+    "mtime": 1795726420.5086672,
+    "seen": 1797028048.3386304,
+    "ast_hash": "65c4468bd1d170a5f36003b23062a1e7",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/client-passive-event-listeners.md": {
+    "mtime": 1795726420.5091689,
+    "seen": 1797028048.3386314,
+    "ast_hash": "fbeb4ae3eb20a5bde142b50686e7a166",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/client-swr-dedup.md": {
+    "mtime": 1795726420.5101678,
+    "seen": 1797028048.3386323,
+    "ast_hash": "e912f4b5ee9e04bcf1b12cb86c86e192",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/js-batch-dom-css.md": {
+    "mtime": 1795726420.5106676,
+    "seen": 1797028048.3386338,
+    "ast_hash": "8aeccee9fc15f16f17a8a035b095a088",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/js-cache-function-results.md": {
+    "mtime": 1795726420.511168,
+    "seen": 1797028048.3386347,
+    "ast_hash": "352d02de8ae05ca73448044591fedd70",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/js-cache-property-access.md": {
+    "mtime": 1795726420.5116692,
+    "seen": 1797028048.3386357,
+    "ast_hash": "3fc311109878cb0564faad1c3f8992a8",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/js-cache-storage.md": {
+    "mtime": 1795726420.5121794,
+    "seen": 1797028048.3386369,
+    "ast_hash": "ae2d1432a80c552513c42dac684d8663",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/js-combine-iterations.md": {
+    "mtime": 1795726420.5126672,
+    "seen": 1797028048.3386378,
+    "ast_hash": "afe61f0854bf49bd52475dbaae3bac85",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/js-early-exit.md": {
+    "mtime": 1795726420.513668,
+    "seen": 1797028048.338639,
+    "ast_hash": "729d6ae7f359973121b30dcb3c8e5d9b",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/js-flatmap-filter.md": {
+    "mtime": 1795726420.5141692,
+    "seen": 1797028048.33864,
+    "ast_hash": "9aa17a40be8457b4d9dbcaf7791acb23",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/js-hoist-regexp.md": {
+    "mtime": 1795726420.5146668,
+    "seen": 1797028048.3386412,
+    "ast_hash": "76ec43c627c68eca559e7a79a6520bbc",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/js-index-maps.md": {
+    "mtime": 1795726420.5151691,
+    "seen": 1797028048.3386421,
+    "ast_hash": "8462667d199be001ed6df6cc0cb5c83b",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/js-length-check-first.md": {
+    "mtime": 1795726420.5151691,
+    "seen": 1797028048.3386433,
+    "ast_hash": "ded33d19a9c0d1aa4138838fd6c30402",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/js-min-max-loop.md": {
+    "mtime": 1795726420.5161734,
+    "seen": 1797028048.3386445,
+    "ast_hash": "3b812151da0f973d0006fc954eeb1950",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/js-request-idle-callback.md": {
+    "mtime": 1795726420.51668,
+    "seen": 1797028048.3386455,
+    "ast_hash": "eba2c241f730a01cec317c06b53b50c2",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/js-set-map-lookups.md": {
+    "mtime": 1795726420.51668,
+    "seen": 1797028048.3386464,
+    "ast_hash": "e26c96c5383f2afef8788fc4de914e97",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/js-tosorted-immutable.md": {
+    "mtime": 1795726420.5177138,
+    "seen": 1797028048.3386476,
+    "ast_hash": "55999ff61e2a85ef01e19c685fd1f0c0",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rendering-activity.md": {
+    "mtime": 1795726420.5177138,
+    "seen": 1797028048.3386486,
+    "ast_hash": "3d75187b877aef28c7b4d6b5f33b2915",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rendering-animate-svg-wrapper.md": {
+    "mtime": 1795726420.5187445,
+    "seen": 1797028048.3386495,
+    "ast_hash": "b471e4d8054772a6c5e6a67cf5589e8c",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rendering-conditional-render.md": {
+    "mtime": 1795726420.5197573,
+    "seen": 1797028048.3386507,
+    "ast_hash": "c61896d12e979f353634cc6e5f1b27f0",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rendering-content-visibility.md": {
+    "mtime": 1795726420.520249,
+    "seen": 1797028048.3386517,
+    "ast_hash": "20a486c49754b5fb0bf806d303118aa2",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rendering-hoist-jsx.md": {
+    "mtime": 1795726420.520756,
+    "seen": 1797028048.3386526,
+    "ast_hash": "776e60b758a1e9fc755f112ae2dd6253",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rendering-hydration-no-flicker.md": {
+    "mtime": 1795726420.52125,
+    "seen": 1797028048.3386538,
+    "ast_hash": "dc8c31d3ea2156299b3da17364fc51cb",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rendering-hydration-suppress-warning.md": {
+    "mtime": 1795726420.5222478,
+    "seen": 1797028048.3386548,
+    "ast_hash": "ad795d33558ef725bb5204e122e9ffbd",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rendering-resource-hints.md": {
+    "mtime": 1795726420.5227516,
+    "seen": 1797028048.3386557,
+    "ast_hash": "207930cc268f9a74c3cdd79f89330d1c",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rendering-script-defer-async.md": {
+    "mtime": 1795726420.5237489,
+    "seen": 1797028048.3386571,
+    "ast_hash": "bb06001577eb52b221ba79abefbfaa6d",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rendering-svg-precision.md": {
+    "mtime": 1795726420.52475,
+    "seen": 1797028048.338658,
+    "ast_hash": "bb74883dab6f28f8f5652ca779867be0",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rendering-usetransition-loading.md": {
+    "mtime": 1795726420.5252495,
+    "seen": 1797028048.338659,
+    "ast_hash": "5d8cd195730cf58891d3878bafe64bb0",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rerender-defer-reads.md": {
+    "mtime": 1795726420.5262487,
+    "seen": 1797028048.3386602,
+    "ast_hash": "75aa954f318eedc3a9ca14fed5aebcac",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rerender-dependencies.md": {
+    "mtime": 1795726420.5267503,
+    "seen": 1797028048.3386614,
+    "ast_hash": "52f7b732ffe56cd965fe0843a3bb0734",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rerender-derived-state-no-effect.md": {
+    "mtime": 1795726420.5277588,
+    "seen": 1797028048.3386624,
+    "ast_hash": "31ea3f116cd42a25443867bc093d3694",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rerender-derived-state.md": {
+    "mtime": 1795726420.5277588,
+    "seen": 1797028048.3386636,
+    "ast_hash": "37b637d1bc1c176c0e25900d61783766",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rerender-functional-setstate.md": {
+    "mtime": 1795726420.528786,
+    "seen": 1797028048.3386648,
+    "ast_hash": "ad5f7b2581764321ef7c856530130152",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rerender-lazy-state-init.md": {
+    "mtime": 1795726420.5292928,
+    "seen": 1797028048.3386657,
+    "ast_hash": "8232f3ad1c39eb66fbbd7586bba68477",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rerender-memo-with-default-value.md": {
+    "mtime": 1795726420.5297987,
+    "seen": 1797028048.3386667,
+    "ast_hash": "4a9093e4588f6bddd7bde77956ba12f9",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rerender-memo.md": {
+    "mtime": 1795726420.5302987,
+    "seen": 1797028048.3386679,
+    "ast_hash": "ffc8ff5758af92671ad9073316eeec96",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rerender-move-effect-to-event.md": {
+    "mtime": 1795726420.5322955,
+    "seen": 1797028048.3386688,
+    "ast_hash": "0f0a135c2841f75d12197e8d7a5b1dce",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rerender-no-inline-components.md": {
+    "mtime": 1795726420.5332973,
+    "seen": 1797028048.33867,
+    "ast_hash": "e3d4873ce0a8685edb279f3ea195437d",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rerender-simple-expression-in-memo.md": {
+    "mtime": 1795726420.5337965,
+    "seen": 1797028048.3386712,
+    "ast_hash": "93133bbfc9e82851d12dd10314b17239",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rerender-split-combined-hooks.md": {
+    "mtime": 1795726420.5342965,
+    "seen": 1797028048.3386722,
+    "ast_hash": "dd4d7c3c88422702722a10bcb150f645",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rerender-transitions.md": {
+    "mtime": 1795726420.5347977,
+    "seen": 1797028048.338673,
+    "ast_hash": "a6900c7ea8278db5ebdc0dfea981da68",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rerender-use-deferred-value.md": {
+    "mtime": 1795726420.5347977,
+    "seen": 1797028048.338674,
+    "ast_hash": "3e3740199ed0050be4c382e2dc38df43",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/rerender-use-ref-transient-values.md": {
+    "mtime": 1795726420.5358016,
+    "seen": 1797028048.3386762,
+    "ast_hash": "7518ae1a018dd77897cba1897d321f5f",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/server-after-nonblocking.md": {
+    "mtime": 1795726420.5368073,
+    "seen": 1797028048.3386772,
+    "ast_hash": "ef9df9991c5ac8ef7d4685219fc4f2fe",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/server-auth-actions.md": {
+    "mtime": 1795726420.5368073,
+    "seen": 1797028048.3386784,
+    "ast_hash": "79f807c5ceed427137d46e125b47c188",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/server-cache-lru.md": {
+    "mtime": 1795726420.5378118,
+    "seen": 1797028048.3386796,
+    "ast_hash": "b4bff68df5ef6067861ffd725c5de9db",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/server-cache-react.md": {
+    "mtime": 1795726420.5388403,
+    "seen": 1797028048.3386805,
+    "ast_hash": "07ef8edb8485881cb4d5dc679998a69b",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/server-dedup-props.md": {
+    "mtime": 1795726420.539845,
+    "seen": 1797028048.3386817,
+    "ast_hash": "01b8f05177ca9fec8af89db728dad353",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/server-hoist-static-io.md": {
+    "mtime": 1795726420.5403469,
+    "seen": 1797028048.3386827,
+    "ast_hash": "1592802f3d317a216b5782ff6de2a331",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/server-no-shared-module-state.md": {
+    "mtime": 1795726420.5413527,
+    "seen": 1797028048.3386838,
+    "ast_hash": "5f330a1601f30a516ab2b865ba08b45e",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/server-parallel-fetching.md": {
+    "mtime": 1795726420.5418591,
+    "seen": 1797028048.338685,
+    "ast_hash": "30af1819ffffec5afcababf49ed8e9f1",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/server-parallel-nested-fetching.md": {
+    "mtime": 1795726420.542359,
+    "seen": 1797028048.338686,
+    "ast_hash": "406444eacc5c3e039ef8dde372924a0e",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/react-best-practices/rules/server-serialization.md": {
+    "mtime": 1795726420.5428588,
+    "seen": 1797028048.338687,
+    "ast_hash": "65ef936a259fe0bfcdae6e70b643cf8b",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/seo/SKILL.md": {
+    "mtime": 1795726420.543858,
+    "seen": 1797028048.3386884,
+    "ast_hash": "5e50c5bce4a5a8dc6487f59f09a5a7fe",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/seo/references/STRUCTURED-DATA.md": {
+    "mtime": 1795726420.5448604,
+    "seen": 1797028048.3386893,
+    "ast_hash": "722b28fd4149fa991afcef056268fc4b",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/SKILL.md": {
+    "mtime": 1795559991.2166612,
+    "seen": 1797028048.3386903,
+    "ast_hash": "972a89833eaaddbee410eac2b67d6335",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/references/pro-rules.md": {
+    "mtime": 1795559991.2618437,
+    "seen": 1797028048.3386912,
+    "ast_hash": "09930cd335a0c214a382ed1559add8ea",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/ui-ux-pro-max/references/quick-reference.md": {
+    "mtime": 1795559991.2623441,
+    "seen": 1797028048.3386927,
+    "ast_hash": "80cbc143d3b256de2e19d01fd4434f2a",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/vite/GENERATION.md": {
+    "mtime": 1795726420.5459003,
+    "seen": 1797028048.3386936,
+    "ast_hash": "06bb7db0bbf9b75d93afb92e74257a3d",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/vite/SKILL.md": {
+    "mtime": 1795726420.5463958,
+    "seen": 1797028048.3386946,
+    "ast_hash": "392a3f79444ef3e71b0a8f8588d0887c",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/vite/references/build-and-ssr.md": {
+    "mtime": 1795726420.5468595,
+    "seen": 1797028048.3386958,
+    "ast_hash": "f74f9aa092e17a469c70cba3bf6b7b09",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/vite/references/core-config.md": {
+    "mtime": 1795726420.547865,
+    "seen": 1797028048.3386967,
+    "ast_hash": "2331a52157a75de0e42a018ec9439add",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/vite/references/core-features.md": {
+    "mtime": 1795726420.5494204,
+    "seen": 1797028048.3386977,
+    "ast_hash": "73a7627825e903768327d87831b398e2",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/vite/references/core-plugin-api.md": {
+    "mtime": 1795726420.5499194,
+    "seen": 1797028048.338699,
+    "ast_hash": "5dbed71e9826db2e61a0334805704c18",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/vite/references/environment-api.md": {
+    "mtime": 1795726420.5504198,
+    "seen": 1797028048.3386998,
+    "ast_hash": "209d393e3c1ffafa0be1da41a13848f1",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/.agents/skills/vite/references/rolldown-migration.md": {
+    "mtime": 1795726420.5514147,
+    "seen": 1797028048.3387008,
+    "ast_hash": "a6601c21e762988ba30e2d66fbce6ef9",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/README.md": {
+    "mtime": 1797026024.226548,
+    "seen": 1797028048.338702,
+    "ast_hash": "a0312f90f65c2560c1ca4b03388bf95d",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/docs/ARCHITECTURE.md": {
+    "mtime": 1797026024.2275453,
+    "seen": 1797028048.3387032,
+    "ast_hash": "702c4ac7e320a712671da80611a978e7",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/index.html": {
+    "mtime": 1796938464.5258582,
+    "seen": 1797028048.338704,
+    "ast_hash": "484eaa7d5fc07d0686b7f766bf45eeda",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/public/404.html": {
+    "mtime": 1795726420.5559247,
+    "seen": 1797028048.338705,
+    "ast_hash": "c3e524950acf9264db841bbcb76bc219",
+    "semantic_hash": ""
+  },
+  "icon-kinetra.jpeg": {
+    "mtime": 1795551881.5021372,
+    "seen": 1797028048.3387063,
+    "ast_hash": "4cd689cf890f742c574235b0942e0dca",
+    "semantic_hash": ""
+  },
+  "icons.svg": {
+    "mtime": 1795551881.5031385,
+    "seen": 1797028048.3387072,
+    "ast_hash": "69ea3c83af38af150a31b5d139a2e2a0",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/public/icon-kinetra.png": {
+    "mtime": 1796938464.5278594,
+    "seen": 1797028048.3387084,
+    "ast_hash": "1529ab80bf01f11b163e5582274a02ce",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/assets/emblema_K_transparente.png": {
+    "mtime": 1797396387.4844882,
+    "seen": 1797396398.209272,
+    "ast_hash": "1529ab80bf01f11b163e5582274a02ce",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/pages/privacypage.jsx": {
+    "mtime": 1797397436.1145973,
+    "seen": 1797397441.212989,
+    "ast_hash": "3924d93326464d4c88f0a161eb53d271",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/pages/termspage.jsx": {
+    "mtime": 1797397436.1155965,
+    "seen": 1797397441.2129917,
+    "ast_hash": "a47980de6da7b417a44f9b6e4fb04b9b",
+    "semantic_hash": ""
+  },
+  "kinetra-landigpage/src/pages/webpreviewpage.jsx": {
+    "mtime": 1797397436.1165981,
+    "seen": 1797397441.2129943,
+    "ast_hash": "f98cb8270dff8ce48999e669a876d6f5",
+    "semantic_hash": ""
+  }
+}
