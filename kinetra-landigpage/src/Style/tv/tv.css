@@ -375,6 +375,13 @@ body {
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--phosphor-cyan) 45%, transparent)
       transparent;
+    /* El hundido físico de los botones (:active translateY(3px)) y el anillo
+       de foco (outline-offset 2px + 2px) asoman 3-4px por el borde inferior.
+       Como el deck recorta con overflow-y:auto, ese pequeño derrame hacía
+       aparecer la barra de scroll de 10px durante el clic y desplazaba el
+       panel de lado. Este colchón absorbe ambos sin alterar la separación
+       visible de la botonera. */
+    padding-bottom: 6px;
   }
 }
 
