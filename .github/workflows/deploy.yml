@@ -40,6 +40,9 @@ jobs:
       - name: Build
         working-directory: kinetra-landigpage
         run: pnpm run build
+        env:
+          VITE_WEB3FORMS_KEY: ${{ secrets.VITE_WEB3FORMS_KEY }}
+          VITE_KINETRA_WHATSAPP: ${{ secrets.VITE_KINETRA_WHATSAPP }}
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
