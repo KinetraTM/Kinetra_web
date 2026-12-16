@@ -380,6 +380,56 @@
 
 /* ---------- CH 04: contacto ---------- */
 
+.tv-channel-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.tv-channel-switch__btn {
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--phosphor-cyan) 35%, transparent);
+  border-radius: 3px;
+  background: rgba(5, 8, 18, 0.6);
+  color: var(--crt-text-muted);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.tv-channel-switch__btn:hover {
+  color: var(--crt-text);
+  border-color: color-mix(in srgb, var(--phosphor-cyan) 55%, transparent);
+  background: color-mix(in srgb, var(--phosphor-cyan) 8%, transparent);
+}
+
+.tv-channel-switch__btn:focus-visible {
+  outline: none;
+  color: var(--crt-text);
+  box-shadow: inset 0 0 0 2px rgba(0, 240, 255, 0.45);
+}
+
+.tv-channel-switch__btn[aria-selected="true"] {
+  border-color: var(--phosphor-cyan);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--phosphor-cyan) 20%, var(--crt-surface)),
+    color-mix(in srgb, var(--phosphor-cyan) 10%, var(--crt-surface))
+  );
+  color: #fff;
+  box-shadow: inset 0 -2px 0 var(--phosphor-cyan);
+}
+
 .tv-form {
   display: grid;
   grid-template-columns: 1fr;
@@ -434,6 +484,40 @@
 
 .tv-form__submit {
   justify-self: start;
+}
+
+.tv-form__submit:disabled,
+.tv-form__submit:disabled:hover {
+  opacity: 0.6;
+  border-color: var(--phosphor-coral);
+  background: var(--phosphor-coral);
+  cursor: progress;
+  transform: none;
+  box-shadow: 0 0 20px rgba(255, 42, 109, 0.15);
+}
+
+.tv-form__error {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--phosphor-coral) 55%, transparent);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--phosphor-coral) 10%, transparent);
+  color: var(--crt-text);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.tv-form__error-link {
+  color: var(--phosphor-amber);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.74rem;
+  text-decoration: underline;
+}
+
+.tv-form__error-link:hover,
+.tv-form__error-link:focus-visible {
+  color: var(--phosphor-cyan);
 }
 
 .tv-sent {
