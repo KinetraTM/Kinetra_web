@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom";
+import LogoKinetra from "../../../Assets/emblema_K_transparente.png";
 
 /* CH 404 — sin señal: fallback para cualquier ruta no registrada. */
 
@@ -11,10 +12,12 @@ export default function NotFoundChannel() {
         <span>0</span>
         <span>4</span>
       </div>
-      <h2 className="tv-headline tv-headline--sm">No encontramos esa frecuencia</h2>
+      <h2 className="tv-headline tv-headline--sm">
+        No encontramos esa frecuencia
+      </h2>
       <p className="tv-lead">
-        La señal se perdió o el canal no existe. Vuelve a CH 01 · Inicio para seguir
-        viendo la emisión de Kinetra.
+        La señal se perdió o el canal no existe. Vuelve a CH 01 · Inicio para
+        seguir viendo la emisión de Kinetra.
       </p>
 
       <div className="tv-noise" aria-hidden="true">
@@ -26,6 +29,24 @@ export default function NotFoundChannel() {
       <Link to="/" className="tv-btn tv-btn--primary">
         Volver a CH 01
       </Link>
+      <div
+        className="tv-signal"
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          bottom: "10px",
+          right: "10px",
+        }}
+      >
+        <img
+          src={LogoKinetra}
+          alt="kinetra-logo"
+          style={{
+            width: "130px",
+            height: "auto",
+          }}
+        />
+      </div>
     </section>
-  )
+  );
 }

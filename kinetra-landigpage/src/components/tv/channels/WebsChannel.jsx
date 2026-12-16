@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom'
-import { websites } from '../../../data/portfolio'
+import { Link } from "react-router-dom";
+import { websites } from "../../../data/portfolio";
+import LogoKinetra from "../../../Assets/emblema_K_transparente.png";
 
 /* CH 03 — WEBS: propuestas navegables emitidas dentro del tubo. */
 
@@ -7,10 +8,12 @@ export default function WebsChannel() {
   return (
     <section className="tv-channel tv-channel--webs">
       <p className="tv-eyebrow">[ CH 03 · WEBS ]</p>
-      <h2 className="tv-headline tv-headline--sm">Tres señales, tres propuestas</h2>
+      <h2 className="tv-headline tv-headline--sm">
+        Tres señales, tres propuestas
+      </h2>
       <p className="tv-lead">
-        Ejemplos de sitios según el objetivo: producto, editorial u operación. Abre cada uno
-        para ver la interfaz completa.
+        Ejemplos de sitios según el objetivo: producto, editorial u operación.
+        Abre cada uno para ver la interfaz completa.
       </p>
 
       <ul className="tv-web-list">
@@ -34,6 +37,25 @@ export default function WebsChannel() {
           Ver proyectos
         </Link>
       </div>
+
+      <div
+        className="tv-signal"
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          bottom: "10px",
+          right: "10px",
+        }}
+      >
+        <img
+          src={LogoKinetra}
+          alt="kinetra-logo"
+          style={{
+            width: "130px",
+            height: "auto",
+          }}
+        />
+      </div>
     </section>
-  )
+  );
 }

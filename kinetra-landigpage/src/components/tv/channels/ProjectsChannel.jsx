@@ -1,11 +1,13 @@
-import { useState } from 'react'
-import { projects } from '../../../data/channels'
+import { useState } from "react";
+import { projects } from "../../../data/channels";
+import LogoKinetra from "../../../Assets/emblema_K_transparente.png";
 
 /* CH 05 — PROYECTOS (vitrina estilo emisión en vivo) */
 
 export default function ProjectsChannel() {
-  const [selectedId, setSelectedId] = useState(projects[0].id)
-  const selected = projects.find((project) => project.id === selectedId) ?? projects[0]
+  const [selectedId, setSelectedId] = useState(projects[0].id);
+  const selected =
+    projects.find((project) => project.id === selectedId) ?? projects[0];
 
   return (
     <section className="tv-channel tv-channel--projects">
@@ -13,18 +15,24 @@ export default function ProjectsChannel() {
       <h2 className="tv-headline tv-headline--sm">Trabajos realizados</h2>
 
       <div className="tv-projects">
-        <div className="tv-project-list" role="group" aria-label="Seleccionar proyecto">
+        <div
+          className="tv-project-list"
+          role="group"
+          aria-label="Seleccionar proyecto"
+        >
           {projects.map((project) => (
             <button
               key={project.id}
               type="button"
-              className={`tv-project-item ${project.id === selectedId ? 'is-active' : ''}`}
+              className={`tv-project-item ${project.id === selectedId ? "is-active" : ""}`}
               onClick={() => setSelectedId(project.id)}
               aria-pressed={project.id === selectedId}
             >
               <span className="tv-project-item__code">{project.signal}</span>
               <span className="tv-project-item__title">{project.title}</span>
-              <span className="tv-project-item__category">{project.category}</span>
+              <span className="tv-project-item__category">
+                {project.category}
+              </span>
             </button>
           ))}
         </div>
@@ -48,6 +56,24 @@ export default function ProjectsChannel() {
           </div>
         </div>
       </div>
+      <div
+        className="tv-signal"
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          bottom: "10px",
+          right: "10px",
+        }}
+      >
+        <img
+          src={LogoKinetra}
+          alt="kinetra-logo"
+          style={{
+            width: "130px",
+            height: "auto",
+          }}
+        />
+      </div>
     </section>
-  )
+  );
 }

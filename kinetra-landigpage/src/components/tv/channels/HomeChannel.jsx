@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import LogoKinetra from "../../../Assets/emblema_K_transparente.png";
 
 /* CH 01 — INICIO */
 
@@ -31,10 +32,23 @@ export default function HomeChannel() {
         la implementación
       </div>
 
-      <div className="tv-signal" aria-hidden="true">
-        {[38, 62, 45, 80, 55, 92, 70, 48].map((height, index) => (
-          <span key={index} style={{ height: `${height}%` }} />
-        ))}
+      <div
+        className="tv-signal"
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          bottom: "10px",
+          right: "10px",
+        }}
+      >
+        <img
+          src={LogoKinetra}
+          alt="kinetra-logo"
+          style={{
+            width: "130px",
+            height: "auto",
+          }}
+        />
       </div>
     </section>
   );
