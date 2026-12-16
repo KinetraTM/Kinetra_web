@@ -10,9 +10,9 @@ import FAQChannel from "./components/tv/channels/FAQChannel";
 import ContactChannel from "./components/tv/channels/ContactChannel";
 import NotFoundChannel from "./components/tv/channels/NotFoundChannel";
 
-import TermsPage from "./Page/TermsPage";
-import PrivacyPage from "./Page/PrivacyPage";
-import WebPreviewPage from "./Page/WebPreviewPage";
+import TermsPage from "./pages/termspage.jsx";
+import PrivacyPage from "./pages/privacypage.jsx";
+import WebPreviewPage from "./pages/webpreviewpage.jsx";
 
 /* Todas las vistas viven dentro del Outlet del televisor: el chasis nunca se desmonta. */
 
