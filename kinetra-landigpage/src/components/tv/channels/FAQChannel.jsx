@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { faqs } from "../../../data/channels";
-import LogoKinetra from "../../../Assets/emblema_K_transparente.png";
+import LogoKinetra from "../../../assets/emblema_K_transparente.png";
 
 /* CH 07 — FAQ: acordeón nativo con estética de canal. */
 

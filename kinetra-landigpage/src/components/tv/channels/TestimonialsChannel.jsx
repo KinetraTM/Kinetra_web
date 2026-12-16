@@ -1,5 +1,5 @@
 import { testimonials } from "../../../data/channels";
-import LogoKinetra from "../../../Assets/emblema_K_transparente.png";
+import LogoKinetra from "../../../assets/emblema_K_transparente.png";
 
 /* CH 06 — TESTIMONIOS: reseñas en formato de emisiones grabadas. */
 

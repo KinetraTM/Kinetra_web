@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { websites } from "../../../data/portfolio";
-import LogoKinetra from "../../../Assets/emblema_K_transparente.png";
+import LogoKinetra from "../../../assets/emblema_K_transparente.png";
 
 /* CH 03 — WEBS: propuestas navegables emitidas dentro del tubo. */
 

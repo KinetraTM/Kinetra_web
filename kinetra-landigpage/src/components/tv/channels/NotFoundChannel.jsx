@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import LogoKinetra from "../../../Assets/emblema_K_transparente.png";
+import LogoKinetra from "../../../assets/emblema_K_transparente.png";
 
 /* CH 404 — sin señal: fallback para cualquier ruta no registrada. */
 

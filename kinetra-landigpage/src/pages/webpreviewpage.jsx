@@ -1,8 +1,8 @@
 import { Link, useParams } from "react-router-dom";
-import PortfolioNav from "../Components/layout/PortfolioNav";
-import Container from "../Components/ui/Container";
-import Heading from "../Components/ui/Heading";
-import SiteMockup from "../Components/ui/SiteMockup";
+import PortfolioNav from "../components/layout/PortfolioNav";
+import Container from "../components/ui/Container";
+import Heading from "../components/ui/Heading";
+import SiteMockup from "../components/ui/SiteMockup";
 import { getWebsite, websites } from "../data/portfolio";
 import "../Style/layout/portfolio.css";
 
