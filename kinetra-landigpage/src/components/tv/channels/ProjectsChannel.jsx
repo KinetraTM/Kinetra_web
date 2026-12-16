@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { projects } from "../../../data/channels";
-import LogoKinetra from "../../../Assets/emblema_K_transparente.png";
+import LogoKinetra from "../../../assets/emblema_K_transparente.png";
 
 /* CH 05 — PROYECTOS (vitrina estilo emisión en vivo) */
 

@@ -1,4 +1,4 @@
-import LegalDocument from "../Components/tv/channels/LegalDocument";
+import LegalDocument from "../components/tv/channels/LegalDocument";
 
 /* Términos y condiciones — contenido informativo.
    Revisar con asesoría legal antes de publicar. */
