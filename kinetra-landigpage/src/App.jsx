@@ -2,7 +2,6 @@ import { Route, Routes } from "react-router-dom";
 import TVLayout from "./components/tv/TVLayout";
 import HomeChannel from "./components/tv/channels/HomeChannel";
 import ServicesChannel from "./components/tv/channels/ServicesChannel";
-import WebsChannel from "./components/tv/channels/WebsChannel";
 import ProcessChannel from "./components/tv/channels/ProcessChannel";
 import ProjectsChannel from "./components/tv/channels/ProjectsChannel";
 import TestimonialsChannel from "./components/tv/channels/TestimonialsChannel";
