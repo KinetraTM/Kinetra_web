@@ -11,7 +11,6 @@ import NotFoundChannel from "./components/tv/channels/NotFoundChannel";
 
 import TermsPage from "./pages/termspage.jsx";
 import PrivacyPage from "./pages/privacypage.jsx";
-import WebPreviewPage from "./pages/webpreviewpage.jsx";
 
 /* Todas las vistas viven dentro del Outlet del televisor: el chasis nunca se desmonta. */
 
@@ -26,14 +25,7 @@ export default function App() {
         <Route index element={<HomeChannel />} />
         <Route path="servicios" element={<ServicesChannel />} />
         <Route path="webs" element={<WebsChannel />} />
-        <Route
-          path="webs/:slug"
-          element={
-            <ScreenSection>
-              <WebPreviewPage />
-            </ScreenSection>
-          }
-        />
+
         <Route path="proceso" element={<ProcessChannel />} />
         <Route path="proyectos" element={<ProjectsChannel />} />
         <Route path="testimonios" element={<TestimonialsChannel />} />
