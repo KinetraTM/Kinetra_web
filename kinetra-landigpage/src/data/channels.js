@@ -10,7 +10,7 @@ export const CHANNELS = [
     path: "/servicios",
     navLabel: "Servicios",
   },
-  { id: 2, code: "CH 03", name: "WEBS", path: "/webs", navLabel: "Webs" },
+  { id: 2, code: "CH 03", name: "WEBS", path: "/webs", navLabel: "Nosotros" },
   {
     id: 3,
     code: "CH 04",
