@@ -80,33 +80,44 @@ export const services = [
   },
 ];
 
+// TODO: Reemplazar URLs y textos por los datos definitivos de cada proyecto real.
+// Campos: id, code, title, category, description, url, status.
 export const projects = [
   {
-    id: "barbero-franco",
-    title: "Franco Barbería - Cortes con oficio, sin apuro",
-    category: "PLATAFORMA SAAS",
-    metric: "+38% conversión",
+    id: "barberia-kinetra",
+    code: "EMISIÓN 01",
+    title: "Barbería Kinetra",
+    category: "LANDING PAGE",
     description:
-      "Rediseño de producto y landing con un recorrido de conversión más corto.",
-    signal: "EMISIÓN 01",
+      "Landing de barbería con enfoque en turnos, servicios y presencia local.",
+    url: "https://kinetratm.github.io/Barberia/",
+    status: "EN VIVO",
   },
   {
-    id: "norte",
+    id: "albanileria-kinetra",
+    code: "EMISIÓN 02",
+    title: "Albañilería Kinetra",
+    category: "LANDING PAGE",
+    description:
+      "Landing para servicios de albañilería con obras, presupuesto y contacto directo.",
+    url: "https://kinetratm.github.io/Albanileria/",
+    status: "EN VIVO",
+  },
+  {
+    // TODO: cargar datos reales cuando el proyecto esté listo.
+    id: "estudio-norte",
+    code: "EMISIÓN 03",
     title: "Estudio Norte",
-    category: "WEB EDITORIAL",
-    metric: "2.4x tiempo en página",
-    description:
-      "Sitio editorial para un estudio creativo con ritmo de lectura pausado.",
-    signal: "EMISIÓN 02",
+    url: "",
+    status: "PRÓXIMAMENTE",
   },
   {
-    id: "ops",
-    title: "Panel de Operaciones",
-    category: "DASHBOARD INTERNO",
-    metric: "-27% tiempo de reporte",
-    description:
-      "Consola de métricas y procesos para el equipo de operaciones.",
-    signal: "EMISIÓN 03",
+    // TODO: cargar datos reales cuando el proyecto esté listo.
+    id: "tienda-norte",
+    code: "EMISIÓN 04",
+    title: "Tienda Norte",
+    url: "",
+    status: "PRÓXIMAMENTE",
   },
 ];
 

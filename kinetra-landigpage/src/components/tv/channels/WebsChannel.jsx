@@ -1,6 +1,4 @@
 import { kinetraBenefits, businessBenefits } from "../../../data/portfolio";
-import LogoKinetra from "../../../assets/emblema_K_transparente.png";
-
 export default function WebsChannel() {
   return (
     <section className="tv-channel tv-channel--webs">
@@ -60,24 +58,6 @@ export default function WebsChannel() {
         ))}
       </ul>
 
-      <div
-        className="tv-signal"
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          bottom: "10px",
-          right: "10px",
-        }}
-      >
-        <img
-          src={LogoKinetra}
-          alt=""
-          style={{
-            width: "130px",
-            height: "auto",
-          }}
-        />
-      </div>
     </section>
   );
 }

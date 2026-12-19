@@ -147,44 +147,6 @@
   box-shadow: 0 0 10px var(--phosphor-green);
 }
 
-.tv-signal {
-  display: flex;
-  align-items: flex-end;
-  gap: 5px;
-  height: 52px;
-  margin-top: auto;
-}
-
-.tv-signal span {
-  flex: 1;
-  max-width: 22px;
-  border-radius: 2px 2px 0 0;
-  background: linear-gradient(
-    to top,
-    var(--phosphor-cyan),
-    var(--phosphor-coral)
-  );
-  opacity: 0.75;
-  animation: tv-signal-pulse 1.6s ease-in-out infinite alternate;
-}
-
-.tv-signal span:nth-child(2n) {
-  animation-delay: 0.3s;
-}
-
-.tv-signal span:nth-child(3n) {
-  animation-delay: 0.6s;
-}
-
-@keyframes tv-signal-pulse {
-  from {
-    transform: scaleY(0.7);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-
 /* ---------- CH 02: servicios ---------- */
 
 .tv-services {
@@ -253,9 +215,15 @@
 
 /* ---------- CH 03: proyectos en vivo ---------- */
 
+.tv-channel--projects {
+  width: min(100%, 1360px);
+  max-width: none;
+}
+
 .tv-projects {
   display: grid;
   grid-template-columns: 1fr;
+  align-items: stretch;
   gap: 0.85rem;
 }
 
@@ -263,11 +231,14 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  height: 100%;
 }
 
 .tv-project-item {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
+  justify-content: center;
   gap: 0.2rem;
   padding: 0.65rem 0.8rem;
   border: 1px solid color-mix(in srgb, var(--phosphor-cyan) 22%, transparent);
@@ -345,6 +316,17 @@
   background: var(--phosphor-coral);
   box-shadow: 0 0 8px var(--phosphor-coral);
   animation: tv-live-blink 1.2s step-end infinite;
+}
+
+.tv-live--soon {
+  color: var(--phosphor-amber);
+}
+
+.tv-live--soon .tv-live__dot {
+  background: var(--phosphor-amber);
+  box-shadow: 0 0 8px var(--phosphor-amber);
+  animation: none;
+  opacity: 0.85;
 }
 
 @keyframes tv-live-blink {
@@ -1061,7 +1043,7 @@
   }
 
   .tv-projects {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
   }
 
   .tv-web-list,
@@ -1072,8 +1054,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tv-signal span,
   .tv-live__dot,
+  .tv-project-item__status-dot,
+  .tv-offline__bars span,
+  .tv-offline__cursor,
   .tv-no-signal__display,
   .tv-noise span {
     animation: none;
@@ -1083,4 +1067,517 @@
   .tv-btn:focus-visible {
     transform: none;
   }
+}
+
+/* ---------- CH 05: foco visible ---------- */
+.tv-device-switch__btn:focus-visible {
+  outline: 2px solid var(--phosphor-cyan);
+  outline-offset: 2px;
+}
+
+/* ---------- CH 05: lista de proyectos / estados ---------- */
+.tv-project-item__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tv-project-item__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--crt-text-muted);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.tv-project-item__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--crt-text-muted);
+  box-shadow: 0 0 6px currentColor;
+}
+
+.tv-project-item__status.is-live {
+  color: var(--phosphor-green);
+}
+
+.tv-project-item__status.is-live .tv-project-item__status-dot {
+  background: var(--phosphor-green);
+  animation: tv-live-blink 1.2s step-end infinite;
+}
+
+.tv-project-item__status.is-soon {
+  color: var(--phosphor-amber);
+}
+
+.tv-project-item__status.is-soon .tv-project-item__status-dot {
+  background: var(--phosphor-amber);
+}
+
+.tv-project-item__desc {
+  color: var(--crt-text-muted);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  margin-top: 0.15rem;
+}
+
+/* Cards de proyectos aún no disponibles */
+.tv-project-item.is-soon {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--phosphor-amber) 34%, transparent);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 170, 50, 0.035) 0 6px,
+      transparent 6px 12px
+    ),
+    var(--crt-surface);
+}
+
+.tv-project-item.is-soon .tv-project-item__title {
+  color: var(--crt-text-muted);
+}
+
+.tv-project-item.is-soon:hover,
+.tv-project-item.is-soon.is-active {
+  border-color: var(--phosphor-amber);
+  box-shadow: 0 0 14px rgba(255, 170, 50, 0.18);
+}
+
+.tv-project-item.is-soon.is-active .tv-project-item__title {
+  color: var(--crt-text);
+}
+
+/* ---------- CH 05: panel / monitor ---------- */
+.tv-live-panel__head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: auto;
+}
+
+.tv-live-panel__signal { color: var(--phosphor-amber); }
+
+.tv-device-switch { display: inline-flex; align-items: center; gap: 0.25rem; }
+.tv-device-switch__btn {
+  padding: 0.15rem 0.3rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--crt-text-muted);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.tv-device-switch__btn:hover { color: var(--crt-text); }
+.tv-device-switch__btn.is-active {
+  color: var(--phosphor-cyan);
+  border-color: color-mix(in srgb, var(--phosphor-cyan) 50%, transparent);
+  background: rgba(0, 240, 255, 0.08);
+}
+
+.tv-monitor { width: 100%; }
+.tv-monitor__viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 6.2;
+  border: 1px solid color-mix(in srgb, var(--phosphor-coral) 35%, transparent);
+  border-radius: 3px;
+  background: #050912;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.06);
+}
+.tv-monitor.is-mobile .tv-monitor__viewport {
+  width: min(100%, 320px);
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+}
+.tv-monitor__frame { width: 100%; height: 100%; border: 0; background: #fff; }
+
+.tv-monitor__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: rgba(5, 8, 18, 0.62);
+  color: var(--crt-text);
+  text-align: center;
+  pointer-events: none;
+}
+.tv-monitor__overlay p {
+  margin: 0;
+  max-width: 28ch;
+  color: var(--crt-text-muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+.tv-monitor__overlay-label {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--phosphor-cyan) 45%, transparent);
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--phosphor-cyan);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.tv-monitor__overlay--error .tv-monitor__overlay-label {
+  color: var(--phosphor-coral);
+  border-color: color-mix(in srgb, var(--phosphor-coral) 55%, transparent);
+}
+
+/* Preview / pantalla de proyectos próximamente */
+.tv-preview {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #0d1322 0%, #090d18 100%);
+}
+
+.tv-preview__chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--phosphor-cyan) 16%, transparent);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--crt-text-muted);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+}
+
+.tv-preview__dots { display: inline-flex; gap: 4px; }
+
+.tv-preview__dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--phosphor-coral) 70%, #fff);
+  opacity: 0.7;
+}
+
+.tv-preview__dots span:nth-child(2) { background: var(--phosphor-amber); }
+.tv-preview__dots span:nth-child(3) { background: var(--phosphor-green); }
+
+.tv-preview__chrome-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tv-preview__status {
+  margin-left: auto;
+  color: var(--phosphor-amber);
+  font-weight: 700;
+}
+
+.tv-preview__body { position: relative; flex: 1; min-height: 0; }
+
+.tv-offline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1rem;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, rgba(255, 170, 50, 0.09), transparent 62%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.035) 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(180deg, #0b101c 0%, #070a12 100%);
+}
+
+.tv-offline__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 26px;
+  margin-bottom: 0.15rem;
+}
+
+.tv-offline__bars span {
+  width: 5px;
+  height: 100%;
+  border-radius: 1px;
+  background: linear-gradient(to top, var(--phosphor-amber), var(--phosphor-coral));
+  opacity: 0.75;
+  transform-origin: bottom;
+  animation: tv-offline-pulse 1.6s ease-in-out infinite;
+}
+
+.tv-offline__bars span:nth-child(2) { animation-delay: 0.2s; }
+.tv-offline__bars span:nth-child(3) { animation-delay: 0.4s; }
+.tv-offline__bars span:nth-child(4) { animation-delay: 0.6s; }
+.tv-offline__bars span:nth-child(5) { animation-delay: 0.8s; }
+
+.tv-offline__eyebrow {
+  margin: 0;
+  color: var(--phosphor-cyan);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+}
+
+.tv-offline__title {
+  margin: 0;
+  color: var(--phosphor-amber);
+  font-family: "Chakra Petch", monospace;
+  font-size: clamp(1.1rem, 3vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(255, 170, 50, 0.35);
+}
+
+.tv-offline__hint {
+  margin: 0;
+  color: var(--crt-text-muted);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tv-offline__cursor {
+  color: var(--phosphor-amber);
+  animation: tv-offline-blink 1s step-end infinite;
+}
+
+@keyframes tv-offline-pulse {
+  0%,
+  100% { transform: scaleY(0.65); opacity: 0.45; }
+  50% { transform: scaleY(1); opacity: 0.9; }
+}
+
+@keyframes tv-offline-blink {
+  50% { opacity: 0; }
+}
+
+/* Meta inferior */
+.tv-live-panel__meta { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1rem; padding-top: 0.15rem; }
+.tv-live-panel__copy { min-width: 0; flex: 1 1 220px; }
+.tv-live-panel__kicker { margin: 0 0 0.25rem; color: var(--phosphor-amber); font-family: "Chakra Petch", monospace; font-size: 0.62rem; letter-spacing: 0.1em; }
+.tv-live-panel__copy h3 { margin: 0; color: var(--crt-text); font-family: "Chakra Petch", monospace; font-size: 1rem; }
+.tv-live-panel__copy p { margin: 0.3rem 0 0; color: var(--crt-text-muted); font-size: 0.78rem; line-height: 1.5; }
+.tv-live-panel__meta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; }
+.tv-live-panel__cta { white-space: nowrap; }
+.tv-live-panel__cta--soon {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  border: 1px dashed color-mix(in srgb, var(--phosphor-amber) 45%, transparent);
+  border-radius: 3px;
+  color: var(--phosphor-amber);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .tv-live-panel__head { flex-wrap: wrap; }
+  .tv-live-panel__head-right { width: 100%; justify-content: space-between; }
+  .tv-live-panel__meta-actions { width: 100%; }
+  .tv-live-panel__meta-actions .tv-btn { width: 100%; }
+}
+
+@media (min-width: 900px) {
+  .tv-live-panel__screen { padding: 1rem; }
+}
+
+/* ---------- CH 05: layout mobile a ancho/alto completo del tubo ---------- */
+@media (max-width: 860px) {
+  .tv-screen:has(.tv-channel--projects) {
+    padding: 4px;
+  }
+
+  .tv-screen__content:has(.tv-channel--projects) {
+    padding: 0.35rem;
+    overflow: hidden;
+  }
+
+  .tv-screen__content > .tv-channel--projects {
+    flex: 1 1 auto;
+    margin-block: 0;
+  }
+
+  .tv-channel--projects {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .tv-channel--projects .tv-eyebrow {
+    flex: 0 0 auto;
+    font-size: 0.58rem;
+  }
+
+  .tv-channel--projects .tv-headline--sm {
+    flex: 0 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.05;
+  }
+
+  .tv-channel--projects .tv-projects {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  .tv-channel--projects .tv-project-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.3rem;
+    height: auto;
+  }
+
+  .tv-channel--projects .tv-project-item {
+    flex: initial;
+    justify-content: flex-start;
+    gap: 0.1rem;
+    padding: 0.35rem 0.4rem;
+    min-width: 0;
+  }
+
+  .tv-channel--projects .tv-project-item__desc,
+  .tv-channel--projects .tv-project-item__category,
+  .tv-channel--projects .tv-project-item__status-text {
+    display: none;
+  }
+
+  .tv-channel--projects .tv-project-item__status {
+    gap: 0;
+  }
+
+  .tv-channel--projects .tv-device-switch {
+    display: none;
+  }
+
+  .tv-channel--projects .tv-project-item__code {
+    font-size: 0.5rem;
+    letter-spacing: 0.04em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tv-channel--projects .tv-project-item__title {
+    font-size: 0.66rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tv-channel--projects .tv-project-item::before {
+    display: none;
+  }
+
+  .tv-channel--projects .tv-live-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .tv-channel--projects .tv-live-panel__head {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.58rem;
+  }
+
+  .tv-channel--projects .tv-live-panel__head-right {
+    width: auto;
+    margin-left: auto;
+    gap: 0.4rem;
+  }
+
+  .tv-channel--projects .tv-live-panel__screen {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 0.35rem;
+    padding: 0.45rem;
+    overflow: hidden;
+  }
+
+  .tv-channel--projects .tv-monitor {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .tv-channel--projects .tv-monitor__viewport {
+    aspect-ratio: auto;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .tv-channel--projects .tv-monitor.is-mobile .tv-monitor__viewport {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    margin-inline: 0;
+  }
+
+  .tv-channel--projects .tv-live-panel__meta {
+    flex: 0 0 auto;
+    gap: 0.4rem;
+    padding-top: 0;
+  }
+
+  .tv-channel--projects .tv-live-panel__copy {
+    flex: 1 1 auto;
+  }
+
+  .tv-channel--projects .tv-live-panel__kicker {
+    margin-bottom: 0.1rem;
+    font-size: 0.56rem;
+  }
+
+  .tv-channel--projects .tv-live-panel__copy h3 {
+    font-size: 0.86rem;
+  }
+
+  .tv-channel--projects .tv-live-panel__copy p:not(.tv-live-panel__kicker) {
+    display: none;
+  }
+
+  .tv-channel--projects .tv-live-panel__meta-actions {
+    width: 100%;
+    gap: 0;
+  }
+
+  .tv-channel--projects .tv-live-panel__cta {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.66rem;
+    text-align: center;
+    justify-content: center;
+  }
+
+
 }

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import LogoKinetra from "../../../assets/emblema_K_transparente.png";
 import {
   buildWhatsAppUrl,
   sendContactEmail,
@@ -217,24 +216,6 @@ export default function ContactChannel() {
         </Link>
       </nav>
 
-      <div
-        className="tv-signal"
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          bottom: "10px",
-          right: "10px",
-        }}
-      >
-        <img
-          src={LogoKinetra}
-          alt="kinetra-logo"
-          style={{
-            width: "130px",
-            height: "auto",
-          }}
-        />
-      </div>
     </section>
   );
 }

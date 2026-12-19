@@ -19,6 +19,7 @@ export default function RotaryKnob({
   disabled = false,
   pixelsPerStep = 8,
   readOnly = false,
+  emblem = null,
 }) {
   const dragRef = useRef(null)
   const [isDragging, setIsDragging] = useState(false)
@@ -138,6 +139,11 @@ export default function RotaryKnob({
         <span className="tv-knob__face">
           <span className="tv-knob__mark" aria-hidden="true" />
         </span>
+        {emblem && (
+          <span className="tv-knob__emblem" aria-hidden="true">
+            {emblem}
+          </span>
+        )}
         <span className="tv-knob__ticks" aria-hidden="true" />
       </div>
       <span className="tv-knob__label">{label}</span>

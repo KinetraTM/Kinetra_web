@@ -1,6 +1,4 @@
 import { services } from "../../../data/channels";
-import LogoKinetra from "../../../assets/emblema_K_transparente.png";
-
 /* CH 02 — SERVICIOS */
 
 export default function ServicesChannel() {
@@ -27,24 +25,6 @@ export default function ServicesChannel() {
           </li>
         ))}
       </ul>
-      <div
-        className="tv-signal"
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          bottom: "10px",
-          right: "10px",
-        }}
-      >
-        <img
-          src={LogoKinetra}
-          alt="kinetra-logo"
-          style={{
-            width: "130px",
-            height: "auto",
-          }}
-        />
-      </div>
     </section>
   );
 }

@@ -399,6 +399,9 @@ body {
 }
 
 .tv-controls__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
   font-family: "Chakra Petch", monospace;
   font-size: 1rem;
   font-weight: 700;
@@ -407,7 +410,12 @@ body {
   text-shadow: 0 0 12px rgba(255, 184, 0, 0.45);
 }
 
-.tv-controls__brand span {
+.tv-controls__brand-copy {
+  display: block;
+  min-width: 0;
+}
+
+.tv-controls__brand-copy > span {
   display: block;
   margin-top: 0.15rem;
   color: var(--crt-text-muted);
@@ -533,6 +541,61 @@ button.tv-controls__brand:hover {
   border: 1px dashed rgba(0, 240, 255, 0.28);
   border-radius: 50%;
   pointer-events: none;
+}
+
+/* Emblema Kinetra: placa grabada fija sobre la perilla y micro-medallones. */
+.tv-knob__emblem,
+.tv-controls__brand-mark {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #5b6676, #242b35 70%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tv-knob__emblem {
+  position: absolute;
+  inset: 22%;
+}
+
+.tv-controls__brand-mark {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+}
+
+.tv-emblem__img {
+  display: block;
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  opacity: 0.72;
+  filter:
+    grayscale(0.85) brightness(1.15) contrast(1.1)
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.12))
+    drop-shadow(0 -1px 1px rgba(0, 0, 0, 0.55));
+  transition:
+    filter 200ms ease,
+    opacity 200ms ease;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tv-controls:not(.is-unpowered) .tv-emblem__img {
+  filter:
+    grayscale(0.85) brightness(1.15) contrast(1.1)
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.12))
+    drop-shadow(0 0 5px rgba(0, 240, 255, 0.22));
+}
+
+.tv-controls.is-unpowered .tv-emblem__img {
+  opacity: 0.4;
+  filter: grayscale(1) brightness(0.5);
 }
 
 .tv-knob__label,
@@ -693,7 +756,7 @@ button.tv-controls__brand:hover {
   text-shadow: none;
 }
 
-.tv-controls.is-unpowered .tv-controls__brand span {
+.tv-controls.is-unpowered .tv-controls__brand-copy > span {
   color: color-mix(in srgb, var(--crt-text-muted) 60%, transparent);
 }
 
@@ -728,6 +791,15 @@ button.tv-controls__brand:hover {
 
 .tv-controls.is-unpowered .tv-knob__ticks {
   border-color: color-mix(in srgb, var(--crt-text-muted) 22%, transparent);
+}
+
+.tv-controls.is-unpowered .tv-knob__emblem,
+.tv-controls.is-unpowered .tv-bar__emblem,
+.tv-controls.is-unpowered .tv-controls__brand-mark {
+  background: radial-gradient(circle at 35% 28%, #3b434f, #20252d 70%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.5);
 }
 
 .tv-controls.is-unpowered .tv-speaker span {
@@ -894,19 +966,20 @@ button.tv-controls__brand:hover {
     box-shadow: 0 0 6px rgba(0, 240, 255, 0.5);
   }
 
-  .tv-bar__dial {
+  .tv-bar__emblem {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
     width: 20px;
     height: 20px;
-    border: 1px solid #0d1117;
     border-radius: 50%;
-    background: repeating-conic-gradient(
-      from 0deg,
-      #4c5666 0deg 24deg,
-      #2c3542 24deg 48deg
-    );
+    background: radial-gradient(circle at 35% 28%, #5b6676, #242b35 70%);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      0 2px 0 #12161c;
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.6),
+      0 1px 0 rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    pointer-events: none;
   }
 
   /* Backdrop solo sobre el área de pantalla: el chin queda operativo. */
@@ -1069,13 +1142,6 @@ button.tv-controls__brand:hover {
     box-shadow: none;
   }
 
-  .tv-controls.is-unpowered .tv-bar__dial {
-    filter: grayscale(1) brightness(0.7);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 2px 0 #12161c;
-  }
-
   .tv-controls.is-unpowered .tv-bar__remote {
     color: var(--crt-text-muted);
   }
@@ -1123,7 +1189,7 @@ button.tv-controls__brand:hover {
     height: 10px;
   }
 
-  .tv-bar__dial {
+  .tv-bar__emblem {
     width: 17px;
     height: 17px;
   }
@@ -1198,7 +1264,7 @@ button.tv-controls__brand:hover {
     font-size: 0.58rem;
   }
 
-  .tv-bar__dial {
+  .tv-bar__emblem {
     width: 14px;
     height: 14px;
   }
@@ -1313,6 +1379,7 @@ button.tv-controls__brand:hover {
   }
 
   .tv-knob__face,
+  .tv-emblem__img,
   .tv-screen__content,
   .tv-controls__deck {
     transition-duration: 1ms !important;
