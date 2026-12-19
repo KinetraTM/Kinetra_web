@@ -1,60 +1,82 @@
-/* Catálogo de posibles webs — ejemplos navegables del portafolio. */
+export const kinetraBenefits = [
+  {
+    id: "01",
+    title: "Desarrollo a medida",
+    description:
+      "Creamos soluciones digitales personalizadas, adaptadas a las necesidades y objetivos de tu negocio.",
+    tag: "--a-medida",
+  },
+  {
+    id: "02",
+    title: "Comunicación directa",
+    description:
+      "Mantenemos una comunicación cercana durante cada etapa, compartiendo avances y escuchando tus ideas.",
+    tag: "--comunicacion",
+  },
+  {
+    id: "03",
+    title: "Diseño moderno y responsive",
+    description:
+      "Diseñamos interfaces modernas, intuitivas y adaptadas a distintos dispositivos para ofrecer una mejor experiencia.",
+    tag: "--diseno",
+  },
+  {
+    id: "04",
+    title: "Tecnologías actuales y escalables",
+    description:
+      "Utilizamos tecnologías adecuadas para desarrollar soluciones modernas, mantenibles y preparadas para evolucionar.",
+    tag: "--tecnologia",
+  },
+  {
+    id: "05",
+    title: "Soporte posterior al lanzamiento",
+    description:
+      "Ofrecemos opciones de mantenimiento, asistencia y mejoras para acompañar la evolución de tu proyecto.",
+    tag: "--soporte",
+  },
+  {
+    id: "06",
+    title: "Enfoque en resultados",
+    description:
+      "Desarrollamos soluciones orientadas a resolver problemas reales y aportar valor a tu negocio.",
+    tag: "--resultados",
+  },
+];
 
-export const websites = [
+export const businessBenefits = [
   {
-    slug: 'nebula-cloud',
-    name: 'Nebula Cloud',
-    kind: 'Landing de producto',
-    summary: 'Una landing directa, con una sola acción principal y prueba social visible.',
+    id: "01",
+    title: "Automatización de tareas",
     description:
-      'Propuesta de sitio para una plataforma de infraestructura: mensaje central, beneficios medibles y un recorrido de conversión sin distracciones.',
-    stack: ['React', 'CSS Grid', 'Vite'],
-    variant: 'producto',
-    preview: {
-      brand: 'NEBULA_CLOUD',
-      headline: 'Infraestructura que escala contigo',
-      subline: 'Despliega, observa y crece sin frictiones técnicas.',
-      cta: 'Comenzar despliegue',
-      meta: 'v1.0.0 · /producto',
-    },
-    highlights: ['Jerarquía de un solo CTA', 'Bloques de beneficios', 'Prueba social integrada'],
+      "Simplificá las tareas repetitivas de tu negocio y aprovechá mejor el tiempo de tu equipo.",
+    tag: "--automatizacion",
   },
   {
-    slug: 'estudio-norte',
-    name: 'Estudio Norte',
-    kind: 'Web editorial',
-    summary: 'Una web de estudio creativo con ritmo editorial y lectura pausada.',
+    id: "02",
+    title: "Reducción de errores",
     description:
-      'Propuesta editorial para un estudio de diseño: índice numérico, tipografía protagonista y secciones de proyecto con espacio en blanco.',
-    stack: ['HTML semántico', 'CSS', 'Sin librerías'],
-    variant: 'editorial',
-    preview: {
-      brand: 'ESTUDIO_NORTE',
-      headline: 'Diseño con intención',
-      subline: 'Identidad, producto y dirección de arte para marcas que piensan a largo plazo.',
-      cta: 'Ver manifiesto',
-      meta: 'issue_01 / 2026',
-    },
-    highlights: ['Índice navegable', 'Ritmo editorial', 'Secciones de proyecto'],
+      "Digitalizá procesos manuales para mejorar la precisión y organización de tus operaciones.",
+    tag: "--precision",
   },
   {
-    slug: 'panel-operaciones',
-    name: 'Panel de operaciones',
-    kind: 'Dashboard interno',
-    summary: 'Una consola de métricas para operaciones diarias con lectura instantánea.',
+    id: "03",
+    title: "Mejor experiencia del cliente",
     description:
-      'Propuesta de panel interno: indicadores clave, estado de procesos y accesos rápidos en una sola pantalla.',
-    stack: ['React', 'CSS Custom Properties', 'Componentes UI'],
-    variant: 'dashboard',
-    preview: {
-      brand: 'OPS_CONSOLE',
-      headline: 'Resumen de operación',
-      subline: 'Estado del sistema, entregas y actividad reciente.',
-      cta: 'Abrir informe',
-      meta: 'live · datos de ejemplo',
-    },
-    highlights: ['Indicadores clave', 'Estado de procesos', 'Accesos rápidos'],
+      "Ofrecé experiencias digitales intuitivas que faciliten la interacción de tus clientes con tu negocio.",
+    tag: "--experiencia",
   },
-]
-
-export const getWebsite = (slug) => websites.find((site) => site.slug === slug)
+  {
+    id: "04",
+    title: "Información en tiempo real",
+    description:
+      "Accedé a información actualizada y centralizada para gestionar mejor tus actividades y tomar decisiones.",
+    tag: "--informacion",
+  },
+  {
+    id: "05",
+    title: "Mayor productividad",
+    description:
+      "Optimizá los procesos internos de tu negocio con herramientas digitales diseñadas para facilitar el trabajo diario.",
+    tag: "--productividad",
+  },
+];

@@ -1,42 +1,64 @@
-import { Link } from "react-router-dom";
-import { websites } from "../../../data/portfolio";
+import { kinetraBenefits, businessBenefits } from "../../../data/portfolio";
 import LogoKinetra from "../../../assets/emblema_K_transparente.png";
-
-/* CH 03 — WEBS: propuestas navegables emitidas dentro del tubo. */
 
 export default function WebsChannel() {
   return (
     <section className="tv-channel tv-channel--webs">
-      <p className="tv-eyebrow">[ CH 03 · WEBS ]</p>
+      <p className="tv-eyebrow">[ CH 03 · NOSOTROS ]</p>
+
       <h2 className="tv-headline tv-headline--sm">
-        Tres señales, tres propuestas
+        ¿Por qué elegir a Kinetra?
       </h2>
+
       <p className="tv-lead">
-        Ejemplos de sitios según el objetivo: producto, editorial u operación.
-        Abre cada uno para ver la interfaz completa.
+        Más que desarrollar software, buscamos entender tus ideas y convertirlas
+        en soluciones digitales. Cada proyecto recibe una atención
+        personalizada, con comunicación clara y un enfoque adaptado a tus
+        objetivos.
       </p>
 
       <ul className="tv-web-list">
-        {websites.map((site, index) => (
-          <li key={site.slug} className="tv-web">
-            <span className="tv-web__index">0{index + 1}</span>
+        {kinetraBenefits.map((benefit) => (
+          <li key={benefit.id} className="tv-web">
+            <span className="tv-web__index">{benefit.id}</span>
+
             <div className="tv-web__body">
-              <h3>{site.name}</h3>
-              <p>{site.summary}</p>
-              <Link to={`/webs/${site.slug}`} className="tv-web__link">
-                ./abrir vista previa →
-              </Link>
+              <h3>{benefit.title}</h3>
+              <p>{benefit.description}</p>
             </div>
-            <code className="tv-web__tag">{site.kind}</code>
+
+            <code className="tv-web__tag">{benefit.tag}</code>
           </li>
         ))}
       </ul>
 
-      <div className="tv-actions">
-        <Link to="/proyectos" className="tv-btn tv-btn--ghost">
-          Ver proyectos
-        </Link>
-      </div>
+      <h2
+        className="tv-headline tv-headline--sm"
+        style={{ marginTop: "2.5rem" }}
+      >
+        Impulsá tu negocio con soluciones digitales
+      </h2>
+
+      <p className="tv-lead">
+        La tecnología puede ayudarte a simplificar procesos, optimizar recursos
+        y mejorar la experiencia de tus clientes. Descubrí cómo una solución a
+        medida puede aportar valor a tu negocio.
+      </p>
+
+      <ul className="tv-web-list">
+        {businessBenefits.map((benefit) => (
+          <li key={benefit.id} className="tv-web">
+            <span className="tv-web__index">{benefit.id}</span>
+
+            <div className="tv-web__body">
+              <h3>{benefit.title}</h3>
+              <p>{benefit.description}</p>
+            </div>
+
+            <code className="tv-web__tag">{benefit.tag}</code>
+          </li>
+        ))}
+      </ul>
 
       <div
         className="tv-signal"
@@ -49,7 +71,7 @@ export default function WebsChannel() {
       >
         <img
           src={LogoKinetra}
-          alt="kinetra-logo"
+          alt=""
           style={{
             width: "130px",
             height: "auto",

@@ -43,6 +43,20 @@
   font-size: clamp(1.4rem, 3vw, 2.1rem);
 }
 
+.tv-subheadline {
+  margin: 0;
+  color: var(--crt-text);
+  font-family: "Chakra Petch", monospace;
+  font-size: clamp(1.6rem, 3.8vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  text-shadow:
+    1px 0 rgba(0, 240, 255, 0.4),
+    -1px 0 rgba(255, 42, 109, 0.3);
+}
+
 .tv-lead {
   margin: 0;
   color: var(--crt-text-muted);
@@ -180,12 +194,18 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  justify-items: center;
 }
 
 .tv-service {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 0.35rem 0.85rem;
+  width: 100%;
+  max-width: 1000px;
+  height: 100%;
+  max-height: 400px;
+  box-sizing: border-box;
   padding: 0.85rem 1rem;
   border: 1px solid color-mix(in srgb, var(--phosphor-cyan) 28%, transparent);
   border-left: 3px solid var(--phosphor-cyan);
@@ -673,6 +693,11 @@
   background: var(--crt-surface);
 }
 
+.tv-process-step:hover {
+  border-color: var(--phosphor-coral);
+  box-shadow: 0 0 16px rgba(255, 42, 109, 0.18);
+}
+
 .tv-process-step__num {
   color: var(--phosphor-green);
   font-family: "Chakra Petch", monospace;
@@ -1035,7 +1060,7 @@
 }
 
 @media (min-width: 640px) {
-  .tv-services,
+  /* .tv-services, */
   .tv-form {
     grid-template-columns: repeat(2, 1fr);
   }

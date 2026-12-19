@@ -10,7 +10,7 @@ export const CHANNELS = [
     path: "/servicios",
     navLabel: "Servicios",
   },
-  { id: 2, code: "CH 03", name: "WEBS", path: "/webs", navLabel: "Webs" },
+  { id: 2, code: "CH 03", name: "WEBS", path: "/webs", navLabel: "Nosotros" },
   {
     id: 3,
     code: "CH 04",
@@ -57,20 +57,26 @@ export const services = [
   {
     index: "01",
     title: "Desarrollo Web a Medida",
-    text: "Plataformas robustas, accesibles y pensadas para crecer con tu negocio.",
-    tag: "--a-medida",
+    text: "Sitios web personalizados que fortalecen tu presencia digital, reflejan la identidad de tu marca y conectan con tus clientes.",
+    tag: "--Dale a tu negocio la presencia online que necesita para destacar, generar confianza y convertir visitantes en potenciales clientes",
   },
   {
     index: "02",
-    title: "Landing Pages de Alto Impacto",
-    text: "Velocidad, claridad y conversión desde la primera pantalla.",
-    tag: "--conversion",
+    title: "Aplicaciones Móviles de Alto Impacto",
+    text: "Llevamos tu negocio al bolsillo de tus clientes con aplicaciones móviles modernas, intuitivas y diseñadas para ofrecer una experiencia única.",
+    tag: "--Transformamos tus ideas en aplicaciones móviles funcionales, atractivas y adaptadas a las necesidades de tu negocio",
   },
   {
     index: "03",
-    title: "Aplicaciones React/Web",
-    text: "Interfaces interactivas y mantenibles con componentes reutilizables.",
-    tag: "--react",
+    title: "Sistemas de E-commerce",
+    text: "Llevamos tu tienda al mundo digital , diseñada para mostrar tus productos y facilitar cada compra. Ampliá las oportunidades de tu negocio con una tienda online personalizada y preparada para acompañar tu crecimiento.",
+    tag: "--Tus clientes pueden descubrir productos, realizar pedidos y comprar de forma sencilla",
+  },
+  {
+    index: "04",
+    title: "Oficinas Virtuales",
+    text: "Centralizá la gestión de tu negocio en un solo lugar. Organizá tareas, información y procesos desde una plataforma adaptada a tu equipo en espacios de trabajo digitales que facilitan la organización, la colaboración y la administración de tu negocio. ",
+    tag: "--Simplificá el trabajo diario de tu empresa con una oficina virtual que conecta a tu equipo, organiza la información y optimiza tus procesos",
   },
 ];
 
@@ -137,28 +143,57 @@ export const projects = [
 export const processSteps = [
   {
     num: "01",
-    title: "Diagnóstico",
-    text: "Entendemos tu negocio, objetivos y requisitos para definir la solución ideal.",
+    title: "Reunión inicial",
+    text: "Comenzamos con una reunión para conocer tu proyecto, escuchar tus ideas y comprender qué querés lograr. Conversamos sobre tu negocio, tus objetivos y las expectativas que tenés para la solución digital",
+    tag: "Tu participación: Nos compartís tu idea, tus necesidades y las referencias que consideres importantes",
   },
   {
     num: "02",
-    title: "Diseño",
-    text: "Wireframes y prototipos que validamos contigo antes de escribir una línea de código.",
+    title: "Análisis de necesidades",
+    text: "Analizamos la información recopilada, identificamos las funcionalidades necesarias y evaluamos las posibles soluciones. Definimos las prioridades y el alcance inicial para que el proyecto responda a necesidades concretas",
+    tag: "Tu participación: Revisamos juntos los requisitos y aclaramos cualquier duda antes de avanzar",
   },
   {
     num: "03",
-    title: "Desarrollo",
-    text: "Entregas semanales, componentes reutilizables y seguimiento continuo.",
+    title: "Propuesta y presupuesto",
+    text: "Preparamos una propuesta de trabajo que incluye el alcance del proyecto, las funcionalidades previstas, las etapas de desarrollo, los plazos estimados y el presupuesto. También establecemos las condiciones de entrega y los servicios incluidos",
+    tag: "Tu participación: Recibís la propuesta, podés plantear modificaciones y decidís si el plan se ajusta a tus expectativas. Comenzamos una vez aprobado",
   },
   {
     num: "04",
-    title: "Pruebas y lanzamiento",
-    text: "QA interno, validación con usuarios y despliegue optimizado.",
+    title: "Planificación del proyecto",
+    text: "Con la propuesta aprobada, organizamos las tareas, los recursos y las prioridades. Establecemos los hitos de desarrollo y los momentos de revisión para mantener un seguimiento claro del trabajo",
+    tag: "Tu participación: Conocés el plan de ejecución y acordamos cómo nos comunicaremos durante el proyecto",
   },
   {
     num: "05",
-    title: "Soporte",
-    text: "Mantenimiento asistido, mejoras y evolución después del lanzamiento.",
+    title: "Diseño de la solución",
+    text: "Definimos la estructura, las pantallas, la navegación y la experiencia de usuario. Preparamos diseños o prototipos, según el tipo de proyecto, buscando una solución funcional y alineada con la identidad de tu negocio",
+    tag: "Tu participación: Revisás la propuesta visual, compartís tus comentarios y aprobás el diseño antes de continuar",
+  },
+  {
+    num: "06",
+    title: "Desarrollo y seguimiento",
+    text: "Transformamos el diseño aprobado en una solución funcional mediante el desarrollo de las características acordadas. Organizamos el trabajo en avances que permiten revisar las funcionalidades y detectar ajustes oportunamente",
+    tag: "Tu participación: Recibís actualizaciones del progreso, podés consultar dudas y participar en las revisiones acordadas",
+  },
+  {
+    num: "07",
+    title: "Pruebas y validación",
+    text: "Realizamos pruebas de funcionamiento, navegación, adaptación a dispositivos y demás aspectos relevantes del proyecto. Corregimos errores identificados y verificamos que las funcionalidades cumplan los requisitos acordados",
+    tag: "Tu participación: Probás la solución, compartís tus observaciones y validamos juntos los resultados antes del lanzamiento.",
+  },
+  {
+    num: "08",
+    title: "Lanzamiento y entrega",
+    text: "Preparamos la puesta en marcha de la solución, realizamos las configuraciones necesarias y hacemos una verificación final. Entregamos los accesos y la documentación o indicaciones de uso que correspondan al proyecto",
+    tag: "Tu participación: Revisás la versión final y recibís la orientación necesaria para comenzar a utilizarla",
+  },
+  {
+    num: "09",
+    title: "Soporte y evolución",
+    text: "Después de la entrega, podemos acompañarte con tareas de mantenimiento, resolución de incidencias, mejoras y nuevas funcionalidades, de acuerdo con el servicio de soporte contratado",
+    tag: "Tu participación: Podés solicitar asistencia o plantear nuevas necesidades para seguir evolucionando tu solución",
   },
 ];
 
@@ -188,7 +223,7 @@ export const testimonials = [
 export const faqs = [
   {
     q: "¿Cuánto tarda un proyecto con Kinetra?",
-    a: "De 4 semanas (landing) a 8-12 semanas (aplicaciones completas). Las fechas se estiman desde el diagnóstico.",
+    a: "Los tiempos de desarrollo varían según las características, funcionalidades y complejidad de cada proyecto, ya que cada proyecto es único y requiere una planificación adaptada a sus necesidades. Durante la etapa de planificación, analizamos tus necesidades y acordamos un cronograma de trabajo con plazos estimados y objetivos claros.",
   },
   {
     q: "¿Necesito conocimientos técnicos?",
@@ -196,7 +231,7 @@ export const faqs = [
   },
   {
     q: "¿Qué incluye el soporte técnico?",
-    a: "Actualizaciones, corrección de incidencias y optimizaciones de rendimiento mediante tickets por email.",
+    a: "Actualizaciones, corrección de incidencias y optimizaciones de rendimiento, mediante comunicación frecuente y reuniones con el cliente.",
   },
   {
     q: "¿Y si aún no tengo clara la idea?",
@@ -208,6 +243,6 @@ export const faqs = [
   },
   {
     q: "¿Dónde puedo ver ejemplos de trabajo?",
-    a: "En CH 05 · Proyectos y en CH 03 · Webs, con propuestas navegables de sitios completos.",
+    a: "En CH 05 · Proyectos y en CH 02 · Webs, con propuestas navegables de sitios completos.",
   },
 ];

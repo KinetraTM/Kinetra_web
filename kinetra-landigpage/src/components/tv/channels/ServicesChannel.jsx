@@ -11,8 +11,8 @@ export default function ServicesChannel() {
         Lo que podemos construir juntos
       </h2>
       <p className="tv-lead">
-        Tres áreas de especialización, un mismo objetivo: crear tecnología útil,
-        escalable y enfocada en resolver problemas.
+        Cada proyecto tiene un desafío diferente, con nosotros podes hacerlo
+        realidad.
       </p>
 
       <ul className="tv-services">
