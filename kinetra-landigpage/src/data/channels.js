@@ -80,63 +80,44 @@ export const services = [
   },
 ];
 
-// TODO: Reemplazar URLs, previews y datos por proyectos reales de Kinetra.
-// Campos: id, code, signal, title, category, description, url, previewImage, status, metric.
+// TODO: Reemplazar URLs y textos por los datos definitivos de cada proyecto real.
+// Campos: id, code, title, category, description, url, status.
 export const projects = [
   {
     id: "barberia-kinetra",
     code: "EMISIÓN 01",
-    signal: "EMISIÓN 01",
     title: "Barbería Kinetra",
     category: "LANDING PAGE",
     description:
       "Landing de barbería con enfoque en turnos, servicios y presencia local.",
     url: "https://kinetratm.github.io/Barberia/",
-    previewImage: "",
     status: "EN VIVO",
-    metric: "+38% consultas",
   },
   {
-    id: "norte",
+    id: "albanileria-kinetra",
     code: "EMISIÓN 02",
-    signal: "EMISIÓN 02",
-    title: "Estudio Norte",
-    category: "WEB EDITORIAL",
+    title: "Albañilería Kinetra",
+    category: "LANDING PAGE",
     description:
-      "Sitio editorial para un estudio creativo con ritmo de lectura pausado.",
-    // TODO: reemplazar por URL real del proyecto.
-    url: "https://kinetratm.github.io/Barberia/",
-    previewImage: "",
+      "Landing para servicios de albañilería con obras, presupuesto y contacto directo.",
+    url: "https://kinetratm.github.io/Albanileria/",
     status: "EN VIVO",
-    metric: "2.4x tiempo en página",
   },
   {
-    id: "ops",
+    // TODO: cargar datos reales cuando el proyecto esté listo.
+    id: "estudio-norte",
     code: "EMISIÓN 03",
-    signal: "EMISIÓN 03",
-    title: "Panel de Operaciones",
-    category: "APP WEB",
-    description:
-      "Consola de métricas y procesos para el equipo de operaciones.",
-    // TODO: reemplazar por URL real del proyecto.
+    title: "Estudio Norte",
     url: "",
-    previewImage: "",
-    status: "OFFLINE",
-    metric: "-27% tiempo de reporte",
+    status: "PRÓXIMAMENTE",
   },
   {
+    // TODO: cargar datos reales cuando el proyecto esté listo.
     id: "tienda-norte",
     code: "EMISIÓN 04",
-    signal: "EMISIÓN 04",
     title: "Tienda Norte",
-    category: "E-COMMERCE",
-    description:
-      "Catálogo y checkout simple para una marca de productos de diseño.",
-    // TODO: reemplazar por URL real del proyecto.
-    url: "https://kinetratm.github.io/Barberia/",
-    previewImage: "",
-    status: "EN VIVO",
-    metric: "+22% pedidos",
+    url: "",
+    status: "PRÓXIMAMENTE",
   },
 ];
 

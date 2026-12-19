@@ -147,44 +147,6 @@
   box-shadow: 0 0 10px var(--phosphor-green);
 }
 
-.tv-signal {
-  display: flex;
-  align-items: flex-end;
-  gap: 5px;
-  height: 52px;
-  margin-top: auto;
-}
-
-.tv-signal span {
-  flex: 1;
-  max-width: 22px;
-  border-radius: 2px 2px 0 0;
-  background: linear-gradient(
-    to top,
-    var(--phosphor-cyan),
-    var(--phosphor-coral)
-  );
-  opacity: 0.75;
-  animation: tv-signal-pulse 1.6s ease-in-out infinite alternate;
-}
-
-.tv-signal span:nth-child(2n) {
-  animation-delay: 0.3s;
-}
-
-.tv-signal span:nth-child(3n) {
-  animation-delay: 0.6s;
-}
-
-@keyframes tv-signal-pulse {
-  from {
-    transform: scaleY(0.7);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-
 /* ---------- CH 02: servicios ---------- */
 
 .tv-services {
@@ -354,6 +316,17 @@
   background: var(--phosphor-coral);
   box-shadow: 0 0 8px var(--phosphor-coral);
   animation: tv-live-blink 1.2s step-end infinite;
+}
+
+.tv-live--soon {
+  color: var(--phosphor-amber);
+}
+
+.tv-live--soon .tv-live__dot {
+  background: var(--phosphor-amber);
+  box-shadow: 0 0 8px var(--phosphor-amber);
+  animation: none;
+  opacity: 0.85;
 }
 
 @keyframes tv-live-blink {
@@ -1081,8 +1054,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tv-signal span,
   .tv-live__dot,
+  .tv-project-item__status-dot,
+  .tv-offline__bars span,
+  .tv-offline__cursor,
   .tv-no-signal__display,
   .tv-noise span {
     animation: none;
@@ -1094,73 +1069,13 @@
   }
 }
 
-/* ---------- CH 05: selector temporal de ideas (REMOVER al elegir versión final) ---------- */
-.tv-project-ideas {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  margin: 0.2rem 0 0.9rem;
-  padding: 0.65rem 0.75rem;
-  border: 1px dashed color-mix(in srgb, var(--phosphor-amber) 45%, transparent);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--crt-surface) 88%, #000);
-}
-
-.tv-project-ideas__label {
-  color: var(--phosphor-amber);
-  font-family: "Chakra Petch", monospace;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
-.tv-project-ideas__options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.tv-project-ideas__btn {
-  padding: 0.4rem 0.55rem;
-  border: 1px solid color-mix(in srgb, var(--phosphor-cyan) 28%, transparent);
-  border-radius: 3px;
-  background: rgba(5, 8, 18, 0.55);
-  color: var(--crt-text-muted);
-  font-family: "Chakra Petch", monospace;
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1.3;
-  cursor: pointer;
-  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
-}
-
-.tv-project-ideas__btn:hover {
-  color: var(--crt-text);
-  border-color: color-mix(in srgb, var(--phosphor-cyan) 65%, transparent);
-}
-
-.tv-project-ideas__btn.is-active {
-  color: var(--phosphor-cyan);
-  border-color: var(--phosphor-cyan);
-  background: rgba(0, 240, 255, 0.08);
-  box-shadow: 0 0 10px rgba(0, 240, 255, 0.16);
-}
-
-.tv-project-ideas__btn:focus-visible,
-.tv-mini-btn:focus-visible,
+/* ---------- CH 05: foco visible ---------- */
 .tv-device-switch__btn:focus-visible {
   outline: 2px solid var(--phosphor-cyan);
   outline-offset: 2px;
 }
 
-/* ---------- CH 05: ajustes lista / cards compactas ---------- */
-.tv-project-list.is-compact {
-  height: 100%;
-  overflow: visible;
-  padding-right: 0;
-}
-
+/* ---------- CH 05: lista de proyectos / estados ---------- */
 .tv-project-item__meta {
   display: flex;
   align-items: center;
@@ -1187,10 +1102,22 @@
   box-shadow: 0 0 6px currentColor;
 }
 
-.tv-project-item__status.is-live { color: var(--phosphor-green); }
-.tv-project-item__status.is-live .tv-project-item__status-dot { background: var(--phosphor-green); }
-.tv-project-item__status.is-offline { color: var(--phosphor-coral); }
-.tv-project-item__status.is-offline .tv-project-item__status-dot { background: var(--phosphor-coral); }
+.tv-project-item__status.is-live {
+  color: var(--phosphor-green);
+}
+
+.tv-project-item__status.is-live .tv-project-item__status-dot {
+  background: var(--phosphor-green);
+  animation: tv-live-blink 1.2s step-end infinite;
+}
+
+.tv-project-item__status.is-soon {
+  color: var(--phosphor-amber);
+}
+
+.tv-project-item__status.is-soon .tv-project-item__status-dot {
+  background: var(--phosphor-amber);
+}
 
 .tv-project-item__desc {
   color: var(--crt-text-muted);
@@ -1199,7 +1126,32 @@
   margin-top: 0.15rem;
 }
 
-.tv-project-item.is-compact { padding: 0.6rem 0.75rem; gap: 0.15rem; }
+/* Cards de proyectos aún no disponibles */
+.tv-project-item.is-soon {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--phosphor-amber) 34%, transparent);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 170, 50, 0.035) 0 6px,
+      transparent 6px 12px
+    ),
+    var(--crt-surface);
+}
+
+.tv-project-item.is-soon .tv-project-item__title {
+  color: var(--crt-text-muted);
+}
+
+.tv-project-item.is-soon:hover,
+.tv-project-item.is-soon.is-active {
+  border-color: var(--phosphor-amber);
+  box-shadow: 0 0 14px rgba(255, 170, 50, 0.18);
+}
+
+.tv-project-item.is-soon.is-active .tv-project-item__title {
+  color: var(--crt-text);
+}
 
 /* ---------- CH 05: panel / monitor ---------- */
 .tv-live-panel__head-right {
@@ -1229,59 +1181,6 @@
   color: var(--phosphor-cyan);
   border-color: color-mix(in srgb, var(--phosphor-cyan) 50%, transparent);
   background: rgba(0, 240, 255, 0.08);
-}
-
-.tv-live-panel__toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  padding: 0.5rem 0.65rem;
-  border: 1px solid color-mix(in srgb, var(--phosphor-cyan) 14%, transparent);
-  border-radius: 3px;
-  background: rgba(0, 0, 0, 0.25);
-}
-
-.tv-live-panel__url {
-  min-width: 0;
-  flex: 1 1 180px;
-  color: var(--crt-text-muted);
-  font-family: "Chakra Petch", monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.tv-live-panel__actions { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; }
-
-.tv-mini-btn {
-  padding: 0.35rem 0.5rem;
-  border: 1px solid color-mix(in srgb, var(--phosphor-cyan) 30%, transparent);
-  border-radius: 3px;
-  background: rgba(5, 8, 18, 0.55);
-  color: var(--phosphor-cyan);
-  font-family: "Chakra Petch", monospace;
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-  text-decoration: none;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-}
-.tv-mini-btn:hover {
-  background: rgba(0, 240, 255, 0.1);
-  border-color: color-mix(in srgb, var(--phosphor-cyan) 65%, transparent);
-}
-.tv-mini-btn--link {
-  color: var(--phosphor-amber);
-  border-color: color-mix(in srgb, var(--phosphor-amber) 35%, transparent);
-}
-.tv-mini-btn--link:hover {
-  background: rgba(255, 170, 50, 0.08);
-  border-color: color-mix(in srgb, var(--phosphor-amber) 65%, transparent);
 }
 
 .tv-monitor { width: 100%; }
@@ -1338,52 +1237,140 @@
   color: var(--phosphor-coral);
   border-color: color-mix(in srgb, var(--phosphor-coral) 55%, transparent);
 }
-.tv-monitor__overlay--tuning { background: rgba(7, 10, 18, 0.72); }
-.tv-monitor__static {
+
+/* Preview / pantalla de proyectos próximamente */
+.tv-preview {
   position: absolute;
   inset: 0;
-  background:
-    repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 2px, transparent 4px),
-    linear-gradient(90deg, rgba(255,0,80,0.06), rgba(0,240,255,0.05), rgba(255,170,50,0.05));
-  opacity: 0.75;
-  mix-blend-mode: screen;
-  animation: tv-tune-noise 180ms steps(2) infinite;
-}
-.tv-monitor__overlay--tuning .tv-monitor__overlay-label {
-  position: relative;
-  z-index: 1;
-  color: var(--phosphor-amber);
-  border-color: color-mix(in srgb, var(--phosphor-amber) 55%, transparent);
-}
-@keyframes tv-tune-noise {
-  0% { transform: translateY(0); filter: brightness(1); }
-  25% { transform: translateY(-2%); filter: brightness(1.15); }
-  50% { transform: translateY(1%); filter: brightness(0.9); }
-  75% { transform: translateY(-1%); filter: brightness(1.1); }
-  100% { transform: translateY(0); filter: brightness(1); }
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #0d1322 0%, #090d18 100%);
 }
 
-/* Preview */
-.tv-preview { position: absolute; inset: 0; display: flex; flex-direction: column; background: linear-gradient(180deg, #0d1322 0%, #090d18 100%); }
-.tv-preview__chrome { display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.65rem; border-bottom: 1px solid color-mix(in srgb, var(--phosphor-cyan) 16%, transparent); background: rgba(0,0,0,0.35); color: var(--crt-text-muted); font-family: "Chakra Petch", monospace; font-size: 0.58rem; letter-spacing: 0.06em; }
+.tv-preview__chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--phosphor-cyan) 16%, transparent);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--crt-text-muted);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+}
+
 .tv-preview__dots { display: inline-flex; gap: 4px; }
-.tv-preview__dots span { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--phosphor-coral) 70%, #fff); opacity: 0.7; }
+
+.tv-preview__dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--phosphor-coral) 70%, #fff);
+  opacity: 0.7;
+}
+
 .tv-preview__dots span:nth-child(2) { background: var(--phosphor-amber); }
 .tv-preview__dots span:nth-child(3) { background: var(--phosphor-green); }
-.tv-preview__chrome-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tv-preview__status { margin-left: auto; color: var(--phosphor-green); }
-.tv-preview__status.is-off { color: var(--phosphor-coral); }
+
+.tv-preview__chrome-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tv-preview__status {
+  margin-left: auto;
+  color: var(--phosphor-amber);
+  font-weight: 700;
+}
+
 .tv-preview__body { position: relative; flex: 1; min-height: 0; }
-.tv-preview__image { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.75) contrast(1.05); }
-.tv-preview__placeholder { display: flex; flex-direction: column; justify-content: center; gap: 0.55rem; height: 100%; padding: 1rem 1.1rem; background: radial-gradient(ellipse at top, rgba(0,240,255,0.08), transparent 55%), linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.12)); }
-.tv-preview__eyebrow { margin: 0; color: var(--phosphor-amber); font-family: "Chakra Petch", monospace; font-size: 0.62rem; letter-spacing: 0.12em; }
-.tv-preview__title { margin: 0; color: var(--crt-text); font-family: "Chakra Petch", monospace; font-size: clamp(1rem, 2.4vw, 1.4rem); line-height: 1.15; text-transform: uppercase; }
-.tv-preview__text { margin: 0; max-width: 42ch; color: var(--crt-text-muted); font-size: 0.76rem; line-height: 1.55; }
-.tv-preview__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; max-width: 240px; margin-top: 0.25rem; }
-.tv-preview__grid span { height: 26px; border: 1px solid color-mix(in srgb, var(--phosphor-cyan) 20%, transparent); border-radius: 2px; background: linear-gradient(180deg, rgba(0,240,255,0.12), rgba(0,240,255,0.02)); }
-.tv-preview__grid span:nth-child(2) { height: 38px; margin-top: -12px; background: linear-gradient(180deg, rgba(255,170,50,0.2), rgba(255,170,50,0.03)); border-color: color-mix(in srgb, var(--phosphor-amber) 25%, transparent); }
-.tv-preview__grid span:nth-child(3) { height: 32px; margin-top: -6px; }
-.tv-preview__hint { margin: 0.2rem 0 0; color: var(--phosphor-cyan); font-family: "Chakra Petch", monospace; font-size: 0.6rem; letter-spacing: 0.04em; opacity: 0.9; }
+
+.tv-offline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1rem;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, rgba(255, 170, 50, 0.09), transparent 62%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.035) 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(180deg, #0b101c 0%, #070a12 100%);
+}
+
+.tv-offline__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 26px;
+  margin-bottom: 0.15rem;
+}
+
+.tv-offline__bars span {
+  width: 5px;
+  height: 100%;
+  border-radius: 1px;
+  background: linear-gradient(to top, var(--phosphor-amber), var(--phosphor-coral));
+  opacity: 0.75;
+  transform-origin: bottom;
+  animation: tv-offline-pulse 1.6s ease-in-out infinite;
+}
+
+.tv-offline__bars span:nth-child(2) { animation-delay: 0.2s; }
+.tv-offline__bars span:nth-child(3) { animation-delay: 0.4s; }
+.tv-offline__bars span:nth-child(4) { animation-delay: 0.6s; }
+.tv-offline__bars span:nth-child(5) { animation-delay: 0.8s; }
+
+.tv-offline__eyebrow {
+  margin: 0;
+  color: var(--phosphor-cyan);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+}
+
+.tv-offline__title {
+  margin: 0;
+  color: var(--phosphor-amber);
+  font-family: "Chakra Petch", monospace;
+  font-size: clamp(1.1rem, 3vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(255, 170, 50, 0.35);
+}
+
+.tv-offline__hint {
+  margin: 0;
+  color: var(--crt-text-muted);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tv-offline__cursor {
+  color: var(--phosphor-amber);
+  animation: tv-offline-blink 1s step-end infinite;
+}
+
+@keyframes tv-offline-pulse {
+  0%,
+  100% { transform: scaleY(0.65); opacity: 0.45; }
+  50% { transform: scaleY(1); opacity: 0.9; }
+}
+
+@keyframes tv-offline-blink {
+  50% { opacity: 0; }
+}
 
 /* Meta inferior */
 .tv-live-panel__meta { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1rem; padding-top: 0.15rem; }
@@ -1393,10 +1380,20 @@
 .tv-live-panel__copy p { margin: 0.3rem 0 0; color: var(--crt-text-muted); font-size: 0.78rem; line-height: 1.5; }
 .tv-live-panel__meta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; }
 .tv-live-panel__cta { white-space: nowrap; }
-.tv-live-panel__cta--disabled { display: inline-flex; align-items: center; padding: 0.7rem 0.9rem; border: 1px solid color-mix(in srgb, var(--crt-text-muted) 25%, transparent); border-radius: 3px; color: var(--crt-text-muted); font-family: "Chakra Petch", monospace; font-size: 0.68rem; letter-spacing: 0.06em; }
+.tv-live-panel__cta--soon {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  border: 1px dashed color-mix(in srgb, var(--phosphor-amber) 45%, transparent);
+  border-radius: 3px;
+  color: var(--phosphor-amber);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
 
 @media (max-width: 639px) {
-  .tv-project-ideas__btn { flex: 1 1 calc(50% - 0.45rem); min-width: 0; text-align: center; }
   .tv-live-panel__head { flex-wrap: wrap; }
   .tv-live-panel__head-right { width: 100%; justify-content: space-between; }
   .tv-live-panel__meta-actions { width: 100%; }
@@ -1465,7 +1462,16 @@
   }
 
   .tv-channel--projects .tv-project-item__desc,
-  .tv-channel--projects .tv-project-item__category {
+  .tv-channel--projects .tv-project-item__category,
+  .tv-channel--projects .tv-project-item__status-text {
+    display: none;
+  }
+
+  .tv-channel--projects .tv-project-item__status {
+    gap: 0;
+  }
+
+  .tv-channel--projects .tv-device-switch {
     display: none;
   }
 
@@ -1532,10 +1538,10 @@
   }
 
   .tv-channel--projects .tv-monitor.is-mobile .tv-monitor__viewport {
-    width: min(100%, 320px);
+    width: 100%;
     height: 100%;
-    aspect-ratio: 9 / 16;
-    margin-inline: auto;
+    aspect-ratio: auto;
+    margin-inline: 0;
   }
 
   .tv-channel--projects .tv-live-panel__meta {
@@ -1573,7 +1579,5 @@
     justify-content: center;
   }
 
-  .tv-channel--projects .tv-signal {
-    display: none;
-  }
+
 }

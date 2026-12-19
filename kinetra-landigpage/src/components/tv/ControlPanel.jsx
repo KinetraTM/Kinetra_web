@@ -2,16 +2,17 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import RotaryKnob from './RotaryKnob'
 import { CHANNELS, NAV_CHANNELS } from '../../data/channels'
+import LogoKinetra from '../../assets/emblema_K_solo.png'
 
 /* Panel físico: perilla única, navbar y grilla de botonera.
    Desktop (una columna):
-   1. KINETRA
+   1. KINETRA (con emblema)
    2. Perilla única read‑only centrada
    3. POWER
    4. Navbar: botón INICIO a ancho completo, grilla 2×3 de secciones y botón CONTACTO a ancho completo
    5. Grilla 2×2 VOL/CH
    6. Altavoz + hint
-   Mobile (≤860px): “chin” slim con POWER | CH− [CH] CH+ | CANALES.
+   Mobile (≤860px): “chin” slim con POWER | CH− [CH] CH+ | CANALES (con emblema).
    El mismo deck se reutiliza como mando desplegable sobre la pantalla; allí
    la perilla y la grilla VOL/CH se ocultan y queda solo la botonera de canales.
    El cierre del mando espera al final real de la transición y recién ahí
@@ -21,6 +22,19 @@ import { CHANNELS, NAV_CHANNELS } from '../../data/channels'
 */
 
 const channelRotation = (value) => -135 + (value / (CHANNELS.length - 1)) * 270
+
+/* Emblema estático: se reutiliza en la perilla, la barra mobile y el mando. */
+const KINETRA_EMBLEM = (
+  <img
+    className="tv-emblem__img"
+    src={LogoKinetra}
+    alt=""
+    width="703"
+    height="465"
+    decoding="async"
+    draggable="false"
+  />
+)
 
 /* Fallback por si el navegador no emite transitionend (p. ej. pestaña oculta). */
 const REMOTE_CLOSE_FALLBACK_MS = 900
@@ -263,7 +277,9 @@ export default function ControlPanel({
           aria-controls="tv-remote-drawer"
           aria-disabled={!power}
         >
-          <span className="tv-bar__dial" aria-hidden="true" />
+          <span className="tv-bar__emblem" aria-hidden="true">
+            {KINETRA_EMBLEM}
+          </span>
           CANALES
         </button>
       </div>
@@ -303,8 +319,13 @@ export default function ControlPanel({
             }}
             aria-label="KINETRA — volver a CH 01 Inicio"
           >
-            KINETRA
-            <span>TRINITRON 2000</span>
+            <span className="tv-controls__brand-mark" aria-hidden="true">
+              {KINETRA_EMBLEM}
+            </span>
+            <span className="tv-controls__brand-copy">
+              KINETRA
+              <span>TRINITRON 2000</span>
+            </span>
           </button>
 
           <button
@@ -332,6 +353,7 @@ export default function ControlPanel({
               // readOnly: sin clic, drag, ni teclado. Solo rota visualmente.
               readOnly={true}
               disabled={!power}
+              emblem={KINETRA_EMBLEM}
             />
           </div>
 

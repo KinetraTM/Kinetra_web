@@ -1,6 +1,4 @@
 import { Link } from "react-router-dom";
-import LogoKinetra from "../../../assets/emblema_K_transparente.png";
-
 /* CH 404 — sin señal: fallback para cualquier ruta no registrada. */
 
 export default function NotFoundChannel() {
@@ -29,24 +27,6 @@ export default function NotFoundChannel() {
       <Link to="/" className="tv-btn tv-btn--primary">
         Volver a CH 01
       </Link>
-      <div
-        className="tv-signal"
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          bottom: "10px",
-          right: "10px",
-        }}
-      >
-        <img
-          src={LogoKinetra}
-          alt="kinetra-logo"
-          style={{
-            width: "130px",
-            height: "auto",
-          }}
-        />
-      </div>
     </section>
   );
 }

@@ -1,7 +1,5 @@
 import { Link } from "react-router-dom";
 import { faqs } from "../../../data/channels";
-import LogoKinetra from "../../../assets/emblema_K_transparente.png";
-
 /* CH 07 — FAQ: acordeón nativo con estética de canal. */
 
 export default function FAQChannel() {
@@ -29,24 +27,6 @@ export default function FAQChannel() {
         Hacer otra pregunta
       </Link>
 
-      <div
-        className="tv-signal"
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          bottom: "10px",
-          right: "10px",
-        }}
-      >
-        <img
-          src={LogoKinetra}
-          alt="kinetra-logo"
-          style={{
-            width: "130px",
-            height: "auto",
-          }}
-        />
-      </div>
     </section>
   );
 }
