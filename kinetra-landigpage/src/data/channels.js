@@ -74,33 +74,63 @@ export const services = [
   },
 ];
 
+// TODO: Reemplazar URLs, previews y datos por proyectos reales de Kinetra.
+// Campos: id, code, signal, title, category, description, url, previewImage, status, metric.
 export const projects = [
   {
-    id: "barbero-franco",
-    title: "Franco Barbería - Cortes con oficio, sin apuro",
-    category: "PLATAFORMA SAAS",
-    metric: "+38% conversión",
-    description:
-      "Rediseño de producto y landing con un recorrido de conversión más corto.",
+    id: "barberia-kinetra",
+    code: "EMISIÓN 01",
     signal: "EMISIÓN 01",
+    title: "Barbería Kinetra",
+    category: "LANDING PAGE",
+    description:
+      "Landing de barbería con enfoque en turnos, servicios y presencia local.",
+    url: "https://kinetratm.github.io/Barberia/",
+    previewImage: "",
+    status: "EN VIVO",
+    metric: "+38% consultas",
   },
   {
     id: "norte",
+    code: "EMISIÓN 02",
+    signal: "EMISIÓN 02",
     title: "Estudio Norte",
     category: "WEB EDITORIAL",
-    metric: "2.4x tiempo en página",
     description:
       "Sitio editorial para un estudio creativo con ritmo de lectura pausado.",
-    signal: "EMISIÓN 02",
+    // TODO: reemplazar por URL real del proyecto.
+    url: "https://kinetratm.github.io/Barberia/",
+    previewImage: "",
+    status: "EN VIVO",
+    metric: "2.4x tiempo en página",
   },
   {
     id: "ops",
+    code: "EMISIÓN 03",
+    signal: "EMISIÓN 03",
     title: "Panel de Operaciones",
-    category: "DASHBOARD INTERNO",
-    metric: "-27% tiempo de reporte",
+    category: "APP WEB",
     description:
       "Consola de métricas y procesos para el equipo de operaciones.",
-    signal: "EMISIÓN 03",
+    // TODO: reemplazar por URL real del proyecto.
+    url: "",
+    previewImage: "",
+    status: "OFFLINE",
+    metric: "-27% tiempo de reporte",
+  },
+  {
+    id: "tienda-norte",
+    code: "EMISIÓN 04",
+    signal: "EMISIÓN 04",
+    title: "Tienda Norte",
+    category: "E-COMMERCE",
+    description:
+      "Catálogo y checkout simple para una marca de productos de diseño.",
+    // TODO: reemplazar por URL real del proyecto.
+    url: "https://kinetratm.github.io/Barberia/",
+    previewImage: "",
+    status: "EN VIVO",
+    metric: "+22% pedidos",
   },
 ];
 
