@@ -398,6 +398,48 @@ body {
   display: none;
 }
 
+/* Botón GUÍA: visible en el panel desktop y en el mando mobile. */
+.tv-drawer__guide {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--phosphor-amber) 40%, transparent);
+  border-radius: 4px;
+  background: rgba(5, 8, 18, 0.6);
+  color: var(--phosphor-amber);
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.tv-drawer__guide:hover {
+  border-color: var(--phosphor-amber);
+  background: rgba(255, 184, 0, 0.14);
+}
+
+.tv-drawer__guide:focus-visible {
+  outline: 2px solid var(--phosphor-amber);
+  outline-offset: 2px;
+}
+
+.tv-drawer__guide:active {
+  transform: translateY(2px);
+}
+
+.tv-controls.is-unpowered .tv-drawer__guide {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
 .tv-controls__brand {
   display: flex;
   align-items: center;

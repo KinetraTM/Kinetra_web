@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import useSynthAudio from "../../Hook/useSynthAudio";
+import { useOnboarding } from "../../Hook/useOnboarding";
 import { CHANNELS, getChannelIndex } from "../../data/channels";
 import CRTScreen from "./CRTScreen";
 import ControlPanel from "./ControlPanel";
+import OnboardingTour from "../onboarding/OnboardingTour";
 
 /* Layout persistente: el chasis, la perilla de volumen y el estado de POWER
    viven aquí, fuera de las rutas. Solo el contenido del tubo cambia (Outlet). */
@@ -22,6 +24,7 @@ const PAGE_INFO = {
 export default function TVLayout() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { isActive: tourActive } = useOnboarding();
   const channelIndex = getChannelIndex(location.pathname);
   const channel = Math.max(channelIndex, 0);
   const channelInfo = CHANNELS[channelIndex];
@@ -151,6 +154,8 @@ export default function TVLayout() {
 
   useEffect(() => {
     const onKeyDown = (event) => {
+      /* Con el recorrido activo los atajos de canal quedan en pausa. */
+      if (tourActive) return;
       if (["INPUT", "TEXTAREA", "SELECT"].includes(event.target.tagName))
         return;
       if (event.key === "ArrowUp") {
@@ -166,7 +171,7 @@ export default function TVLayout() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [changeChannel]);
+  }, [changeChannel, tourActive]);
 
   return (
     <div className="tv-app">
@@ -196,6 +201,7 @@ export default function TVLayout() {
         <span />
         <span />
       </div>
+      <OnboardingTour />
     </div>
   );
 }

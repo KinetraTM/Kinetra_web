@@ -16,7 +16,7 @@ export default function HomeChannel() {
       </p>
 
       <div className="tv-actions">
-        <Link to="/contacto" className="tv-btn tv-btn--primary">
+        <Link to="/contacto" className="tv-btn tv-btn--primary" data-tour="cta-contact">
           Sintonizar Proyecto
         </Link>
         <Link to="/servicios" className="tv-btn tv-btn--ghost">

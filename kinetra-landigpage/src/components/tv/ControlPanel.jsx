@@ -3,6 +3,7 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import RotaryKnob from './RotaryKnob'
 import { CHANNELS, NAV_CHANNELS } from '../../data/channels'
 import LogoKinetra from '../../assets/emblema_K_solo.png'
+import { useOnboarding } from '../../Hook/useOnboarding'
 
 /* Panel físico: perilla única, navbar y grilla de botonera.
    Desktop (una columna):
@@ -51,6 +52,7 @@ export default function ControlPanel({
 }) {
   const location = useLocation()
   const navigate = useNavigate()
+  const { start: startTour } = useOnboarding()
   const [remotePhase, setRemotePhase] = useState('closed')
   const remotePhaseRef = useRef('closed')
   const closeTimerRef = useRef(null)
@@ -192,6 +194,14 @@ export default function ControlPanel({
     closeRemote(false)
   }
 
+  const handleStartTour = () => {
+    if (!power) return
+    onInteract?.()
+    pendingActionRef.current = null
+    if (remotePhaseRef.current !== 'closed') closeRemote(false)
+    startTour()
+  }
+
   return (
     <aside
       className={`tv-controls${power ? '' : ' is-unpowered'}`}
@@ -202,6 +212,7 @@ export default function ControlPanel({
         <button
           type="button"
           className="tv-physical-btn tv-bar__power"
+          data-tour="bar-power"
           onClick={handlePowerToggle}
           aria-pressed={power}
         >
@@ -210,7 +221,7 @@ export default function ControlPanel({
         </button>
 
         <div className="tv-bar__cluster">
-          <div className="tv-bar__row" role="group" aria-label="Canal">
+          <div className="tv-bar__row" role="group" aria-label="Canal" data-tour="bar-channel">
             <button
               type="button"
               className="tv-step-btn tv-bar__step"
@@ -234,7 +245,7 @@ export default function ControlPanel({
             </button>
           </div>
 
-          <div className="tv-bar__row" role="group" aria-label="Volumen">
+          <div className="tv-bar__row" role="group" aria-label="Volumen" data-tour="bar-volume">
             <button
               type="button"
               className="tv-step-btn tv-bar__step"
@@ -272,6 +283,7 @@ export default function ControlPanel({
           ref={remoteToggleRef}
           type="button"
           className="tv-physical-btn tv-bar__remote"
+          data-tour="remote-toggle"
           onClick={toggleRemote}
           aria-expanded={remoteOpen}
           aria-controls="tv-remote-drawer"
@@ -329,6 +341,17 @@ export default function ControlPanel({
           </button>
 
           <button
+            type="button"
+            className="tv-drawer__guide"
+            data-tour="help"
+            onClick={handleStartTour}
+            aria-disabled={!power}
+            tabIndex={power ? undefined : -1}
+          >
+            GUÍA
+          </button>
+
+          <button
             ref={closeButtonRef}
             type="button"
             className="tv-drawer__close"
@@ -362,6 +385,7 @@ export default function ControlPanel({
             <button
               type="button"
               className={`tv-physical-btn tv-physical-btn--power ${power ? 'is-on' : ''}`}
+              data-tour="power"
               onClick={handlePowerToggle}
               aria-pressed={power}
             >
@@ -373,7 +397,7 @@ export default function ControlPanel({
 
         <div className="tv-controls__col tv-controls__col--right">
           {/* ── Navbar de secciones ── */}
-          <div className="tv-controls__nav" aria-label="Navegación por secciones">
+          <div className="tv-controls__nav" aria-label="Navegación por secciones" data-tour="nav">
             {NAV_CHANNELS.map((section) => (
               <NavLink
                 key={section.id}
@@ -405,7 +429,12 @@ export default function ControlPanel({
 
           {/* ── Grilla 2×2: VOL y CH ── */}
           <div className="tv-controls__pad">
-            <div className="tv-controls__pad-col" role="group" aria-label="Volumen">
+            <div
+              className="tv-controls__pad-col"
+              role="group"
+              aria-label="Volumen"
+              data-tour="volume-controls"
+            >
               <button
                 type="button"
                 className="tv-step-btn"
@@ -423,7 +452,12 @@ export default function ControlPanel({
                 VOL↓
               </button>
             </div>
-            <div className="tv-controls__pad-col" role="group" aria-label="Canal">
+            <div
+              className="tv-controls__pad-col"
+              role="group"
+              aria-label="Canal"
+              data-tour="channel-controls"
+            >
               <button
                 type="button"
                 className="tv-step-btn"

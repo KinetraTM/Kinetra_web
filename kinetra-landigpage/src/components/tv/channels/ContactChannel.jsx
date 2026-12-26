@@ -139,7 +139,7 @@ export default function ContactChannel() {
             </button>
           </div>
 
-          <form id="tv-contact-form" className="tv-form" onSubmit={submit}>
+          <form id="tv-contact-form" className="tv-form" data-tour="contact-form" onSubmit={submit}>
             <label
               className={`tv-field${channel === "whatsapp" ? " tv-field--wide" : ""}`}
             >
